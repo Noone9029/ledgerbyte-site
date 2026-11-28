@@ -112,11 +112,22 @@ test("sitemap, permanent redirects and footer cover the current service routes",
   request,
 }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  const entries = await page.evaluate((xml) => {
+    const sitemap = new DOMParser().parseFromString(xml, "application/xml");
+    return Array.from(sitemap.querySelectorAll("url"), (entry) => ({
+      url: entry.querySelector("loc")?.textContent,
+      lastModified: entry.querySelector("lastmod")?.textContent,
+    }));
+  }, xml);
+  const urls = entries.map((entry) => entry.url);
   expect(urls).toHaveLength(paths.length);
   expect(new Set(urls).size).toBe(paths.length);
   for (const path of paths)
     expect(urls).toContain(origin + (path === "/" ? "" : path));
+  for (const { url, lastModified } of entries) {
+    const path = new URL(url!).pathname as keyof typeof seoPages;
+    expect(lastModified, path).toBe(seoPages[path]?.lastModified);
+  }
   expect(urls.join(" ")).not.toContain("/review-notes");
   await page.goto("/finance/services");
   await expect(page.locator("footer").getByRole("link", { name: "Finance overview" })).toHaveAttribute("href", "/finance");

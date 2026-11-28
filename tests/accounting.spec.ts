@@ -84,6 +84,31 @@ test("every supplied page renders its complete copy with correct metadata and wo
   expect(errors).toEqual([]);
 });
 
+test("@nojs service, market and forecast references link to their canonical pages in the copy", async ({ page }) => {
+  const links = {
+    "/about": [
+      ["UAE", "/regions/uae"],
+      ["Saudi Arabia", "/regions/saudi-arabia"],
+      ["US", "/regions/united-states"],
+      ["Pakistan", "/regions/pakistan"],
+      ["ZATCA filing support", "/finance/services/zatca-filing"],
+    ],
+    "/regions/uae": [["Internal audit", "/finance/services/internal-audit"]],
+    "/regions/saudi-arabia": [["Finance leadership support", "/finance"]],
+    "/insights/profit-and-cash": [["list expected receipts and payments by date", "https://blog.ledgerbyte.io/13-week-cash-flow-forecast-volatile-economy"]],
+    "/finance/services/accounting-bookkeeping": [["accounts payable services", "/finance/services/accounts-payable"]],
+    "/finance/services/finance-department-outsourcing": [["Purchases and payables", "/finance/services/accounts-payable"]],
+    "/finance/services/ksa-company-formation": [["ongoing tax-return preparation", "/finance/services/zatca-filing"]],
+  };
+  for (const [path, references] of Object.entries(links)) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const copy = page.locator("main .accounting-prose, main .accounting-faq");
+    for (const [label, href] of references) {
+      await expect(copy.locator(`a[href="${href}"]`), `${path} → ${href}`).toHaveText(label);
+    }
+  }
+});
+
 test("@nojs the corporate tax calendar maps period-end months to the standard filing month", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 730 });
   await page.goto("/finance/services/corporate-tax-filing");

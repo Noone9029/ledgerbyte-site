@@ -120,7 +120,7 @@ const skippedDataKeys = new Set([
 const validateData = (value, origin, key = "") => {
   if (typeof value === "string") {
     if (skippedDataKeys.has(key) || /^\/(?!\/)[^\s]*$/.test(value)) return;
-    const visibleCopy = value.replace(/\[([^\]]+)\]\(\/(?![\\/])[^\s\\)]+\)/g, "$1");
+    const visibleCopy = value.replace(/\[([^\]]+)\]\((?:\/(?![\\/])|https:\/\/blog\.ledgerbyte\.io\/)[^\s\\)]+\)/g, "$1");
     checkCopy(visibleCopy, origin);
     return;
   }
