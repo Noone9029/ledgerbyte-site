@@ -419,34 +419,37 @@
     },
     "services/accounting-automation-systems": {
       "title": "Accounting Automation Services in the UAE | LedgerByte",
-      "description": "Set up accounting workflows for posting, approvals and reconciliations. LedgerByte’s Sharjah team helps UAE businesses test the controls and hand them over.",
+      "description": "Accounting software setup and configuration for Xero, QuickBooks and Zoho Books. Our Sharjah team maps accounts payable approval workflows and tests the controls.",
       "path": "/finance/services/accounting-automation-systems",
-      "heading": "Make your accounting system fit the way finance works.",
+      "heading": "Accounting Automation Services in the UAE",
       "intro": "LedgerByte helps UAE businesses automate accounting tasks such as posting transactions and reconciling balances. Our Sharjah team maps the finance workflow, tests the controls and documents how your staff will run it.",
       "cta": "Discuss your accounting setup",
       "cardStrapline": "A clearer setup. Fewer repeated workarounds.",
       "sections": [
         {
-          "heading": "When this service fits",
+          "heading": "Accounting software setup and configuration",
           "paragraphs": [
-            "Your reports need manual repairs every month. Different users classify the same expense differently. A migration has left opening balances uncertain. Or the business has outgrown a chart of accounts that no longer shows the products, departments or projects management needs to understand.",
-            "Start with the accounting problem. Changing software is one option, but a better account structure or transaction routine may solve the issue without replacing the platform."
+            "We support software setup, chart of accounts structure, workflow design, approval logic, and migration planning so the system reflects how the business actually operates.",
+            "Software subscriptions and platform-specific functionality are confirmed before recommending a change."
           ],
-          "bullets": []
+          "bullets": [
+            "Xero",
+            "QuickBooks",
+            "Zoho Books",
+            "Microsoft 365 workflows"
+          ]
         },
         {
-          "heading": "What the work covers",
+          "heading": "Accounts payable approval workflows",
+          "sampleKey": "services/accounts-payable",
           "paragraphs": [
-            "Software subscriptions and platform-specific functionality are confirmed before recommending a change.",
+            "We review how transactions, approvals, supporting documents, and reporting currently move through the business.",
+            "We define what should be automated, what should stay controlled manually, and where ownership needs to be clarified.",
             "[Accounts Payable Services](/finance/services/accounts-payable#sample-deliverable)"
           ],
           "bullets": [
-            "Review the current chart of accounts and map it to the reports the business needs.",
-            "Design transaction categories, dimensions and tax-code mappings for agreed use cases.",
             "Configure available approval steps, user roles and recurring transaction routines within the selected accounting system.",
-            "Map historical balances and records for a defined migration or cleanup.",
-            "Test sample transactions, reconciliation routines and reporting outputs.",
-            "Document the new process and prepare a practical handover for its users."
+            "Test sample transactions, reconciliation routines and reporting outputs."
           ]
         },
         {
@@ -454,7 +457,12 @@
           "paragraphs": [
             "A setup specification, account-mapping record, migration or opening-balance checks, test results and a short operating guide. The handover should explain where a transaction enters the system, what evidence it needs, who checks it and how an exception is resolved."
           ],
-          "bullets": []
+          "bullets": [
+            "Review the current chart of accounts and map it to the reports the business needs.",
+            "Design transaction categories, dimensions and tax-code mappings for agreed use cases.",
+            "Map historical balances and records for a defined migration or cleanup.",
+            "Document the new process and prepare a practical handover for its users."
+          ]
         },
         {
           "heading": "How the work moves",

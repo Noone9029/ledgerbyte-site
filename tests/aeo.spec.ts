@@ -93,6 +93,30 @@ test.describe("crawlable finance answers", () => {
       await expect(page.locator("main .accounting-related a[href='/regions/uae']")).toHaveCount(1);
     }
   });
+
+  test("accounting automation explains software setup and shows the supplier approval sample", async ({ page, request }) => {
+    const path = "/finance/services/accounting-automation-systems";
+    await page.goto(path);
+    const title = await page.title();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title.replace(/ \| LedgerByte$/, ""));
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://ledgerbyte.io${path}`);
+    await expect(page.locator("main [data-aeo-answer]")).toContainText("Sharjah");
+
+    const sections = page.locator("main .accounting-prose section");
+    const software = sections.filter({ has: page.getByRole("heading", { name: "Accounting software setup and configuration", exact: true }) });
+    await expect(software.getByRole("listitem")).toContainText(["Xero", "QuickBooks", "Zoho Books"]);
+
+    const approvals = sections.filter({ has: page.getByRole("heading", { name: "Accounts payable approval workflows", exact: true }) });
+    const table = approvals.getByRole("table", { name: "Supplier exceptions log" });
+    await expect(table.getByRole("row", { name: /Resent invoice/ })).toContainText("Possible duplicate");
+    await expect(approvals.getByRole("link", { name: "Accounts Payable Services" })).toHaveAttribute("href", "/finance/services/accounts-payable#sample-deliverable");
+    const download = approvals.getByRole("link", { name: /Download sample/ });
+    await expect(download).toHaveAttribute("href", "/samples/supplier-exceptions.csv");
+    const file = await request.get((await download.getAttribute("href"))!);
+    expect(file.status()).toBe(200);
+    expect(file.headers()["content-disposition"]).toContain("attachment");
+    expect(await file.text()).toContain('"Resent invoice","Supplier, reference and amount","Possible duplicate"');
+  });
 });
 
 test("AI discovery lists accounting services and finance contact details", async ({

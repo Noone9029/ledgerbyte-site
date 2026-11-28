@@ -4,9 +4,9 @@ import styles from "./service-sample.module.css";
 
 const number = new Intl.NumberFormat("en-AE");
 
-export function ServiceSample({ sample }: { sample: Sample }) {
+export function ServiceSample({ sample, id = "sample-deliverable" }: { sample: Sample; id?: string }) {
   return (
-    <figure id="sample-deliverable" className={styles.sheet}>
+    <figure id={id} className={styles.sheet}>
       <figcaption>
         <span className={styles.imprint}>LedgerByte</span>
         <span className={styles.sampleLabel}>Illustrative deliverable</span>

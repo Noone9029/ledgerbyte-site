@@ -384,6 +384,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
           </aside>
           <div className="accounting-prose">
             {page.sections.map((section, i) => {
+              const sectionSample = section.sampleKey ? serviceSamples[section.sampleKey] : undefined;
               const isCashBridge = pageKey === "insights/profit-and-cash" && section.heading === "Build the bridge from profit to cash";
               const isWorkedExample = example && section.heading.startsWith("Worked example");
               const isExampleSection = i === exampleSection;
@@ -432,6 +433,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
                     ))}
                   </ul>
                 ))}
+                {sectionSample && <ServiceSample sample={sectionSample} id={`section-${i + 1}-sample`} />}
                 {isWorkedExample && (
                   <p><Link href={example.servicePath}>{example.service}</Link></p>
                 )}

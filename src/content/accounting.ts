@@ -6,6 +6,7 @@ export interface PageTarget {
 }
 export interface CopySection {
   heading: string;
+  sampleKey?: string;
   paragraphs: string[];
   bullets: string[];
   blocks?: (string | string[])[];
