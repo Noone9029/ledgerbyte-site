@@ -230,7 +230,12 @@ const parseFinanceService = (textFileName) => {
     title: lines[titleIndex],
     description: lines[titleIndex + 1],
     outcomes: lines.slice(titleIndex + 2, bookIndex),
-    reviewer: {
+    reviewer: slug === "tax-vat-compliance" ? {
+      name: "LedgerByte tax team",
+      role: "Tax review",
+      credentials: "",
+      summary: "The LedgerByte tax team reviews the VAT records and return before sending the figures to you for approval.",
+    } : {
       name: lines[expertIndex + 1],
       role: lines[expertIndex + 2],
       credentials: lines[expertIndex + 3],

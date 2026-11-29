@@ -4,15 +4,15 @@
       "title": "Accounting, Tax & Fractional CFO Services | LedgerByte",
       "description": "Explore Sharjah-based accounting, tax and fractional CFO services for SMEs. Compare UAE bookkeeping, Saudi tax support and the monthly cost of a finance team.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-11-20",
+      "lastModified": "2026-11-29",
       "source": "Owner-approved homepage and revised monthly SME offer"
     },
     "/build-your-finance-department": {
-      "title": "UAE Finance Team Cost Calculator | LedgerByte",
-      "description": "Estimate the monthly cost of a UAE finance team. AED 500 before tax covers 15 hours for bookkeeping, senior review and VAT filing.",
+      "title": "Finance Team Cost Estimate | LedgerByte",
+      "description": "Estimate monthly UAE finance team costs by role and hours. The bookkeeping and VAT package starts at AED 750/month before tax.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-11-20",
-      "source": "Owner-approved finance department builder"
+      "lastModified": "2026-11-29",
+      "source": "Haider’s November finance estimate and UAE package update"
     },
     "/finance": {
       "title": "Outsourced Accounting & Finance Support for SMEs | LedgerByte",
@@ -32,7 +32,7 @@
       "title": "About Our Accounting, Tax & Advisory Team | LedgerByte",
       "description": "Meet LedgerByte's accounting, reporting, tax and client-success team. Learn about the firm's origins and its practical approach to business finance.",
       "image": "/team/haider-ali-approved.jpg",
-      "lastModified": "2026-11-28",
+      "lastModified": "2026-11-29",
       "source": "Haider November 10 replacement content and portrait supplied in his November 20 website handoff."
     },
     "/contact": {
@@ -60,7 +60,7 @@
       "title": "Accounting & Bookkeeping | LedgerByte",
       "description": "Bring order to day-to-day transactions, reconciliations and the monthly close, with a record of what is complete and what needs your attention.",
       "image": "/art/finance-operations-editorial-v3.webp",
-      "lastModified": "2026-11-28",
+      "lastModified": "2026-11-29",
       "source": "English service search copy published on 2026-11-17 from the approved service map"
     },
     "/finance/services/accounting-automation-systems": {
@@ -116,15 +116,29 @@
       "title": "UAE VAT Return Filing",
       "description": "LedgerByte prepares your UAE VAT return and files it after you approve the figures and authorize us to submit.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-11-20",
+      "lastModified": "2026-11-29",
       "source": "Owner-confirmed November 20 UAE VAT Return Filing service scope."
     },
     "/regions/uae": {
       "title": "Outsourced Accounting & Bookkeeping in the UAE | LedgerByte",
-      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 500 per month covers, who reviews your books and how VAT filing fits into your finance team.",
+      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 750 per month covers, who reviews your books and how VAT filing fits into your finance team.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-11-28",
+      "lastModified": "2026-11-29",
       "source": "UAE category focus using the Sharjah contact details and owner-approved SME and builder offers"
+    },
+    "/regions/united-kingdom": {
+      "title": "UK Bookkeeping & Month-End Close Support | LedgerByte",
+      "description": "Bring reconciled books, month-end adjustments and year-end schedules to your UK accountant. Discuss the records and close support your business needs.",
+      "image": "/art/finance-operations-editorial-v3.webp",
+      "lastModified": "2026-11-29",
+      "source": "Haider’s November 25 campaign request and LedgerByte’s approved service scopes"
+    },
+    "/regions/ireland": {
+      "title": "Ireland Cash Flow & Management Reporting | LedgerByte",
+      "description": "Connect overdue invoices, supplier payments and monthly management accounts for your Irish business. Discuss a cash forecast built around your payment dates.",
+      "image": "/art/finance-cash-flow-editorial-v4.webp",
+      "lastModified": "2026-11-29",
+      "source": "Haider’s November 25 campaign request and LedgerByte’s approved service scopes"
     },
     "/regions/united-states": {
       "title": "Bookkeeping & Finance Support for US Businesses | LedgerByte",
@@ -172,7 +186,7 @@
       "title": "UAE Corporate Tax Return Filing",
       "description": "LedgerByte prepares your UAE corporate tax return and files it after you approve the return and authorize us to submit it.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-11-20",
+      "lastModified": "2026-11-29",
       "source": "Owner-confirmed November 20 UAE corporate tax return filing service scope."
     },
     "/finance/services/vat-registration": {
@@ -275,10 +289,10 @@
     },
     "/regions": {
       "title": "Accounting & Finance Support by Country | LedgerByte",
-      "description": "Explore accounting and reporting support for the UAE, Saudi Arabia, the United States and Pakistan. Local tax and filing work is scoped separately.",
+      "description": "Explore accounting and reporting support for the UAE, Saudi Arabia, the United States, Pakistan, the UK and Ireland. Local tax and filing work is scoped separately.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-11-20",
-      "source": "Haider November 10 replacement content"
+      "lastModified": "2026-11-29",
+      "source": "Haider’s November 25 campaign request and existing regional scopes"
     },
     "/insights": {
       "title": "Month-End Close, Cash Flow & UAE VAT Guides | LedgerByte",
@@ -319,13 +333,6 @@
       "title": "Alina Khalid, Customer Success Manager",
       "description": "Alina Khalid manages customer success at LedgerByte, drawing on experience in strategic communication, operations and administration.",
       "image": "/team/studio/alina-khalid.webp",
-      "lastModified": "2026-11-20",
-      "source": "Archived LedgerByte team biography and approved role in src/content/index.ts."
-    },
-    "/about/team/amir-ilyas": {
-      "title": "Amir Ilyas, Senior Tax Consultant",
-      "description": "Amir Ilyas, FCCA, is a senior tax consultant at LedgerByte with more than 12 years of experience in Saudi accounting and taxation.",
-      "image": "/team/studio/amir-ilyas.webp",
       "lastModified": "2026-11-20",
       "source": "Archived LedgerByte team biography and approved role in src/content/index.ts."
     }

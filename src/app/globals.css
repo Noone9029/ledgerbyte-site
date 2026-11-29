@@ -4327,8 +4327,7 @@ button:active,
 .accounting-toc > a:hover {
   color: var(--amber-400);
 }
-.accounting-toc-compact,
-.accounting-builder-label-short {
+.accounting-toc-compact {
   display: none;
 }
 @media (max-width: 900px) {
@@ -4362,10 +4361,6 @@ button:active,
     border-top: 1px solid var(--line-dark);
     line-height: 1.35;
   }
-}
-@media (max-width: 379px) {
-  .accounting-builder-label { display: none; }
-  .accounting-builder-label-short { display: inline; }
 }
 .accounting-prose {
   min-width: 0;
@@ -5409,6 +5404,13 @@ html[lang=ar] .accounting-flashcards{display:grid;min-height:0;overflow:visible;
     align-items: center;
     gap: 4px 14px;
     padding: 16px;
+    padding-inline-end: max(16px, var(--whatsapp-content-gutter));
+  }
+  .accounting-builder-offer, .accounting-home-enquiry-actions {
+    padding-inline-end: var(--whatsapp-content-gutter);
+  }
+  .accounting-output.market-output {
+    padding-inline-end: max(25px, var(--whatsapp-content-gutter));
   }
   .accounting-offer-overview {
     display: grid;

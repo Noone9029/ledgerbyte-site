@@ -71,7 +71,6 @@ export default async function TeamProfilePage({
     "haider-ali": "finance-department-outsourcing",
     "faisal-nawaz": "month-end-year-end-close",
     "sayyam-nasir": "fractional-controller",
-    "amir-ilyas": "ksa-vat",
   };
   const scope = accountingServices.find(service => service.slug === relatedScope[slug]);
 

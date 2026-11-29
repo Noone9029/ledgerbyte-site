@@ -91,9 +91,9 @@ test("UAE starting offers retain the unit, jurisdiction and distinction from the
   const documents = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(script => JSON.parse(script));
   const offers = documents.flatMap(d => d["@graph"]).filter(node => node["@type"] === "Offer");
   expect(offers.map(offer => [offer.name, offer.priceSpecification.minPrice, offer.priceSpecification.unitText])).toEqual([
-    ["SME Accounting & Tax Management", 500, "month"],
-    ["VAT Return Filing", 750, "return"],
-    ["UAE Corporate Tax Return Filing", 750, undefined],
+    ["SME Accounting + VAT Filing", 750, "month"],
+    ["UAE VAT Return Filing", 750, "return"],
+    ["UAE Corporate Tax Return Filing", 1000, "return"],
   ]);
   for (const offer of offers) {
     expect(offer.eligibleRegion.name).toBe("United Arab Emirates");
@@ -104,7 +104,7 @@ test("UAE starting offers retain the unit, jurisdiction and distinction from the
   const builder = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .flatMap(script => JSON.parse(script)["@graph"]).find(node => node["@type"] === "Service");
   expect(builder.offers.name).toContain("15 hours per month");
-  expect(builder.offers.priceSpecification).toMatchObject({ price: 500, unitText: "month", valueAddedTaxIncluded: false });
+  expect(builder.offers.priceSpecification).toMatchObject({ price: 750, unitText: "month", valueAddedTaxIncluded: false });
 });
 
 test("sitemap, permanent redirects and footer cover the current service routes", async ({

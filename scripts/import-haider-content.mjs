@@ -134,7 +134,7 @@ const discovery = [
   "## LedgerByte",
   "",
   "- [About us](https://ledgerbyte.io/about)",
-  "- [Build your finance department](https://ledgerbyte.io/build-your-finance-department)",
+  "- [Finance Team Cost Estimate](https://ledgerbyte.io/build-your-finance-department)",
   "- [How we work](https://ledgerbyte.io/how-we-work)",
   "- [UAE VAT return filing](https://ledgerbyte.io/uae-vat)",
   "- [Markets](https://ledgerbyte.io/regions)",

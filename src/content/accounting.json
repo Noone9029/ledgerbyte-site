@@ -234,6 +234,8 @@
     "uae-vat": "/uae-vat",
     "regions/uae": "/regions/uae",
     "regions/united-states": "/regions/united-states",
+    "regions/united-kingdom": "/regions/united-kingdom",
+    "regions/ireland": "/regions/ireland",
     "regions/pakistan": "/regions/pakistan",
     "insights/month-end-close": "/insights/month-end-close",
     "insights/profit-and-cash": "/insights/profit-and-cash",
@@ -348,7 +350,7 @@
         },
         {
           "question": "What determines the scope and fee?",
-          "answer": "The number of entities and accounts, transaction complexity, quality of opening balances, months of cleanup and required close outputs. Transaction volume matters, but an unreconciled balance or complex inventory process can require more work than the raw number of transactions suggests."
+          "answer": "For UAE businesses, SME Accounting + VAT Filing starts at AED 750 per month. We confirm your fee based on the entities and accounts involved, the quality of opening balances, any cleanup work and the reporting you need."
         }
       ],
       "related": [
@@ -1314,7 +1316,7 @@
           "heading": "Registration and filing: the essentials",
           "paragraphs": [
             "After you approve the figures and authorize LedgerByte to submit, we file the return. Keep the filing acknowledgement with the final workings and your payment records.",
-            "[Amir Ilyas · Senior Tax Consultant · FCCA](/about/team/amir-ilyas). Amir reviews tax and compliance-focused engagements with an emphasis on documentation quality, filing readiness, and practical risk management.",
+            "The LedgerByte tax team reviews the VAT records and return before sending the figures to you for approval.",
             "For UAE-resident businesses, [mandatory VAT registration](/finance/services/vat-registration) generally applies when taxable supplies and imports exceed AED 375,000 in the previous 12 months or are expected to do so in the next 30 days. Voluntary registration has an AED 187,500 threshold and can also consider taxable expenses. Non-resident registration rules need a separate assessment.",
             "Source check: 9 November 2026. [FTA: VAT registration requirements](https://tax.gov.ae/en/faq.aspx?keyword=What+are+the+VAT+registration+requirements%3F)."
           ],
@@ -1322,6 +1324,10 @@
         }
       ],
       "faqs": [
+        {
+          "question": "What does standalone UAE VAT return filing cost?",
+          "answer": "Standalone UAE VAT Return Filing starts at AED 750 per return. The LedgerByte tax team reviews the return, and we file it after you approve it and authorize us to submit."
+        },
         {
           "question": "Who submits the return?",
           "answer": "LedgerByte files your UAE VAT return once you approve the figures and give us authorization to submit it on your behalf."
@@ -1395,11 +1401,11 @@
           }
         }
       ],
-      "eyebrow": "VAT Return Filing"
+      "eyebrow": "UAE VAT Return Filing"
     },
     "regions/uae": {
       "title": "Outsourced Accounting & Bookkeeping in the UAE | LedgerByte",
-      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 500 per month covers, who reviews your books and how VAT filing fits into your finance team.",
+      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 750 per month covers, who reviews your books and how VAT filing fits into your finance team.",
       "path": "/regions/uae",
       "heading": "Outsourced accounting and bookkeeping for UAE businesses",
       "intro": "Our Sharjah team keeps the books, reconciles bank balances and flags missing records for UAE SMEs. Choose monthly accounting support or build a team around the work you need.",
@@ -1451,8 +1457,8 @@
       ],
       "faqs": [
         {
-          "question": "What does AED 500 a month cover?",
-          "answer": "The finance team builder starts at AED 500 per month before tax for 15 hours. That buys three hours of junior admin support, eight hours of junior accounting and four hours of senior accounting. Bookkeeping includes VAT filing. The managed SME accounting and tax service also starts at AED 500 per month, with records and deadlines agreed in your quote."
+          "question": "What does the AED 750 monthly package cover?",
+          "answer": "SME Accounting + VAT Filing starts at AED 750 per month before tax. The default 15 hours cover three hours of junior admin support, eight hours of junior accounting and four hours of senior accounting. We agree the records and filing deadlines with you."
         },
         {
           "question": "Can a free-zone business use the same tax assumptions as a mainland business?",
@@ -1478,7 +1484,7 @@
         },
         {
           "route": "build-your-finance-department",
-          "label": "Build a finance team from AED 500 per month"
+          "label": "Get an instant estimate"
         },
         {
           "route": "services/fractional-cfo",
@@ -1571,6 +1577,156 @@
           "target": {
             "page_key": "services/accounting-automation-systems",
             "path": "/finance/services/accounting-automation-systems",
+            "path_status": "existing"
+          }
+        }
+      ]
+    },
+    "regions/united-kingdom": {
+      "title": "UK Bookkeeping & Month-End Close Support | LedgerByte",
+      "description": "Bring reconciled books, month-end adjustments and year-end schedules to your UK accountant. Discuss the records and close support your business needs.",
+      "path": "/regions/united-kingdom",
+      "heading": "Bookkeeping and month-end close for UK businesses",
+      "intro": "Give each reporting period a defined finish. LedgerByte supports month-end and year-end close work, bringing reconciliations, adjustment schedules and outstanding questions into a reviewable pack.",
+      "cta": "Discuss UK bookkeeping",
+      "formService": "Accounting & Bookkeeping",
+      "sections": [
+        {
+          "heading": "Your month-end handover",
+          "paragraphs": [],
+          "bullets": [
+            "Reconciled ledger records and a month-end exceptions list.",
+            "Revenue and expense schedules with supporting-document references.",
+            "Fixed-asset, loan and other agreed schedules for your tax preparer's review."
+          ]
+        },
+        {
+          "heading": "Working with your accountant",
+          "paragraphs": [
+            "Confirm the adviser's requested format and accounting basis before the year-end rush. Preserve the distinction between bookkeeping entries and tax adjustments.",
+            "Local tax and filing work is scoped separately.",
+            "[GOV.UK — Company and accounting records](https://www.gov.uk/running-a-limited-company/company-and-accounting-records)"
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "What to bring",
+          "paragraphs": [
+            "Collect sales invoices, supplier bills, credit notes, expense claims, bank and card statements, payroll summaries and the schedules relevant to the business."
+          ],
+          "bullets": []
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you handle the close while our team keeps the books?",
+          "answer": "Yes. We agree where daily processing ends and close work begins. Your team can retain invoicing and transaction entry while LedgerByte prepares reconciliations and adjustment schedules. Clear ownership helps avoid duplicate entries and competing versions of the trial balance."
+        },
+        {
+          "question": "Can you work with our tax accountant or external auditor?",
+          "answer": "Yes, where authorized. We can prepare agreed schedules, organize evidence and track information requests. Management retains responsibility for approvals, and each adviser retains responsibility for their own work. LedgerByte close support does not provide a statutory audit opinion or assurance conclusion."
+        }
+      ],
+      "related": [
+        {
+          "route": "services/accounting-bookkeeping",
+          "label": "Accounting & Bookkeeping",
+          "target": {
+            "page_key": "services/accounting-bookkeeping",
+            "path": "/finance/services/accounting-bookkeeping",
+            "path_status": "existing"
+          }
+        },
+        {
+          "route": "services/month-end-year-end-close",
+          "label": "Month-End & Year-End Close Support",
+          "target": {
+            "page_key": "services/month-end-year-end-close",
+            "path": "/finance/services/month-end-year-end-close",
+            "path_status": "existing"
+          }
+        },
+        {
+          "route": "services/financial-reporting-mis",
+          "label": "Financial Reporting & MIS",
+          "target": {
+            "page_key": "services/financial-reporting-mis",
+            "path": "/finance/services/financial-reporting-mis",
+            "path_status": "existing"
+          }
+        }
+      ]
+    },
+    "regions/ireland": {
+      "title": "Ireland Cash Flow & Management Reporting | LedgerByte",
+      "description": "Connect overdue invoices, supplier payments and monthly management accounts for your Irish business. Discuss a cash forecast built around your payment dates.",
+      "path": "/regions/ireland",
+      "heading": "Cash flow and management reporting for Irish businesses",
+      "intro": "Connect the bank balance to customer receipts, supplier payments, payroll and other commitments. LedgerByte helps build a practical cash view and a focused list of working-capital actions.",
+      "cta": "Discuss cash flow in Ireland",
+      "formService": "Cash Flow & Working Capital",
+      "sections": [
+        {
+          "heading": "Your cash forecast",
+          "paragraphs": [],
+          "bullets": [
+            "Build a short-term cash forecast with an agreed horizon and update frequency.",
+            "Review receivables by due date, dispute status and expected collection date.",
+            "Map supplier balances, payroll, taxes, loan payments and other known commitments."
+          ]
+        },
+        {
+          "heading": "Your monthly management pack",
+          "paragraphs": [
+            "An agreed management pack, a KPI definition sheet and commentary on the material movements. Depending on the scope, the pack may include the profit and loss, balance sheet, cash summary, receivables ageing and department or project analysis where the records support it."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Records for your Irish adviser",
+          "paragraphs": [
+            "Agree the ledger structure, supporting schedules and handover format early, then keep tax adjustments traceable to the underlying accounts.",
+            "Local tax and filing work is scoped separately.",
+            "[Irish Revenue — Keeping records](https://www.revenue.ie/en/starting-a-business/starting-a-business/keeping-records.aspx)"
+          ],
+          "bullets": []
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is a 13-week forecast always the right answer?",
+          "answer": "No. Thirteen weeks is one useful format for short-term planning, but the horizon should reflect the decision and business cycle. Weekly detail may matter when cash is tight, while an annual plan needs a longer view. The level of detail is agreed around the purpose."
+        },
+        {
+          "question": "How do you handle uncertain receipts?",
+          "answer": "Record the reason for uncertainty and test a later receipt date or a separate scenario. A disputed invoice should not automatically be treated as a normal on-time collection. Keeping those assumptions visible helps management see how much the cash view depends on them."
+        }
+      ],
+      "related": [
+        {
+          "route": "services/cash-flow-working-capital",
+          "label": "Cash Flow & Working Capital",
+          "target": {
+            "page_key": "services/cash-flow-working-capital",
+            "path": "/finance/services/cash-flow-working-capital",
+            "path_status": "existing"
+          }
+        },
+        {
+          "route": "services/financial-reporting-mis",
+          "label": "Financial Reporting & MIS",
+          "target": {
+            "page_key": "services/financial-reporting-mis",
+            "path": "/finance/services/financial-reporting-mis",
+            "path_status": "existing"
+          }
+        },
+        {
+          "route": "services/accounts-receivable",
+          "label": "Accounts Receivable Services",
+          "target": {
+            "page_key": "services/accounts-receivable",
+            "path": "/finance/services/accounts-receivable",
             "path_status": "existing"
           }
         }
@@ -2238,16 +2394,16 @@
       ],
       "faqs": [
         {
-          "question": "What does AED 500 per month cover in the builder and the SME offer?",
-          "answer": "The finance team builder starts at AED 500 per month before tax for 15 hours. Bookkeeping includes VAT filing, and the monthly fee depends on the role hours you choose. SME Accounting & Tax Management also starts at AED 500 per month. We quote it separately after agreeing which records and deadlines the work covers. Standalone VAT Return Filing starts at AED 750 per return."
+          "question": "What do monthly accounting and standalone UAE tax filing cost?",
+          "answer": "SME Accounting + VAT Filing starts at AED 750 per month for bookkeeping, senior review and VAT filing. Standalone UAE VAT Return Filing starts at AED 750 per return. UAE Corporate Tax Return Filing starts at AED 1,000 per return."
         },
         {
           "question": "What affects the final price?",
           "answer": "We look at the period to cover, the number of transactions and any gaps in the records. For example, tell us if earlier months still need reconciling so we can agree on that work before we quote."
         },
         {
-          "question": "Does SME Accounting & Tax Management include all four pillars?",
-          "answer": "The starting price applies to SME Accounting & Tax Management. Controller and fractional CFO services are separately scoped and quoted. Discuss the combination your business needs."
+          "question": "Does SME Accounting + VAT Filing include all four pillars?",
+          "answer": "The starting price applies to SME Accounting + VAT Filing. Controller and fractional CFO services are separately scoped and quoted. Discuss the combination your business needs."
         },
         {
           "question": "Can I start with just one service?",
@@ -2415,7 +2571,7 @@
         {
           "heading": "Based in Sharjah, with the engagement defined by your needs",
           "paragraphs": [
-            "Our published address is Shams Business Center, Sharjah Media City Free Zone, Al Messaned, Sharjah, UAE. Explore the market pages for [UAE](/regions/uae), [Saudi Arabia](/regions/saudi-arabia), [US](/regions/united-states) and [Pakistan](/regions/pakistan) business needs, including how accounting support can connect with local advisers and reporting requirements."
+            "Our published address is Shams Business Center, Sharjah Media City Free Zone, Al Messaned, Sharjah, UAE. Explore the market pages for [UAE](/regions/uae), [Saudi Arabia](/regions/saudi-arabia), [US](/regions/united-states), [Pakistan](/regions/pakistan), [UK](/regions/united-kingdom) and [Ireland](/regions/ireland) business needs, including how accounting support can connect with local advisers and reporting requirements."
           ],
           "bullets": []
         },
@@ -2649,7 +2805,7 @@
         {
           "heading": "How the work moves",
           "paragraphs": [
-            "[Amir](/about/team/amir-ilyas) reviews tax and compliance-focused engagements with an emphasis on documentation quality, filing readiness, and practical risk management.",
+            "The LedgerByte tax team reviews the corporate tax computation and draft return before sending them to you for approval.",
             "We confirm filing arrangements with your company’s authorized signatory and, where required, an appropriately appointed registered tax agent. Your company remains responsible for paying the tax. Bookkeeping cleanup, transfer-pricing studies, disputes and amendments to earlier returns are scoped separately."
           ],
           "bullets": [
@@ -2668,6 +2824,10 @@
         }
       ],
       "faqs": [
+        {
+          "question": "What does UAE corporate tax return filing cost?",
+          "answer": "UAE Corporate Tax Return Filing starts at AED 1,000 per return. We confirm the scope and fee after reviewing your records and filing period."
+        },
         {
           "question": "Who files our corporate tax return?",
           "answer": "LedgerByte files your UAE corporate tax return on your behalf once you approve the figures and authorize us to submit it. We send you the filing acknowledgement. Your company pays any tax due."
@@ -3334,7 +3494,7 @@
           "paragraphs": [
             "Finance work is split between an owner, an administrator and several providers, with nobody responsible for the full cycle. Invoicing, collections, payroll inputs, reconciliations and reporting do not join up.",
             "This service covers an ongoing finance function, rather than one bookkeeping or reporting task. We define which work moves to LedgerByte and which decisions stay with you.",
-            "[Estimate your finance team cost](/build-your-finance-department)"
+            "[Get an instant estimate](/build-your-finance-department)"
           ],
           "bullets": []
         },
@@ -3449,7 +3609,7 @@
         },
         {
           "route": "build-your-finance-department",
-          "label": "Estimate your finance team cost",
+          "label": "Get an instant estimate",
           "target": {
             "page_key": "build-your-finance-department",
             "path": "/build-your-finance-department",
@@ -3586,7 +3746,7 @@
         },
         {
           "route": "build-your-finance-department",
-          "label": "Estimate your finance team cost",
+          "label": "Get an instant estimate",
           "target": {
             "page_key": "build-your-finance-department",
             "path": "/build-your-finance-department",
@@ -4429,7 +4589,9 @@
         "United Arab Emirates",
         "Saudi Arabia",
         "United States",
-        "Pakistan"
+        "Pakistan",
+        "United Kingdom",
+        "Ireland"
       ],
       "guides": [
         "A practical month-end close checklist for a small business.",
@@ -4437,7 +4599,7 @@
         "Build a review-ready UAE VAT records pack."
       ],
       "market_index_heading": "Accounting and finance support by country",
-      "market_index_intro": "Explore accounting and reporting support for the UAE, Saudi Arabia, the United States and Pakistan. Local tax and filing work is scoped separately.",
+      "market_index_intro": "Explore accounting and reporting support for the UAE, Saudi Arabia, the United States, Pakistan, the UK and Ireland. Local tax and filing work is scoped separately.",
       "insights_heading": "Practical finance guides for small businesses",
       "insights_intro": "Work through a month-end close, trace profit to cash and reconcile UAE VAT records with illustrated examples and checklists for small businesses."
     }
@@ -4455,6 +4617,7 @@
     },
     "social": {
       "linkedin": "https://www.linkedin.com/company/ledger-byte/",
+      "trustpilot": "https://www.trustpilot.com/review/ledgerbyte.io",
       "whatsapp": "https://wa.me/971561371569"
     },
     "status": "These links/contact values come from the public site and existing redesign; confirm official phone/WhatsApp before launch. Other social handles are not invented."

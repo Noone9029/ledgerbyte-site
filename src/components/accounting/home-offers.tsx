@@ -14,10 +14,10 @@ export function HomeOffers() {
       <div className="accounting-home-offer-grid">
         {homeUpdate.offers.map(offer => (
           <section className="accounting-home-offer" key={offer.name}>
-            <Link className="accounting-offer-overview" href={offer.priceHref ?? offer.href}>
+            <Link className="accounting-offer-overview" href={offer.enquiryHref ?? offer.href}>
               <h3>{offer.name}</h3>
-              <p className="accounting-offer-price"><span>From</span> AED {offer.price}<small>{offer.unit}</small></p>
-              {offer.priceLinkLabel && <span className="accounting-offer-destination">{offer.priceLinkLabel} <span aria-hidden="true">↗</span></span>}
+              <p className="accounting-offer-price"><span>From</span> AED {offer.price.toLocaleString("en-AE")}<small>{offer.unit}</small></p>
+              {offer.enquiryHref && <span className="accounting-offer-destination">Open enquiry form <span aria-hidden="true">↗</span></span>}
             </Link>
             <p className="accounting-offer-fit">{offer.fit}</p>
             <details className="accounting-offer-details">
@@ -25,13 +25,20 @@ export function HomeOffers() {
               <p>{offer.description}</p>
               <Link className="accounting-offer-scope" href={offer.href}>{offer.scope} ↗</Link>
             </details>
-            <a className="text-link" href={serviceWhatsAppHref(offer.name, marketNames["regions/uae"])} target="_blank" rel="noreferrer">{offer.cta}<ArrowUpRight aria-hidden="true" /></a>
+            {offer.enquiryHref ? (
+              <Link className="text-link" href={offer.enquiryHref}>{offer.cta}<ArrowUpRight aria-hidden="true" /></Link>
+            ) : (
+              <a className="text-link" href={serviceWhatsAppHref(offer.name, marketNames["regions/uae"])} target="_blank" rel="noreferrer">{offer.cta}<ArrowUpRight aria-hidden="true" /></a>
+            )}
           </section>
         ))}
       </div>
-      <aside className="accounting-builder-offer" aria-label="Finance team builder">
-        <Link className="text-link" href="/build-your-finance-department">Finance team builder<ArrowUpRight aria-hidden="true" /></Link>
-        <p>{homeUpdate.builderOffer}</p>
+      <aside className="accounting-builder-offer" aria-labelledby="estimate-offer-heading">
+        <div>
+          <h3 id="estimate-offer-heading">Finance Team Cost Estimate</h3>
+          <p>{homeUpdate.builderOffer}</p>
+        </div>
+        <Link className="text-link" href="/build-your-finance-department">Get an instant estimate<ArrowUpRight aria-hidden="true" /></Link>
       </aside>
     </section>
   );

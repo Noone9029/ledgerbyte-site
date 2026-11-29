@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { founder } from "@/content";
+import { accountingContact } from "@/content/accounting";
+import { bookkeepingMonthlyMinimum } from "@/content/finance-pricing";
 import { StructuredData } from "@/components/structured-data";
 import { getPageSeo } from "@/content/seo";
 import { buildSchemaGraph, buildWebPageSchema, ORGANIZATION_ID } from "@/lib/schema";
@@ -29,7 +31,7 @@ const serviceId = absoluteUrl(path) + "#service";
 const schema = buildSchemaGraph(
   { ...buildWebPageSchema({ path, name: page.title, description, dateModified: page.lastModified }), mainEntity: { "@id": serviceId } },
   {
-    "@type": "Service", "@id": serviceId, name: "Build your finance department",
+    "@type": "Service", "@id": serviceId, name: "Finance Team Cost Estimate",
     description, provider: { "@id": ORGANIZATION_ID }, areaServed: { "@type": "Country", name: "United Arab Emirates" },
     offers: {
       "@type": "Offer", name: "Finance essentials, 15 hours per month", url: absoluteUrl(path),
@@ -43,11 +45,11 @@ function Introduction() {
   return (
     <section className={`finance-intro accounting-wrap ${styles.intro}`} aria-labelledby="builder-title">
       <div className="intro-copy">
-        <p className="eyebrow">Finance team builder</p>
-        <h1 id="builder-title">Build your <em>finance department.</em></h1>
-        <p className="intro-lead" data-aeo-answer>A UAE finance team starts at <strong>AED 500/month before tax</strong> for 15 hours of bookkeeping, senior review and VAT filing. Adjust roles and hours to estimate your monthly cost.</p>
+        <p className="eyebrow">United Arab Emirates</p>
+        <h1 id="builder-title">Finance Team <em>Cost Estimate</em></h1>
+        <p className="intro-lead" data-aeo-answer>A UAE finance team starts at <strong>AED {bookkeepingMonthlyMinimum}/month before tax</strong> for 15 hours of bookkeeping, senior review and VAT filing. Adjust roles and hours to estimate your monthly cost.</p>
         <div className="intro-actions">
-          <a className="button button-amber" href="#builder">Build my team <span aria-hidden="true">↗</span></a>
+          <a className="button button-amber" href="#builder">Get an instant estimate <span aria-hidden="true">↗</span></a>
           <a className="finance-link" href="#people">Meet the people <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -97,7 +99,7 @@ function Business() {
       <div className="range-labels"><span>25</span><span>2,500</span></div>
     </div>
     <div className="workload-estimate" id="monthly-estimate">
-      <div><span>Estimated monthly cost for allocated hours</span><strong id="workload-price">{monthlyPrice}</strong><small>Minimum package · AED 500 for 15 hours before tax</small><small id="workload-scope" hidden>Some selected work needs a separate quote. See the breakdown.</small></div>
+      <div><span>Payable monthly estimate</span><strong id="workload-price">{monthlyPrice}</strong><small>Bookkeeping and VAT · AED {bookkeepingMonthlyMinimum}/month minimum before tax</small><small id="workload-scope" hidden>Some selected work needs a separate quote. See the breakdown.</small></div>
       <a className="finance-link" href="#estimate">View breakdown</a>
     </div>
   </section>;
@@ -136,6 +138,7 @@ function ComparisonDetails() {
     <details className="sources" id="method"><summary>How we compare hourly rates</summary>
       <p>Each comparison uses one published provider example for that role. The controller example is an offshore service for US firms, converted at AED 3.6725 per US dollar. The CFO example has a 24-hour minimum. Actual quotes depend on location, scope and commitment.</p>
       <p>For an in-house hire, we divide annual pay, gratuity accrual and employer expenses by available working hours. Team averages weight each role by the hours you select. Savings are the difference divided by the comparison rate.</p>
+      <p>We compare those rates with your payable monthly estimate divided by your allocated hours, including any adjustment for the package minimum.</p>
       <ul id="sources">{roles.map(role => <li key={role.name}>
         <b>{role.name}</b> · {role.marketNote}. <a href={role.url}>{role.source} provider benchmark</a> · <a href={role.salaryUrl}>{role.salarySource} salary guide</a>.
       </li>)}</ul>
@@ -148,7 +151,7 @@ function ComparisonDetails() {
 function Estimate() {
   return <aside className="estimate-card" id="estimate" aria-labelledby="plan">
     <p className="eyebrow">Your recommended team</p><h2 id="plan">Finance essentials</h2>
-    <div className="price"><small>Estimated department cost</small><div><span className="currency">AED</span> <strong id="monthly-total">{startingPrice}</strong> <small>/ month</small></div><p>Before tax · AED <span id="total">{(startingPrice / startingHours).toFixed(2)}</span>/hr blended</p></div>
+    <div className="price"><small>Payable monthly estimate</small><div><span className="currency">AED</span> <strong id="monthly-total">{startingPrice}</strong> <small>/ month</small></div><p>Before tax · AED <span id="total">{startingEstimate.hourly.toFixed(2)}</span>/hr blended</p></div>
     <a id="adjust-hours" className="finance-link" href="#role-hours" hidden>Adjust role hours <span aria-hidden="true">↑</span></a>
     <div id="savings" className="savings" />
     <div className="line mixhead"><b>Team allocation</b><span id="hours">{startingHours} hrs / mo</span></div>
@@ -157,12 +160,18 @@ function Estimate() {
       <span><i className="dot" style={{background: role.color}} />{role.name}<small className="allocation">{minimumHours[i]} h × AED {role.rate}/hr</small></span>
       <strong className="subtotal">AED {startingSubtotals[i]}</strong>
     </div>)}</div>
+    <dl className={styles.priceBreakdown}>
+      <div><dt>Allocated role hours</dt><dd>AED <span id="allocated-cost">{startingEstimate.allocatedCost}</span></dd></div>
+      <div><dt>Bookkeeping and VAT monthly minimum</dt><dd>AED {bookkeepingMonthlyMinimum}</dd></div>
+      <div id="minimum-adjustment-row" hidden={!startingEstimate.minimumAdjustment}><dt>Adjustment to reach the minimum</dt><dd>+AED <span id="minimum-adjustment">{startingEstimate.minimumAdjustment}</span></dd></div>
+    </dl>
     <p id="vat-included" className="included-service"><strong>VAT filing included</strong> in your bookkeeping hours.</p>
     <p id="covered-work" className="helper" />
     <p id="scope-note" className={styles.notice} hidden />
     <p id="comm" className="comm-summary">Preferred contact · Email · monthly check-in</p>
     <a className="cta button button-amber" id="discuss" href={createEnquiryHref(startingEstimate)}><span className="icon" data-icon="chat" aria-hidden="true" /><span id="discuss-label">Review my team with LedgerByte</span></a>
     <p className="footnote">Review and send your enquiry in WhatsApp or email.</p>
+    <a className="finance-link" href={accountingContact.social.trustpilot}>Read our Trustpilot reviews <span aria-hidden="true">↗</span></a>
   </aside>;
 }
 

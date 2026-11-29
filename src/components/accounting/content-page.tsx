@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { bookkeepingMonthlyMinimum } from "@/content/finance-pricing";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { StructuredData } from "@/components/structured-data";
 import {
@@ -110,7 +111,7 @@ export function Faqs({ items, heading = "Questions, answered." }: { items: Accou
   );
 }
 export function TeamGrid({ locale = "en", compact = false }: { locale?: "en" | "ar"; compact?: boolean }) {
-  const roles: Record<string, string> = { "Managing Partner": "الشريك الإداري", "CTO": "المدير التقني", "Financial Controller": "المراقب المالي", "Fractional Controller": "المراقب المالي الجزئي", "Customer Success Manager": "مديرة نجاح العملاء", "Senior Tax Consultant": "مستشار ضرائب أول" };
+  const roles: Record<string, string> = { "Managing Partner": "الشريك الإداري", "CTO": "المدير التقني", "Financial Controller": "المراقب المالي", "Fractional Controller": "المراقب المالي الجزئي", "Customer Success Manager": "مديرة نجاح العملاء" };
   return (
     <div className={compact ? "accounting-team-grid accounting-team-roster" : "accounting-team-grid"}>
       {(compact ? homeTeam : team).map((person) => (
@@ -192,7 +193,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
   const jurisdiction = filingOffer ? marketNames["regions/uae"] : serviceJurisdiction(service?.group);
   const market = marketNames[pageKey] ?? jurisdiction;
   const enquiryLocation = market ?? serviceEnquiryMarket(service);
-  const context = filingOffer?.name ?? service?.title ?? pageEnquiryServices[pageKey] ?? example?.service;
+  const context = filingOffer?.name ?? service?.title ?? page.formService ?? pageEnquiryServices[pageKey] ?? example?.service;
   const dimensions = enquiryDimensions(context ?? "", market ?? "");
   const serviceName = service?.title ?? filingOffer?.name;
   const mainEntity = serviceName ? absoluteUrl(page.path) + "#service"
@@ -274,7 +275,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
               {service.output} <a className="text-link" href="#section-2">Monthly payroll processing support ↓</a>
             </p>}
             {example && <p className="guide-publisher">By <Link href="/about">{SITE_NAME}</Link></p>}
-            <EnquiryLink label={page.cta} service={context} market={enquiryLocation} />
+            <EnquiryLink label={page.cta} service={context} market={enquiryLocation} form={Boolean(page.formService)} />
             {earlyContents && (
               <details className="accounting-toc-compact">
                 <summary>On this page</summary>
@@ -285,7 +286,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
           {filingOffer ? (
             <aside className="accounting-output">
               <p className="eyebrow">{filingOffer.name}</p>
-              <h2 className={exampleStyles.offerPrice}><small>From</small> AED {filingOffer.price} {filingOffer.unit && <small>{filingOffer.unit}</small>}</h2>
+              <h2 className={exampleStyles.offerPrice}><small>From</small> AED {filingOffer.price.toLocaleString("en-AE")} {filingOffer.unit && <small>{filingOffer.unit}</small>}</h2>
               <p>{filingOffer.description}</p>
               {pageKey === "services/corporate-tax-filing" && <p>The company approves its return and retains responsibility for payment.</p>}
               <hr />
@@ -323,11 +324,11 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
             </aside>
           ) : pageKey === "regions/uae" ? (
             <aside className="accounting-output">
-              <p className="eyebrow">Monthly bookkeeping</p>
-              <h2>From AED 500 per month</h2>
+              <p className="eyebrow">SME Accounting + VAT Filing</p>
+              <h2>From AED {bookkeepingMonthlyMinimum} per month</h2>
               <p>The starting team includes 15 hours and VAT filing. A senior accountant reviews reconciliations and flags balances that need your attention.</p>
               <hr />
-              <Link href="/build-your-finance-department">See the hours and price before tax ↗</Link>
+              <Link href="/build-your-finance-department">Get an instant estimate ↗</Link>
             </aside>
           ) : example ? (
             <aside className="accounting-output guide-example" aria-label="Worked example">

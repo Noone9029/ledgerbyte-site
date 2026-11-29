@@ -31,8 +31,8 @@ const aliases: Record<string, string> = {
 // Match a specific offer alongside its underlying service when a visitor asks for that offer.
 // A broad VAT query can include the return, registration and compliance as distinct destinations.
 const offerTerms: Record<string, string> = {
-  "tax-vat-compliance": "uae vat return filing quarterly prepare preparation support",
-  "accounting-bookkeeping": "sme accounting tax management monthly books",
+  "tax-vat-compliance": "standalone uae vat return filing quarterly prepare preparation support",
+  "accounting-bookkeeping": "uae sme accounting vat filing bookkeeping package tax management monthly books support",
   "corporate-tax-filing": "uae corporate tax review filing",
 };
 
@@ -74,13 +74,17 @@ export function findServices(term: string, category: string) {
   const tokens = query.split(" ").filter(Boolean);
   const keywords = tokens.filter(word => !fillerWords.has(word));
   const words = keywords.length ? keywords : tokens;
+  const packageIntent = words.includes("sme") || words.includes("package") || (
+    words.includes("vat") && words.some(word => ["bookkeeping", "accounting", "books", "monthly"].includes(word))
+  );
+  const filingIntent = words.includes("vat") || words.includes("review");
   return index.flatMap(({ service, scope, offer, offerNames, names, terms }) => {
     if (category && service.group !== category) return [];
     const href = contentPath(service.key);
     const rows = [];
-    const offerIntent = words.includes("vat") || words.includes("sme") || words.includes("review");
+    const offerIntent = offer?.enquiryHref ? packageIntent : filingIntent;
     if (offer && offerIntent && words.every(word => hasWord(offerNames, word))) {
-      rows.push({ service, scope: offer.fit, title: offer.name, href: offer.href, enquiry: offer.name, market: marketNames["regions/uae"], rank: 3 });
+      rows.push({ service, scope: offer.fit, title: offer.name, href: offer.enquiryHref ?? offer.href, enquiry: offer.name, market: marketNames["regions/uae"], rank: 3 });
     }
     if (words.every(word => hasWord(terms, word)) && rows[0]?.href !== href) {
       const rank = !query ? 0 : Number(words.every(word => hasWord(names, word))) + Number(names.includes(query));

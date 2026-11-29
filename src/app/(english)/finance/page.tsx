@@ -36,7 +36,7 @@ export default function FinancePage() {
         <div>
           <Link href="/finance/services">All {accountingServices.length} finance services ↗</Link>
           <Link href="/finance/services/fractional-cfo-advisory">Fractional CFO &amp; Finance Advisory ↗</Link>
-          <Link href="/build-your-finance-department">Estimate your finance team cost ↗</Link>
+          <Link href="/build-your-finance-department">Get an instant estimate ↗</Link>
         </div>
       </nav>
     </main>

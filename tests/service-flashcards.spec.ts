@@ -44,8 +44,7 @@ test("@nojs all finance discussions open WhatsApp with the corresponding public 
   }
   await page.goto("/finance");
   checkDraft((await page.getByRole("link", { name: "Discuss your requirements", exact: true }).getAttribute("href"))!, "accounting, tax or finance support");
-  await page.goto("/about/team/amir-ilyas");
-  checkDraft((await page.getByRole("link", { name: "Discuss this service" }).getAttribute("href"))!, "KSA VAT Services");
+  expect((await page.goto("/about/team/amir-ilyas"))?.status()).toBe(404);
 });
 
 test("homepage flashcards keep the original eight services and work with hover or click", async ({ page }) => {

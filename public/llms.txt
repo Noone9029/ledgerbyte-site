@@ -31,6 +31,8 @@
 
 - [Outsourced accounting and bookkeeping for UAE businesses](https://ledgerbyte.io/regions/uae)
 - [Bookkeeping and management reporting for US business needs.](https://ledgerbyte.io/regions/united-states)
+- [Bookkeeping and month-end close for UK businesses](https://ledgerbyte.io/regions/united-kingdom)
+- [Cash flow and management reporting for Irish businesses](https://ledgerbyte.io/regions/ireland)
 - [Bookkeeping and finance support for Pakistan business needs.](https://ledgerbyte.io/regions/pakistan)
 - [Build a connected finance process for your Saudi business.](https://ledgerbyte.io/regions/saudi-arabia)
 
@@ -43,7 +45,7 @@
 ## LedgerByte
 
 - [About us](https://ledgerbyte.io/about)
-- [Build your finance department](https://ledgerbyte.io/build-your-finance-department)
+- [Finance Team Cost Estimate](https://ledgerbyte.io/build-your-finance-department)
 - [How we work](https://ledgerbyte.io/how-we-work)
 - [UAE VAT return filing](https://ledgerbyte.io/uae-vat)
 - [Markets](https://ledgerbyte.io/regions)

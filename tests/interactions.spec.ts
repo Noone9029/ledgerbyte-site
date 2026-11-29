@@ -54,14 +54,13 @@ test("about team places Muhammad Ahmad immediately after Haider", async ({
   await page.goto("/about");
 
   const teamCards = page.locator(".team-card");
-  await expect(teamCards).toHaveCount(6);
+  await expect(teamCards).toHaveCount(5);
   await expect(teamCards.locator("h2")).toHaveText([
     "Haider Ali",
     "Muhammad Ahmad",
     "Faisal Nawaz",
     "Sayyam Nasir",
     "Alina Khalid",
-    "Amir Ilyas",
   ]);
 
   const muhammadCard = teamCards.nth(1);

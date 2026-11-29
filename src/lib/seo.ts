@@ -72,7 +72,7 @@ export function createMetadata({
   const formattedTitle = formatSeoTitle(title);
   const filingOffer = filingOfferForPath(path);
   const startingFee = filingOffer && !draft
-    ? `From AED ${filingOffer.price}${filingOffer.unit === "/ return" ? " per return" : ""}. `
+    ? `From AED ${filingOffer.price.toLocaleString("en-AE")}${filingOffer.unit === "/ return" ? " per return" : ""}. `
     : "";
   const formattedDescription = formatMetaDescription(startingFee + description);
   const shouldIndex = isIndexableEnvironment && !noIndex;

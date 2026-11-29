@@ -34,8 +34,7 @@ export function AccountingHome() {
             <p className="accounting-lead" data-aeo-answer>{home.intro}</p>
             <div className="hero-actions">
               <Link className="button button-amber" href="/build-your-finance-department">
-                <span className="accounting-builder-label">Build your finance department</span>
-                <span className="accounting-builder-label-short">Build my team</span>
+                Get an instant estimate
                 <ArrowUpRight aria-hidden="true" />
               </Link>
               <a className="text-link" href="#offers">Explore UAE offers<ArrowUpRight aria-hidden="true" /></a>
@@ -79,7 +78,7 @@ export function AccountingHome() {
           <aside className="accounting-home-department">
             <h3><Link href="/finance/services/finance-department-outsourcing">Full finance department outsourcing<ArrowUpRight aria-hidden="true" /></Link></h3>
             <div className="accounting-department-actions">
-              <Link className="text-link" href="/build-your-finance-department">Estimate your team cost<ArrowUpRight aria-hidden="true" /></Link>
+              <Link className="text-link" href="/build-your-finance-department">Get an instant estimate<ArrowUpRight aria-hidden="true" /></Link>
               <a className="text-link" href={catalogueWhatsAppHref("finance-department-outsourcing")} target="_blank" rel="noreferrer">Discuss full finance support<ArrowUpRight aria-hidden="true" /></a>
             </div>
           </aside>
@@ -131,6 +130,7 @@ export function AccountingHome() {
             <div className="accounting-home-enquiry-actions">
               <a className="button button-amber" href={accountingContact.social.whatsapp} target="_blank" rel="noreferrer">Chat on WhatsApp<ArrowUpRight aria-hidden="true" /></a>
               <Link className="text-link" href="/contact#enquiry-heading">Open enquiry form<ArrowUpRight aria-hidden="true" /></Link>
+              <a className="text-link" href={accountingContact.social.trustpilot} target="_blank" rel="noreferrer">Read our Trustpilot reviews<ArrowUpRight aria-hidden="true" /></a>
             </div>
           </div>
           <div className="accounting-home-contact-details">

@@ -68,6 +68,8 @@ test("mobile primary actions leave the WhatsApp hit target clear", async ({ page
     await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
     for (const [path, selector] of [
       ["/", ".accounting-home-hero .button"],
+      ["/", "#offers .accounting-home-offer:last-child .accounting-offer-price"],
+      ["/", "#contact a[href*='trustpilot.com']"],
       ["/finance", ".accounting-hub-link"],
       ["/finance/services/ksa-company-formation", ".accounting-detail-hero .button"],
       ["/uae-vat", ".accounting-detail-hero .button"],

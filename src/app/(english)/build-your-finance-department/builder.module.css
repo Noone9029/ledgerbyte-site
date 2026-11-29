@@ -63,6 +63,28 @@ main:global(.finance-builder) .workspace {
   line-height: 1.5;
 }
 
+.priceBreakdown {
+  margin: 20px 0;
+  padding-block: 10px;
+  border-block: 1px solid var(--line-dark);
+  font-size: .9rem;
+}
+
+.priceBreakdown > div:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 4px;
+}
+
+.priceBreakdown dd {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 900px) {
   .workspace {
     --builder-action-gutter: var(--mobile-action-gutter, calc(68px + env(safe-area-inset-right, 0px)));

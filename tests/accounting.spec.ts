@@ -91,6 +91,8 @@ test("@nojs service, market and forecast references link to their canonical page
       ["Saudi Arabia", "/regions/saudi-arabia"],
       ["US", "/regions/united-states"],
       ["Pakistan", "/regions/pakistan"],
+      ["UK", "/regions/united-kingdom"],
+      ["Ireland", "/regions/ireland"],
       ["ZATCA filing support", "/finance/services/zatca-filing"],
     ],
     "/regions/uae": [["Internal audit", "/finance/services/internal-audit"]],
@@ -106,6 +108,20 @@ test("@nojs service, market and forecast references link to their canonical page
     for (const [label, href] of references) {
       await expect(copy.locator(`a[href="${href}"]`), `${path} → ${href}`).toHaveText(label);
     }
+  }
+});
+
+test("UK and Ireland campaigns open the enquiry form with the matching market and service", async ({ page }) => {
+  for (const [path, country, service] of [
+    ["/regions/united-kingdom", "United Kingdom", "Accounting & Bookkeeping"],
+    ["/regions/ireland", "Ireland", "Cash Flow & Working Capital"],
+  ]) {
+    await page.goto("/regions");
+    await page.locator(`main a[href="${path}"]`).click();
+    await expect(page).toHaveURL(new RegExp(path + "$"));
+    await page.locator(".accounting-detail-hero .button").click();
+    await expect(page.getByLabel("Business location")).toHaveValue(country);
+    await expect(page.getByLabel("Support you need")).toHaveValue(service);
   }
 });
 
@@ -138,9 +154,9 @@ test("@nojs the corporate tax calendar maps period-end months to the standard fi
 });
 
 test("filing prices survive the handoff and worked examples reconcile", async ({ page }) => {
-  for (const route of ["/uae-vat", "/finance/services/corporate-tax-filing"]) {
+  for (const [route, price] of [["/uae-vat", "750"], ["/finance/services/corporate-tax-filing", "1,000"]]) {
     await page.goto(route);
-    await expect(page.locator(".accounting-detail-hero aside")).toContainText("AED 750");
+    await expect(page.locator(".accounting-detail-hero aside")).toContainText(`AED ${price}`);
   }
   await page.goto("/");
   await page.getByRole("link", { name: "See the calculation" }).click();
@@ -241,7 +257,7 @@ test("finance navigation, homepage example and team details follow the approved 
   await expect(
     page.locator(".accounting-home-hero + #offers + #worked-example"),
   ).toBeVisible();
-  await expect(page.locator('a[href*="trustpilot.com"]')).toHaveCount(0);
+  await expect(page.locator("#contact").getByRole("link", { name: "Read our Trustpilot reviews" })).toHaveAttribute("href", "https://www.trustpilot.com/review/ledgerbyte.io");
   await expect(page.locator(".accounting-home-example")).toContainText("−AED 20,000");
   await page.goto("/about");
   await expect(page.locator(".accounting-team-grid")).toContainText(
@@ -480,7 +496,7 @@ test("the supplied founder portrait and team credentials follow visitors from th
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", portrait);
 
   await page.goto("/about");
-  await expect(page.locator(".accounting-team-grid article")).toHaveCount(6);
+  await expect(page.locator(".accounting-team-grid article")).toHaveCount(5);
   const founderPhotos = page.locator('main a[href="/about/team/haider-ali"] img');
   await expect(founderPhotos).toHaveCount(2);
   for (const photo of await founderPhotos.all()) await expect(photo).toHaveAttribute("src", portrait);

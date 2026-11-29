@@ -27,7 +27,7 @@ test.describe("mobile analytics consent", () => {
         await expect(panel).toBeVisible();
         const hero = page.locator(path === "/" ? ".accounting-home-hero" : "main");
         const action = hero.getByRole("link", {
-          name: path === "/" && width >= 380 ? "Build your finance department" : "Build my team",
+          name: "Get an instant estimate",
           exact: true,
         });
         const panelBox = (await panel.boundingBox())!;

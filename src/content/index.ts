@@ -171,19 +171,7 @@ export const homeTeam: TeamMember[] = [
   },
 ];
 
-export const team: TeamMember[] = [
-  founder,
-  ...homeTeam,
-  {
-    name: "Amir Ilyas",
-    role: "Senior Tax Consultant",
-    credentials: "FCCA | 12+ years of experience in KSA Accounting & Taxation",
-    image: "/team/studio/amir-ilyas.webp",
-    description:
-      "Expert in regulatory requirements with a proven record of guiding businesses through complex tax landscapes, ensuring compliance and sustainable financial growth.",
-    source: "rendered-text/ledgerbyte.io/about-us.txt",
-  },
-];
+export const team: TeamMember[] = [founder, ...homeTeam];
 
 export const financeTools = [
   "Zoho",

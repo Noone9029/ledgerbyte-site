@@ -1,13 +1,15 @@
+import { bookkeepingMonthlyMinimum } from '@/content/finance-pricing';
+
 const etqaan = 'https://etqaan.ae/uae-salary-guide-2026/';
 
 const charterhouse = 'https://www.charterhouseme.ae/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMGdPTXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ%3D%3D--7a91f08d6f61672fb8578801b0dab6d5aa0441a8/All%20Sectors%20Salary%20Survey%202026.pdf';
 
 export const roles = [
-  {name:'Fractional CFO', rate:160, market:500, grossAnnual:810000, color:'var(--amber-400)', marketNote:'On-demand CFO, Dubai, AED 500–750/hr with a 24-hour minimum', source:'My Taxman',url:'https://mytaxman.ae/cfo-services-dubai/',salarySource:'Etqaan',salaryUrl:etqaan},
+  {name:'Fractional CFO', rate:150, market:500, grossAnnual:810000, color:'var(--amber-400)', marketNote:'On-demand CFO, Dubai, AED 500–750/hr with a 24-hour minimum', source:'My Taxman',url:'https://mytaxman.ae/cfo-services-dubai/',salarySource:'Etqaan',salaryUrl:etqaan},
   {name:'Fractional controller', rate:100, market:40*3.6725, grossAnnual:420000, color:'var(--amber-500)',marketNote:'Offshore controller serving US firms, USD 40–75/hr',source:'Madras Accountancy',url:'https://madrasaccountancy.com/blog-posts/outsourced-controller-services-pricing-2026',salarySource:'Charterhouse',salaryUrl:charterhouse},
-  {name:'Senior accountant', rate:50, market:150, grossAnnual:138000, color:'var(--stone-250)',marketNote:'Dubai accounting services, AED 150–400/hr',source:'EBS',url:'https://www.ebs.ae/how-much-do-accounting-services-cost-in-dubai-2026-pricing-models/',salarySource:'Etqaan',salaryUrl:etqaan},
-  {name:'Junior accountant',rate:30,market:40,grossAnnual:66000,color:'var(--stone-400)',marketNote:'UAE bookkeeping, from AED 40/hr',source:'Prosper Craft',url:'https://prospercraftaccounting.com/ae/',salarySource:'Etqaan',salaryUrl:etqaan},
-  {name:'Junior admin support',rate:20,market:40,grossAnnual:120000,color:'var(--ivory-100)',marketNote:'General administrative virtual assistant in Dubai, AED 40–70/hr',source:'TaxAdvisors',url:'https://taxadvisors.ae/guides/cost-of-freelance-virtual-assistant-dubai-2026/',salarySource:'Charterhouse (administration support)',salaryUrl:charterhouse}
+  {name:'Senior accountant', rate:60, market:150, grossAnnual:138000, color:'var(--stone-250)',marketNote:'Dubai accounting services, AED 150–400/hr',source:'EBS',url:'https://www.ebs.ae/how-much-do-accounting-services-cost-in-dubai-2026-pricing-models/',salarySource:'Etqaan',salaryUrl:etqaan},
+  {name:'Junior accountant',rate:35,market:40,grossAnnual:66000,color:'var(--stone-400)',marketNote:'UAE bookkeeping, from AED 40/hr',source:'Prosper Craft',url:'https://prospercraftaccounting.com/ae/',salarySource:'Etqaan',salaryUrl:etqaan},
+  {name:'Junior admin support',rate:25,market:40,grossAnnual:120000,color:'var(--ivory-100)',marketNote:'General administrative virtual assistant in Dubai, AED 40–70/hr',source:'TaxAdvisors',url:'https://taxadvisors.ae/guides/cost-of-freelance-virtual-assistant-dubai-2026/',salarySource:'Charterhouse (administration support)',salaryUrl:charterhouse}
 ];
 
 export const industries = [
@@ -18,14 +20,20 @@ export const industries = [
 
 export const minimumHours=[0,0,4,8,3];
 export const includedWork = 'Bookkeeping with VAT filing';
-export const startingHours = minimumHours.reduce((sum, hours) => sum + hours, 0);
-const startingSubtotals = roles.map((role, i) => minimumHours[i] * role.rate);
-const startingPrice = startingSubtotals.reduce((sum, subtotal) => sum + subtotal, 0);
+function priceHours(hours) {
+  const totalHours = hours.reduce((sum, count) => sum + count, 0);
+  const subtotals = roles.map((role, i) => hours[i] * role.rate);
+  const allocatedCost = subtotals.reduce((sum, subtotal) => sum + subtotal, 0);
+  const monthly = Math.max(allocatedCost, bookkeepingMonthlyMinimum);
+  return { totalHours, subtotals, allocatedCost, minimumAdjustment: monthly - allocatedCost, monthly, hourly: monthly / totalHours };
+}
+
 export const startingEstimate = {
   name: 'Finance essentials', industry: industries[0][0], volume: 150, work: [includedWork],
-  hours: minimumHours, subtotals: startingSubtotals, monthly: startingPrice, hourly: startingPrice / startingHours,
+  hours: minimumHours, ...priceHours(minimumHours),
   channel: 'Email', cadence: 'Monthly',
 };
+export const startingHours = startingEstimate.totalHours;
 
 const number = value => value.toLocaleString('en-US');
 const money = value => value.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -45,21 +53,23 @@ function inRange(value, min, max) {
   return Number.isFinite(value) && value >= min && value <= max;
 }
 
-export function createEnquiryHref({name, industry, volume, work, pending = [], hours, subtotals, monthly, hourly, channel, cadence, callbackNumber = ''}, delivery = channel) {
+export function createEnquiryHref({name, industry, volume, work, pending = [], hours, subtotals, allocatedCost, minimumAdjustment, monthly, hourly, channel, cadence, callbackNumber = ''}, delivery = channel) {
   const summary = [
     'Hello LedgerByte, I would like to discuss my '+name.toLowerCase()+' estimate.',
     industry+' | '+volume+' transactions/month',
     'Work covered by these hours: '+(work.join(', ') || 'Custom role hours only'),
     ...(pending.length ? [pendingWorkLabel+': '+pending.join(', ')+'. The estimate covers the hours shown.'] : []),
     ...roles.flatMap((role,i)=>hours[i]?[role.name+' · '+hours[i]+' h/month at AED '+role.rate+'/hr = AED '+number(subtotals[i])+'/month']:[]),
-    'Minimum package: AED 500/month for 15 hours of bookkeeping, senior review and VAT filing.',
-    'Estimated department cost: AED '+number(monthly)+'/month before tax.',
+    'Allocated role hours: AED '+number(allocatedCost)+'/month.',
+    'Bookkeeping and VAT monthly minimum: AED '+number(bookkeepingMonthlyMinimum)+'.',
+    ...(minimumAdjustment ? ['Adjustment to reach the minimum: AED '+number(minimumAdjustment)+'.'] : []),
+    'Payable estimate: AED '+number(monthly)+'/month before tax.',
     'Blended hourly rate: AED '+money(hourly)+'/hr before tax.',
     'Preferred contact: '+channel+'; '+cadence.toLowerCase()+' check-in. Please confirm scope and availability.',
     ...(channel === 'Phone' ? ['Please call me back. My phone number (including country code): '+(callbackNumber.trim() || '[enter your number]')] : [])
   ].join('\n');
   if (delivery === 'WhatsApp') return 'https://wa.me/971561371569?text='+encodeURIComponent(summary);
-  return 'mailto:info@ledgerbyte.io?subject='+encodeURIComponent('Finance department estimate — '+name)+'&body='+encodeURIComponent(summary);
+  return 'mailto:info@ledgerbyte.io?subject='+encodeURIComponent('Finance Team Cost Estimate — '+name)+'&body='+encodeURIComponent(summary);
 }
 
 /** Initialise the owner-approved calculator on one mounted builder. */
@@ -170,7 +180,7 @@ export function initializeBuilder(root) {
   roles.forEach((role,index) => {
     const row=document.createElement('div');
     row.className='quote-row';
-    row.innerHTML='<div class="role-top"><strong>'+role.name+'</strong><span class="rate">AED '+role.rate+'/hr</span><label><span>Hours/mo</span><input type="number" min="0" max="1000" step="1" id="role-'+index+'" aria-label="'+role.name+' monthly hours"></label></div><div class="role-savings"><span>'+role.source+(index===1?' (US offshore)':'')+' · <b>'+difference(role.rate,role.market)+'</b> vs AED '+money(role.market)+'/hr</span><span id="hiring-'+index+'"></span></div>';
+    row.innerHTML='<div class="role-top"><strong>'+role.name+'</strong><span class="rate">AED '+role.rate+'/hr</span><label><span>Hours/mo</span><input type="number" min="0" max="1000" step="1" id="role-'+index+'" aria-label="'+role.name+' monthly hours"></label></div><div class="role-savings"><span>'+role.source+(index===1?' (US offshore)':'')+' · AED '+money(role.market)+'/hr</span><span id="hiring-'+index+'"></span></div>';
     byId('roles').append(row);
     const input=byId('role-'+index);
     input.min=minimumHours[index];
@@ -247,13 +257,14 @@ export function initializeBuilder(root) {
       const short = service.hours.some((h, i) => h > 0 && hours[i] < suggested[i]);
       (short ? pending : work).push(service.name);
     }
-    const totalHours=hours.reduce((sum,h)=>sum+h,0);
+    const pricing = priceHours(hours);
+    const { totalHours, subtotals, allocatedCost, minimumAdjustment, monthly, hourly } = pricing;
     const houseRates=roles.map((_,i)=>inHouseRate(i));
     const blend=rates=>totalHours ? rates.reduce((sum,rate,i)=>sum+rate*hours[i],0)/totalHours : 0;
-    const subtotals=hours.map((h,i)=>h*roles[i].rate);
-    const monthly=subtotals.reduce((sum,amount)=>sum+amount,0);
-    const hourly=totalHours ? monthly/totalHours : 0;
     byId('monthly-total').textContent=number(monthly);
+    byId('allocated-cost').textContent=number(allocatedCost);
+    byId('minimum-adjustment').textContent=number(minimumAdjustment);
+    byId('minimum-adjustment-row').hidden=minimumAdjustment===0;
     byId('workload-price').textContent='AED '+number(monthly)+' / month';
     const comparisons=[['Market benchmark',blend(roles.map(role=>role.market))],['In-house hire',blend(houseRates)]];
     byId('capacity').textContent=number(capacity())+' available working hours per hire per year, from '+number(scheduledHours)+' scheduled hours.';
@@ -277,7 +288,7 @@ export function initializeBuilder(root) {
     byId('mobile-price').textContent=totalHours?'AED '+number(monthly)+' / month':'Choose your roles';
     byId('mix').replaceChildren();byId('segments').replaceChildren();
     roles.forEach((role,i)=>{
-      byId('hiring-'+i).innerHTML='In-house · <b>'+difference(role.rate,houseRates[i])+'</b> vs AED '+money(houseRates[i])+'/hr';
+      byId('hiring-'+i).textContent='In-house · AED '+money(houseRates[i])+'/hr';
       if(!hours[i]) return;
       const segment=document.createElement('span');
       segment.style.background=role.color;segment.style.flex=String(hours[i]);
@@ -296,7 +307,7 @@ export function initializeBuilder(root) {
     const updateDraft = () => {
       const estimate = {
         name, industry: industries[Number(byId('industry').value)][0], volume: byId('volume').value,
-        work, pending, hours, subtotals, monthly, hourly, channel, cadence, callbackNumber: callback.value
+        work, pending, hours, ...pricing, channel, cadence, callbackNumber: callback.value
       };
       byId('discuss').href = createEnquiryHref(estimate);
       floatingWhatsApp.href = createEnquiryHref(estimate, 'WhatsApp');
@@ -304,7 +315,7 @@ export function initializeBuilder(root) {
     updateDraft();
     callback.oninput = updateDraft;
     byId('discuss').setAttribute('aria-disabled',String(!totalHours));
-    byId('status').textContent=name+'. '+totalHours+' hours. Estimated department cost is AED '+number(monthly)+' per month. Your blended rate is AED '+money(hourly)+' per hour.'+(pending.length?' '+pendingWorkLabel+': '+pending.join(', ')+'.':'');
+    byId('status').textContent=name+'. '+totalHours+' hours. Your payable estimate is AED '+number(monthly)+' per month. Your blended rate is AED '+money(hourly)+' per hour.'+(pending.length?' '+pendingWorkLabel+': '+pending.join(', ')+'.':'');
     saveSession();
   }
   byId('industry').addEventListener('change',recommend);

@@ -1,6 +1,7 @@
 import { buildPersonId, buildPersonPath } from "@/lib/person-identity";
 export { buildPersonId, buildPersonPath } from "@/lib/person-identity";
 import { contactDetails, team } from "@/content";
+import { marketNames } from "@/content/accounting";
 import { getPageSeo, type SeoPagePath } from "@/content/seo";
 import { homeUpdate } from "@/content/home-update";
 import { absoluteUrl, SITE_LANGUAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -52,7 +53,7 @@ export function buildGlobalSchema(): JsonLdNode {
       email: contactDetails.email,
       telephone: contactDetails.phoneHref,
       address: postalAddress,
-      areaServed: serviceAreas,
+      areaServed: Object.values(marketNames).map(name => ({ "@type": "Country", name })),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",

@@ -1,25 +1,28 @@
-// Content from Haider's November 20 source ZIP, adapted into the existing site.
+import { marketNames, serviceContactHref } from "./accounting";
+import { bookkeepingMonthlyMinimum } from "./finance-pricing";
+
+const smePackageName = "SME Accounting + VAT Filing";
 export const homeUpdate = {
   heroLead: "Why hire one accountant when you can get a finance team? Start with the books, tax returns or cash forecast you need today. Bring in a controller or fractional CFO when your next decision calls for one.",
-  builderOffer: "From AED 500/month before tax for 15 hours, including bookkeeping, senior review and VAT filing.",
+  builderOffer: `From AED ${bookkeepingMonthlyMinimum}/month before tax for 15 hours, including bookkeeping, senior review and VAT filing.`,
   offers: [
     {
-      name: "SME Accounting & Tax Management",
+      name: smePackageName,
+      previousNames: ["SME Accounting & Tax Management"],
       serviceSlug: "accounting-bookkeeping",
-      fit: "Monthly books and tax work, quoted separately from the team builder.",
-      description: "Keep your books current and plan for upcoming tax work. We agree which records and deadlines your monthly fee covers.",
-      price: 500,
+      fit: "Monthly bookkeeping, senior review and UAE VAT filing.",
+      description: "We keep your books current and file your UAE VAT return after you approve it and authorize us to submit.",
+      price: bookkeepingMonthlyMinimum,
       unit: "/ month",
       service: "Accounting & Bookkeeping",
       cta: "Discuss SME support",
-      priceHref: "/build-your-finance-department",
-      priceLinkLabel: "Build your finance department",
+      enquiryHref: serviceContactHref(smePackageName, marketNames["regions/uae"]),
       href: "/regions/uae",
       scope: "UAE accounting and bookkeeping services",
     },
     {
-      name: "VAT Return Filing",
-      previousNames: ["VAT Return Support"],
+      name: "UAE VAT Return Filing",
+      previousNames: ["VAT Return Filing", "VAT Return Support"],
       serviceSlug: "tax-vat-compliance",
       fit: "Preparation and filing for one UAE VAT return.",
       description: "We check your VAT records and prepare your return. Once you approve it and authorize us to submit, we file it for you.",
@@ -36,8 +39,8 @@ export const homeUpdate = {
       serviceSlug: "corporate-tax-filing",
       fit: "Preparation and filing for the agreed corporate tax period.",
       description: "We prepare your corporate tax return and share it with you for review. Once you approve the return and authorize us to submit it, we file it for you.",
-      price: 750,
-      unit: "",
+      price: 1000,
+      unit: "/ return",
       service: "UAE Corporate Tax Return Filing",
       cta: "File your corporate tax return now",
       href: "/finance/services/corporate-tax-filing",
@@ -71,12 +74,6 @@ export const homeUpdate = {
   ],
   preparation: "For our first conversation, tell us where you operate, which accounting system you use and the last month you closed. Mention any backlog or upcoming deadline. A short overview is enough.",
   founder: "That’s the question I want your numbers to help you answer. Can you take on a bigger project without tying up too much cash? Can you hire now and still cover next month’s commitments? I started LedgerByte to bring the books, tax work and financial planning together, so you can see what a decision will cost before you make it.",
-  faqs: [
-    { question: "What does AED 500 per month cover in the builder and the SME offer?", answer: "The finance team builder starts at AED 500 per month before tax for 15 hours. Bookkeeping includes VAT filing, and the monthly fee depends on the role hours you choose. SME Accounting & Tax Management also starts at AED 500 per month. We quote it separately after agreeing which records and deadlines the work covers. Standalone VAT Return Filing starts at AED 750 per return." },
-    { question: "What affects the final price?", answer: "We look at the period to cover, the number of transactions and any gaps in the records. For example, tell us if earlier months still need reconciling so we can agree on that work before we quote." },
-    { question: "Does SME Accounting & Tax Management include all four pillars?", answer: "The starting price applies to SME Accounting & Tax Management. Controller and fractional CFO services are separately scoped and quoted. Discuss the combination your business needs." },
-    { question: "Can I start with just one service?", answer: "Yes. You can start with one task, such as a VAT return or a month-end close. If you’re unsure where to start, tell us what’s due next." },
-  ],
 };
 
 export function filingOfferForPath(path: string) {

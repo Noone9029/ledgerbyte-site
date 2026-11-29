@@ -18,6 +18,7 @@ export interface AccountingPage {
   heading: string;
   intro: string;
   cta: string;
+  formService?: string;
   cardStrapline?: string;
   eyebrow?: string;
   hero_note?: string;
@@ -79,6 +80,8 @@ export const marketNames: Record<string, string> = {
   "regions/uae": "United Arab Emirates",
   "regions/saudi-arabia": "Saudi Arabia",
   "regions/united-states": "United States",
+  "regions/united-kingdom": "United Kingdom",
+  "regions/ireland": "Ireland",
   "regions/pakistan": "Pakistan",
 };
 export function serviceJurisdiction(group?: string) {
