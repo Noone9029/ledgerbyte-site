@@ -12,10 +12,13 @@ export const roles = [
   {name:'Junior admin support',rate:25,market:40,grossAnnual:120000,color:'var(--ivory-100)',marketNote:'General administrative virtual assistant in Dubai, AED 40–70/hr',source:'TaxAdvisors',url:'https://taxadvisors.ae/guides/cost-of-freelance-virtual-assistant-dubai-2026/',salarySource:'Charterhouse (administration support)',salaryUrl:charterhouse}
 ];
 
+const professionalServicesMultiplier = 1;
+// Saved estimates store the industry index, so append new options to this list.
 export const industries = [
-  ['Professional services',1],['Retail & e-commerce',1.30],['Technology & SaaS',1.15],
+  ['Professional services',professionalServicesMultiplier],['Retail & e-commerce',1.30],['Technology & SaaS',1.15],
   ['Construction & real estate',1.40],['Hospitality & restaurants',1.25],
-  ['Manufacturing & distribution',1.45],['Healthcare',1.20],['Other industry',1.10]
+  ['Manufacturing & distribution',1.45],['Healthcare',1.20],['Other industry',1.10],
+  ['Event management',professionalServicesMultiplier]
 ];
 
 export const minimumHours=[0,0,4,8,3];
