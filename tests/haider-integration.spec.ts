@@ -324,6 +324,8 @@ test("finance builder keeps displayed prices and all enquiry channels in sync", 
   await expect(page.locator("#savings .comparison").first()).toContainText("28% lower");
   await expect(page.locator("#estimate").getByRole("link", { name: "Read our Trustpilot reviews" }))
     .toHaveAttribute("href", "https://www.trustpilot.com/review/ledgerbyte.io");
+  await expect(page.locator("#estimate").getByRole("link", { name: "Book a 30-minute intro call", exact: true }))
+    .toHaveAttribute("href", "https://calendar.app.google/iiXfgRSfJQorNTiD8");
   await page.getByRole("spinbutton", { name: "Senior accountant monthly hours", exact: true }).fill("5");
   await expect(page.locator("#monthly-total")).toHaveText("750");
   await expect(page.locator("#hours")).toHaveText("16 hrs / mo");

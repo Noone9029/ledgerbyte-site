@@ -171,6 +171,9 @@ function Estimate() {
     <p id="comm" className="comm-summary">Preferred contact · Email · monthly check-in</p>
     <a className="cta button button-amber" id="discuss" href={createEnquiryHref(startingEstimate)}><span className="icon" data-icon="chat" aria-hidden="true" /><span id="discuss-label">Review my team with LedgerByte</span></a>
     <p className="footnote">Review and send your enquiry in WhatsApp or email.</p>
+    <a className={`cta button button-outline ${styles.bookingButton}`} href="https://calendar.app.google/iiXfgRSfJQorNTiD8" target="_blank" rel="noreferrer">
+      Book a 30-minute intro call <span aria-hidden="true">↗</span>
+    </a>
     <a className="finance-link" href={accountingContact.social.trustpilot}>Read our Trustpilot reviews <span aria-hidden="true">↗</span></a>
   </aside>;
 }

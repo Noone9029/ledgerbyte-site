@@ -150,6 +150,10 @@
     "source": "Search excerpt assembled from the archive's rendered-text/ledgerbyte.io/services.txt (Accounting software setup and configuration), services__accounting-automation-systems.txt (Xero, QuickBooks, Zoho Books and approval-flow design), services__payroll-wps-management.txt (approval workflows), and the already published automation introduction (Our Sharjah team maps; tests the controls). The section heading pairs the existing Accounts Payable service name with the archived approval workflows wording. The supplier exceptions log is the title of the linked deliverable.",
     "value": "Accounting software setup and configuration for Xero, QuickBooks and Zoho Books. Our Sharjah team maps accounts payable approval workflows and tests the controls.\nAccounts payable approval workflows"
   },
+  "estimateBookingButton": {
+    "source": "Ahmad approved the 30-minute call and supplied the button wording on December 3, 2026.",
+    "value": "Book a 30-minute intro call"
+  },
   "novemberFinanceEstimate": {
     "source": "Haider’s November 25 update, approved for local implementation by Ahmad on November 29. Estimate name, button wording, role rates, monthly minimum, and pre-tax breakdown reflect his requested payable calculation. The Trustpilot link is the public review link he supplied.",
     "value": "Finance Team Cost Estimate | LedgerByte\nEstimate monthly UAE finance team costs by role and hours. The bookkeeping and VAT package starts at AED 750/month before tax.\nFinance Team Cost Estimate\nGet an instant estimate\nRead our Trustpilot reviews\nWe compare those rates with your payable monthly estimate divided by your allocated hours, including any adjustment for the package minimum.\nBookkeeping and VAT monthly minimum\nAdjustment to reach the minimum\nThe standard 15-hour allocation is AED 595. The payable estimate is AED 750 before tax, or AED 50 per hour."
