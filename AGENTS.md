@@ -29,7 +29,15 @@ npm run seo:indexnow    # Notify IndexNow engines after production deploys
 npm run test:e2e        # Run Playwright route, interaction, and a11y checks
 npm run lint            # Run ESLint
 npm run build           # Type-check and create the production build
+npm run build:preview   # Build with preview indexing rules before browser/SEO checks
 ```
+
+Run `npm run build:preview` before browser and SEO suites. Next.js evaluates
+headers and static metadata at build time, so the test server's runtime preview
+variables alone are insufficient. `npm test` creates this preview build before
+its browser checks. Keep `npm run build` for deployment-environment builds.
+Stop any existing local test server before rebuilding so Playwright does not
+reuse a server with an older build.
 
 ## Coding Style & Naming Conventions
 
@@ -57,6 +65,23 @@ Keep `public/llms.txt`, team profile entities, and the IndexNow key file
 available. IndexNow is a public ownership token, not an application secret.
 
 ## Commits and Pull Requests
+
+The canonical repository for `ledgerbyte.io` is
+`https://github.com/Noone9029/ledgerbyte-site`.
+
+Haider's standing website-update workflow, confirmed on 9 December 2026:
+
+1. Fetch the latest `main` before starting each update and work on a separate
+   branch based on it. Preserve any existing uncommitted work.
+2. Implement the requested changes and verify the affected behavior. Compare
+   older requests with the current source and its provenance before changing
+   pricing, approved copy, or design.
+3. Push the update branch to this same repository and open a pull request
+   targeting `main`.
+4. Leave the pull request open for Ahmad's review and merge approval. Return the
+   PR link with the changes, verification results, and any remaining limitations.
+   Do not push directly to `main`, merge the PR, enable auto-merge, or deploy to
+   production as part of preparing an update.
 
 Use concise imperative commits. Before review, run provenance, visual, SEO,
 browser, lint, and build checks. Pull requests should list affected routes,
