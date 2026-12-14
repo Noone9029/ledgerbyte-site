@@ -572,7 +572,8 @@
           "heading": "What you receive",
           "paragraphs": [
             "An agreed management pack, a KPI definition sheet and commentary on the material movements. Depending on the scope, the pack may include the profit and loss, balance sheet, cash summary, receivables ageing and department or project analysis where the records support it.",
-            "For each key measure, the reader should be able to identify the period, comparison, source and any estimate. This is management reporting, not an audit or assurance opinion."
+            "For each key measure, the reader should be able to identify the period, comparison, source and any estimate. This is management reporting, not an audit or assurance opinion.",
+            "[Cash flow and management reporting for Irish businesses](/regions/ireland)"
           ],
           "bullets": []
         },
@@ -1057,7 +1058,7 @@
           "bullets": [
             "Build a short-term cash forecast with an agreed horizon and update frequency.",
             "Review receivables by due date, dispute status and expected collection date.",
-            "Map supplier balances, payroll, taxes, loan payments and other known commitments.",
+            "Map [supplier balances](/finance/services/accounts-payable), payroll, taxes, loan payments and other known commitments.",
             "Review inventory or other working-capital drivers where relevant data is available.",
             "Compare forecast movements with actual receipts and payments.",
             "Test timing scenarios and identify actions for management."
@@ -1066,7 +1067,8 @@
         {
           "heading": "What you receive",
           "paragraphs": [
-            "A dated cash forecast, an assumptions list and a working-capital action log. Significant receipts should have a named source and expected date. Outflows should distinguish committed payments from optional spending. The management view should show the lowest projected cash balance during the period, not only the closing balance."
+            "A dated cash forecast, an assumptions list and a working-capital action log. Significant receipts should have a named source and expected date. Outflows should distinguish committed payments from optional spending. The management view should show the lowest projected cash balance during the period, not only the closing balance.",
+            "[Cash flow and management reporting for Irish businesses](/regions/ireland)"
           ],
           "bullets": []
         },
@@ -1654,6 +1656,10 @@
             "path": "/finance/services/financial-reporting-mis",
             "path_status": "existing"
           }
+        },
+        {
+          "route": "regions/ireland",
+          "label": "Ireland Cash Flow & Management Reporting"
         }
       ]
     },
@@ -1662,29 +1668,35 @@
       "description": "Connect overdue invoices, supplier payments and monthly management accounts for your Irish business. Discuss a cash forecast built around your payment dates.",
       "path": "/regions/ireland",
       "heading": "Cash flow and management reporting for Irish businesses",
-      "intro": "Connect the bank balance to customer receipts, supplier payments, payroll and other commitments. LedgerByte helps build a practical cash view and a focused list of working-capital actions.",
+      "intro": "Connect overdue invoices, supplier payments and monthly management accounts for your Irish business. Discuss a cash forecast built around your payment dates.",
       "cta": "Discuss cash flow in Ireland",
       "formService": "Cash Flow & Working Capital",
       "sections": [
         {
           "heading": "Your cash forecast",
-          "paragraphs": [],
+          "paragraphs": [
+            "A customer receipt at month-end cannot fund a payroll payment due earlier unless the business has another source of cash.",
+            "The practical next step is to verify the expected payment date, examine flexible spending and consider the available options before the gap arrives."
+          ],
           "bullets": [
             "Build a short-term cash forecast with an agreed horizon and update frequency.",
-            "Review receivables by due date, dispute status and expected collection date.",
-            "Map supplier balances, payroll, taxes, loan payments and other known commitments."
+            "Review [receivables](/finance/services/accounts-receivable) by due date, dispute status and expected collection date.",
+            "Map [supplier balances](/finance/services/accounts-payable), payroll, taxes, loan payments and other known commitments.",
+            "[A weekly cash-review checklist](/insights/profit-and-cash#section-7)"
           ]
         },
         {
           "heading": "Your monthly management pack",
           "paragraphs": [
-            "An agreed management pack, a KPI definition sheet and commentary on the material movements. Depending on the scope, the pack may include the profit and loss, balance sheet, cash summary, receivables ageing and department or project analysis where the records support it."
+            "For each key measure, the reader should be able to identify the period, comparison, source and any estimate."
           ],
-          "bullets": []
+          "bullets": [],
+          "sampleKey": "services/financial-reporting-mis"
         },
         {
           "heading": "Records for your Irish adviser",
           "paragraphs": [
+            "Collect sales invoices, supplier bills, credit notes, expense claims, bank and card statements, payroll summaries and the schedules relevant to the business.",
             "Agree the ledger structure, supporting schedules and handover format early, then keep tax adjustments traceable to the underlying accounts.",
             "Local tax and filing work is scoped separately.",
             "[Irish Revenue — Keeping records](https://www.revenue.ie/en/starting-a-business/starting-a-business/keeping-records.aspx)"
@@ -1700,6 +1712,10 @@
         {
           "question": "How do you handle uncertain receipts?",
           "answer": "Record the reason for uncertainty and test a later receipt date or a separate scenario. A disputed invoice should not automatically be treated as a normal on-time collection. Keeping those assumptions visible helps management see how much the cash view depends on them."
+        },
+        {
+          "question": "Can you work with our tax accountant or external auditor?",
+          "answer": "Yes, where authorized. We can prepare agreed schedules, organize evidence and track information requests. Management retains responsibility for approvals, and each adviser retains responsibility for their own work. LedgerByte close support does not provide a statutory audit opinion or assurance conclusion."
         }
       ],
       "related": [
@@ -1961,7 +1977,7 @@
         {
           "heading": "3. Review what customers owe and what the business owes",
           "paragraphs": [
-            "Check customer balances for receipts that have not been allocated, disputed invoices, overdue amounts and credits. Compare supplier balances with statements where available and investigate missing bills or payments posted to the wrong supplier.",
+            "Check customer balances for receipts that have not been allocated, disputed invoices, overdue amounts and credits. Compare [supplier balances](/finance/services/accounts-payable) with statements where available and investigate missing bills or payments posted to the wrong supplier.",
             "Ageing reports are useful, but their quality depends on the source dates and allocations. An old outstanding amount may be a genuine collection issue or an unmatched payment. Those require different actions."
           ],
           "bullets": []
@@ -2144,7 +2160,7 @@
             "For a short-term view, include:",
             [
               "Customer receipts with an expected collection date and the reason for that assumption.",
-              "Supplier payments using agreed terms and known commitments.",
+              "[Supplier payments](/finance/services/accounts-payable) using agreed terms and known commitments.",
               "Payroll and other recurring operating payments.",
               "Tax payments, loan payments and planned capital spending.",
               "Any committed funding, separately identified from financing still being discussed."
@@ -2221,6 +2237,10 @@
             "path": "/finance/services/cash-flow-working-capital",
             "path_status": "existing"
           }
+        },
+        {
+          "route": "regions/ireland",
+          "label": "Ireland Cash Flow & Management Reporting"
         }
       ]
     },
@@ -4404,6 +4424,10 @@
             "path": "/finance/services/cash-flow-working-capital",
             "path_status": "existing"
           }
+        },
+        {
+          "route": "regions/ireland",
+          "label": "Ireland Cash Flow & Management Reporting"
         }
       ]
     },
@@ -4411,24 +4435,23 @@
       "title": "Accounts Payable Services | LedgerByte",
       "description": "Organize supplier invoices, approvals, reconciliations and payment proposals with LedgerByte accounts payable support. Keep payment release in your hands.",
       "path": "/finance/services/accounts-payable",
-      "heading": "Know what is due before a payment is approved.",
+      "heading": "Accounts Payable Services",
       "intro": "Bring supplier bills, supporting records and approval status into one payable workflow. LedgerByte helps prepare an accurate view of amounts due, while your team controls vendor verification, approval and payment release.",
       "cta": "Discuss your payables process",
       "cardStrapline": "Checked invoices. Visible approvals. A reviewable payment proposal.",
       "sections": [
         {
-          "heading": "When this service fits",
+          "heading": "A possible duplicate",
           "paragraphs": [
-            "Invoices arrive through multiple inboxes, approval queues are unclear, or the payment list includes duplicate and disputed bills. Accounts payable support gives these items a consistent path from receipt to review.",
-            "The work focuses on supplier transactions and the payable ledger, alongside your existing team. Purchasing decisions, wider financial control and full accounting outsourcing are separate responsibilities or scopes.",
-            "[Accounting Automation & Systems](/finance/services/accounting-automation-systems)"
+            "For example, a supplier may resend an invoice under a different attachment name. Comparing the supplier, reference, date and amount can flag a possible duplicate before payment preparation. The flag prompts investigation rather than automatic removal.",
+            "An invoice that passes a data check still needs evidence that the purchase was authorized and goods or services received."
           ],
           "bullets": []
         },
         {
-          "heading": "What the work covers",
+          "heading": "Accounts payable approval workflows",
           "paragraphs": [
-            "An invoice that passes a data check still needs evidence that the purchase was authorized and goods or services received."
+            "Invoices arrive through multiple inboxes, approval queues are unclear, or the payment list includes duplicate and disputed bills. Accounts payable support gives these items a consistent path from receipt to review."
           ],
           "bullets": [
             "Log incoming invoices and check key details against the records available.",
@@ -4441,13 +4464,11 @@
           ]
         },
         {
-          "heading": "How the work moves",
-          "paragraphs": [
-            "For example, a supplier may resend an invoice under a different attachment name. Comparing the supplier, reference, date and amount can flag a possible duplicate before payment preparation. The flag prompts investigation rather than automatic removal."
-          ],
+          "heading": "From receipt to review",
+          "paragraphs": [],
           "bullets": [
             "Establish the starting ledger. Review open bills, supplier statements, credits and payments already made.",
-            "Agree the intake process. Identify where invoices arrive, what evidence they need and who owns each approval.",
+            "Agree the [intake process](/finance/services/accounting-automation-systems#section-2). Identify where invoices arrive, what evidence they need and who owns each approval.",
             "Check and record. Apply the agreed coding, investigate possible duplicates and flag incomplete items.",
             "Reconcile and prepare. Resolve supported differences and assemble a payment proposal by due date and approval status.",
             "Record the outcome. Use payment confirmations to update the ledger, then retain any unresolved items for follow-up."
@@ -4456,8 +4477,15 @@
         {
           "heading": "What you receive and what stays with your team",
           "paragraphs": [
-            "Deliverables can include an open-payables listing, supplier reconciliation summaries, an approval queue, an exceptions log and a payment proposal identifying due dates, approved amounts and items held for review.",
-            "Your team owns vendor verification, changes to supplier bank details, purchasing authority, invoice approval and payment release. An invoice or emailed bank-detail change is not treated as sufficient authority to change payment instructions. This service does not independently move funds or approve spending.",
+            "Deliverables can include an open-payables listing, supplier reconciliation summaries, an approval queue, [an exceptions log](/finance/services/accounts-payable#sample-deliverable) and a payment proposal identifying due dates, approved amounts and items held for review.",
+            "The work focuses on supplier transactions and the payable ledger, alongside your existing team. Purchasing decisions, wider financial control and [full accounting outsourcing](/finance/services/finance-department-outsourcing) are separate responsibilities or scopes.",
+            "Your team owns [vendor verification](/finance/services/internal-audit#sample-deliverable), changes to supplier bank details, purchasing authority, invoice approval and payment release. An invoice or emailed bank-detail change is not treated as sufficient authority to change payment instructions. This service does not independently move funds or approve spending."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "What to have ready",
+          "paragraphs": [
             "Prepare the supplier ledger, invoices, credits, statements, purchase documents, approval matrix and payment confirmations. No payment credentials are needed for initial discussions."
           ],
           "bullets": []
@@ -4517,6 +4545,10 @@
             "path": "/services/month-end-year-end-close",
             "path_status": "proposed, confirm in the existing router"
           }
+        },
+        {
+          "route": "regions/ireland",
+          "label": "Ireland Cash Flow & Management Reporting"
         }
       ]
     }

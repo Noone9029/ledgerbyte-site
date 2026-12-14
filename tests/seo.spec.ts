@@ -120,6 +120,12 @@ test("sitemap, permanent redirects and footer cover the current service routes",
     }));
   }, xml);
   const urls = entries.map((entry) => entry.url);
+  for (const path of ["/regions/ireland", "/finance/services/accounts-payable"] as const) {
+    const updated = entries.find(entry => entry.url === origin + path)?.lastModified;
+    expect(updated, path).toBeTruthy();
+    expect(updated! >= "2026-12-13", path).toBe(true);
+  }
+  expect(urls.some(url => url?.startsWith(origin + "/samples/"))).toBe(false);
   expect(urls).toHaveLength(paths.length);
   expect(new Set(urls).size).toBe(paths.length);
   for (const path of paths)

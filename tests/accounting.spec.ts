@@ -111,6 +111,45 @@ test("@nojs service, market and forecast references link to their canonical page
   }
 });
 
+test("@nojs Ireland and supplier invoice help are reachable from related content", async ({ page }) => {
+  const ireland = "/regions/ireland";
+  const payables = "/finance/services/accounts-payable";
+  for (const path of [
+    "/finance/services/cash-flow-working-capital",
+    "/finance/services/financial-reporting-mis",
+    "/finance/services/accounts-receivable",
+    payables,
+    "/regions/united-kingdom",
+    "/insights/profit-and-cash",
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`main a[href="${ireland}"]`), path).toHaveText(/Irish businesses|Ireland/);
+  }
+  for (const path of [ireland, "/finance/services/cash-flow-working-capital", "/insights/month-end-close", "/insights/profit-and-cash"]) {
+    await page.goto(path);
+    await expect(page.locator(`.accounting-prose a[href="${payables}"]`), path).toHaveText(/supplier (payments|balances)/i);
+  }
+  await page.goto(payables);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Accounts Payable Services");
+  await expect(page.getByRole("table", { name: "Supplier exceptions log" })).toBeVisible();
+});
+
+test("Irish cash forecast and download show the same late receipt and closing balances", async ({ page, request }) => {
+  await page.goto("/regions/ireland");
+  const forecast = page.locator("#sample-deliverable");
+  await expect(forecast.getByRole("table")).toContainText("Cash flow · EUR");
+  await expect(forecast.getByRole("row", { name: "Customer receipts 70,000 45,000" })).toBeVisible();
+  await expect(forecast.getByRole("row", { name: "Closing cash 20,000 -5,000" })).toBeVisible();
+  const url = await forecast.getByRole("link", { name: /Download sample/ }).getAttribute("href");
+  expect(url).toBe("/samples/ireland-cash-forecast.csv");
+  const download = await request.get(url!);
+  expect(download.ok()).toBeTruthy();
+  expect(download.headers()["x-robots-tag"].split(/,\s*/)).toContain("noindex");
+  const csv = await download.text();
+  expect(csv).toContain('"Customer receipts","70000","45000"');
+  expect(csv).toContain('"Closing cash","20000","-5000"');
+});
+
 test("UK and Ireland campaigns open the enquiry form with the matching market and service", async ({ page }) => {
   for (const [path, country, service] of [
     ["/regions/united-kingdom", "United Kingdom", "Accounting & Bookkeeping"],

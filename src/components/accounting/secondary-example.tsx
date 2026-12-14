@@ -1,10 +1,8 @@
 import Image from "next/image";
+import { cashForecast as forecast, delayedClosing, expectedClosing } from "@/content/cash-forecast";
 import frame from "./worked-example-figure.module.css";
 import styles from "./secondary-example.module.css";
 
-const forecast = { opening: 30000, receipts: 70000, payments: 80000, delayed: 25000 };
-const expectedClosing = forecast.opening + forecast.receipts - forecast.payments;
-const delayedClosing = expectedClosing - forecast.delayed;
 const scale = expectedClosing - delayedClosing;
 const zero = -delayedClosing / scale * 100;
 const currency = new Intl.NumberFormat("en-AE");

@@ -1,3 +1,5 @@
+import { cashForecast, delayedClosing, expectedClosing } from "./cash-forecast";
+
 export interface ServiceSample {
   file: string;
   title: string;
@@ -7,6 +9,17 @@ export interface ServiceSample {
 
 // Illustrative workpapers drawn from the service scopes and worked examples in accounting.json.
 export const serviceSamples: Partial<Record<string, ServiceSample>> = {
+  "regions/ireland": {
+    file: "ireland-cash-forecast.csv",
+    title: "Projected closing cash",
+    columns: ["Cash flow · EUR", "On time", "Late receipt"],
+    rows: [
+      ["Opening cash", cashForecast.opening, cashForecast.opening],
+      ["Customer receipts", cashForecast.receipts, cashForecast.receipts - cashForecast.delayed],
+      ["Payments", -cashForecast.payments, -cashForecast.payments],
+      ["Closing cash", expectedClosing, delayedClosing],
+    ],
+  },
   "uae-vat": {
     file: "vat-return-reconciliation.csv",
     title: "VAT return reconciliation",
