@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:preview": "node scripts/build-preview.mjs",
     "start": "next start",
     "lint": "eslint",
     "content:extract": "node scripts/extract-content.mjs",
@@ -15,7 +16,7 @@
     "test:seo:preview": "node scripts/test-preview-seo.mjs",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
     "test:e2e": "playwright test",
-    "test": "npm run test:content && npm run test:visuals && npm run test:e2e",
+    "test": "npm run test:content && npm run test:visuals && npm run build:preview && npm run test:e2e",
     "test:analytics": "node --test tests/analytics-privacy.node.test.mjs",
     "test:campaign": "playwright test --config=playwright.campaign.config.ts"
   },
