@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
-import { founder } from "@/content";
+import { founder, introCallHref } from "@/content";
 import { accountingContact } from "@/content/accounting";
 import { bookkeepingMonthlyMinimum } from "@/content/finance-pricing";
 import { StructuredData } from "@/components/structured-data";
@@ -118,8 +118,9 @@ function ContactPreferences() {
       <div><label htmlFor="cadence" className="field">Preferred check-in</label><select id="cadence"><option>Monthly</option><option>Twice monthly</option><option>Weekly</option></select></div>
     </div>
     <div id="callback-field" className={styles.callbackNumber} hidden>
-      <label htmlFor="callback-number" className="field">Callback number (optional)</label>
-      <input id="callback-number" type="tel" autoComplete="tel" maxLength={40} />
+      <label htmlFor="callback-number" className="field">Callback number</label>
+      <input id="callback-number" type="tel" autoComplete="tel" maxLength={40} aria-describedby="callback-help" />
+      <p id="callback-help" className={styles.notice} hidden>Enter your phone number with the country code to request a callback.</p>
     </div>
     <p className="helper">At kickoff, we’ll agree your check-in schedule and how to flag an urgent question. <Link href="/how-we-work">See our working process</Link> or <Link href="/regions/uae">explore UAE accounting and bookkeeping services</Link>.</p>
   </section>;
@@ -152,6 +153,7 @@ function Estimate() {
   return <aside className="estimate-card" id="estimate" aria-labelledby="plan">
     <p className="eyebrow">Your recommended team</p><h2 id="plan">Finance essentials</h2>
     <div className="price"><small>Payable monthly estimate</small><div><span className="currency">AED</span> <strong id="monthly-total">{startingPrice}</strong> <small>/ month</small></div><p>Before tax · AED <span id="total">{startingEstimate.hourly.toFixed(2)}</span>/hr blended</p></div>
+    <p className="helper"><strong>How we calculate your fee</strong><br />We add up the cost of your selected hours. The minimum is AED {bookkeepingMonthlyMinimum} a month before tax, even if those hours cost less.</p>
     <a id="adjust-hours" className="finance-link" href="#role-hours" hidden>Adjust role hours <span aria-hidden="true">↑</span></a>
     <div id="savings" className="savings" />
     <div className="line mixhead"><b>Team allocation</b><span id="hours">{startingHours} hrs / mo</span></div>
@@ -171,7 +173,7 @@ function Estimate() {
     <p id="comm" className="comm-summary">Preferred contact · Email · monthly check-in</p>
     <a className="cta button button-amber" id="discuss" href={createEnquiryHref(startingEstimate)}><span className="icon" data-icon="chat" aria-hidden="true" /><span id="discuss-label">Review my team with LedgerByte</span></a>
     <p className="footnote">Review and send your enquiry in WhatsApp or email.</p>
-    <a className={`cta button button-outline ${styles.bookingButton}`} href="https://calendar.app.google/iiXfgRSfJQorNTiD8" target="_blank" rel="noreferrer">
+    <a className={`cta button button-outline ${styles.bookingButton}`} href={introCallHref} target="_blank" rel="noreferrer">
       Book a 30-minute intro call <span aria-hidden="true">↗</span>
     </a>
     <a className="finance-link" href={accountingContact.social.trustpilot}>Read our Trustpilot reviews <span aria-hidden="true">↗</span></a>
@@ -187,7 +189,14 @@ export default function FinanceDepartmentPage() {
       <fieldset className="builder-fields" id="builder-controls" aria-labelledby="builder-title" disabled>
         <Business />
         <section className="form-section"><SectionTitle icon="work">Work to cover</SectionTitle><p className="helper">Your hours cover bookkeeping and VAT filing. Any extra time needed for that work is quoted separately.</p><div className="chips" id="work" /></section>
-        <section id="role-hours" tabIndex={-1} className="form-section"><SectionTitle icon="team">Roles, rates &amp; hours</SectionTitle><p className="helper">Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Hours you add or remove carry over when your workload changes.</p><div id="roles" /><p id="role-gap" className={styles.notice} hidden /><button className="plain" id="restore" type="button">Restore recommended hours</button></section>
+        <section id="role-hours" tabIndex={-1} className="form-section">
+          <SectionTitle icon="team">Roles, rates &amp; hours</SectionTitle>
+          <p className="helper">Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Hours you add or remove carry over when your workload changes.</p>
+          <div id="roles" />
+          <p id="cfo-note" className={styles.notice} role="status" hidden><strong>You’ve added CFO hours</strong><br />To include those hours in your request, select CFO advisory. We’ll confirm the scope with you.</p>
+          <p id="role-gap" className={styles.notice} hidden />
+          <button className="plain" id="restore" type="button">Restore recommended hours</button>
+        </section>
         <ContactPreferences />
         <ComparisonDetails />
       </fieldset>

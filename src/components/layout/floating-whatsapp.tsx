@@ -16,7 +16,7 @@ export function FooterWhatsApp({ href, startingHref }: { href: string; startingH
     if (!source || !footer) return;
     const sync = () => {
       footer.href = source.href;
-      footer.target = "_blank";
+      footer.target = source.target;
     };
     sync();
     const observer = new MutationObserver(sync);

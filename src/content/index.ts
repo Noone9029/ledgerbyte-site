@@ -125,8 +125,8 @@ export const founder: TeamMember = {
   credentials: "CGMA, ACMA",
   image: "/team/haider-ali-approved.jpg",
   description:
-    "The driving force behind Ledger Byte, Haider conceptualized and built the company from the ground up. With over 13 years of diversified experience in Pakistan and the GCC, he has successfully led financial management functions across multiple industries, delivering operational efficiency and strategic growth.",
-  source: "rendered-text/ledgerbyte.io/about-us.txt",
+    "Haider founded LedgerByte after working in finance across Pakistan and the GCC. He helps owners work out whether they can afford a new hire, how much cash a project needs and when to ask a client for a deposit.",
+  source: "src/content/user-provided.json#haiderAliDescription",
 };
 
 // Featured alongside Haider in his November 20 homepage handoff.
@@ -181,6 +181,8 @@ export const financeTools = [
   "Microsoft Office",
   "QuickBooks",
 ] as const;
+
+export const introCallHref = "https://calendar.app.google/iiXfgRSfJQorNTiD8";
 
 export const contactDetails = {
   email: "info@ledgerbyte.io",

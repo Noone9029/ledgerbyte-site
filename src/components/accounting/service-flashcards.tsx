@@ -105,7 +105,7 @@ export function ServiceFlashcards({ services, label, catalogue = false, locale =
               </div>
             )}
             <div className="accounting-flashcard-actions">
-              <Link className="text-link" href={service.href || contentPath(service.key)} lang={locale === "ar" && !service.href?.startsWith("/ar/") ? "en" : undefined} aria-label={`${locale === "ar" ? "استعرض" : "Explore"} ${service.title}`}>
+              <Link className="text-link" href={service.href || contentPath(service.key)} lang={locale === "ar" && !service.href?.startsWith("/ar/") ? "en" : undefined} aria-label={locale === "ar" ? `استعرض ${service.title}` : `Explore service, ${service.title}`}>
                 {locale === "ar" ? (service.href?.startsWith("/ar/") ? "استعرض الخدمة" : "استعرض الخدمة (بالإنجليزية)") : "Explore service"}
                 <ArrowUpRight aria-hidden="true" />
               </Link>

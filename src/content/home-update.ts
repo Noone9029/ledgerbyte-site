@@ -3,8 +3,6 @@ import { bookkeepingMonthlyMinimum } from "./finance-pricing";
 
 const smePackageName = "SME Accounting + VAT Filing";
 export const homeUpdate = {
-  heroLead: "Why hire one accountant when you can get a finance team? Start with the books, tax returns or cash forecast you need today. Bring in a controller or fractional CFO when your next decision calls for one.",
-  builderOffer: `From AED ${bookkeepingMonthlyMinimum}/month before tax for 15 hours, including bookkeeping, senior review and VAT filing.`,
   offers: [
     {
       name: smePackageName,
@@ -15,7 +13,9 @@ export const homeUpdate = {
       price: bookkeepingMonthlyMinimum,
       unit: "/ month",
       service: "Accounting & Bookkeeping",
-      cta: "Discuss SME support",
+      title: "Bookkeeping + VAT",
+      summary: "The starting package includes 15 hours of bookkeeping, senior review and admin support. We file your VAT return when due, once you approve it.",
+      cta: "Discuss monthly support",
       enquiryHref: serviceContactHref(smePackageName, marketNames["regions/uae"]),
       href: "/regions/uae",
       scope: "UAE accounting and bookkeeping services",
@@ -29,7 +29,9 @@ export const homeUpdate = {
       price: 750,
       unit: "/ return",
       service: "UAE VAT support",
-      cta: "File your VAT return now",
+      title: "VAT return",
+      summary: "Already keeping your books? We check the records for one VAT period, prepare the return and file it once you approve.",
+      cta: "Ask about VAT on WhatsApp",
       href: "/uae-vat",
       scope: "UAE VAT return filing",
     },
@@ -42,7 +44,9 @@ export const homeUpdate = {
       price: 1000,
       unit: "/ return",
       service: "UAE Corporate Tax Return Filing",
-      cta: "File your corporate tax return now",
+      title: "Corporate tax return",
+      summary: "We prepare your corporate tax return for the agreed period, share it for review and file it once you approve.",
+      cta: "Ask about corporate tax on WhatsApp",
       href: "/finance/services/corporate-tax-filing",
       scope: "UAE corporate tax return filing",
     },

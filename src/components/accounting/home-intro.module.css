@@ -1,0 +1,187 @@
+/* These sections share the rest of the site's theme and content width. */
+.hero:global(.accounting-home-hero) {
+  display: block;
+  padding-block: 0;
+  background: var(--graphite-950);
+}
+.hero, .example { --accent: #f1b24c; }
+:global([data-theme="light"]) :is(.hero, .example) { --accent: #8b5013; }
+.intro, .team > div, .example:global(.accounting-worked-examples) {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  align-items: center;
+  column-gap: 3%;
+  padding-block: clamp(40px, 4.6vw, 72px);
+}
+.hero .intro h1, .team h2, .offers h2, .offers h3, .example h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+  line-height: 1.16;
+  font-weight: 400;
+  max-width: none;
+}
+.hero .intro h1 { font-size: clamp(2rem, 4.04vw, 3.65rem); margin-block: .6em .48em; }
+.hero em, .example em { display: block; color: var(--accent); }
+.intro :global(.eyebrow), .example :global(.eyebrow) { color: var(--accent); }
+.intro > img { width: 100%; height: auto; }
+:global([data-theme="light"]) .intro > img { border-radius: 1.4rem; }
+.price { margin-top: 1.2em; font-weight: 700; font-size: clamp(1.25rem, 1.85vw, 1.6rem); }
+.price small { display: block; font-size: .7em; font-weight: 500; color: var(--stone-250); }
+.hero .intro :global(.hero-actions) { gap: 6px 22px; margin-top: 24px; }
+.intro :global(.button) { background: #f1b24c; color: #111110; }
+.intro :global(.button:hover) { background: #ffd28b; }
+.intro :global(.text-link), .reviews, .rail a, .note a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  font-weight: 700;
+}
+.rail { background: var(--graphite-850); color: var(--stone-250); }
+.rail > div, .note { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; justify-content: space-between; padding-block: 6px; }
+.rail a, .reviews svg, .intro :global(.text-link) svg { color: var(--accent); }
+.rail p a { margin-left: 1.3em; }
+.rail .reviews, .reviews { font-weight: 500; color: var(--ivory-100); text-decoration: underline; text-underline-offset: 3px; }
+.intro .reviews { display: none; }
+.rail svg, .reviews svg { width: 1em; height: 1em; flex-shrink: 0; }
+.rail a:hover, .note a:hover, .offers a:hover, .example a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.team, .offers {
+  --ivory-100: #211f1a;
+  --stone-250: #514a41;
+  --amber-400: #8b5013;
+  --line-dark: #d8cebd;
+  color-scheme: light;
+  color: var(--ivory-100);
+  background: #f7f2e8;
+}
+.team > div { grid-template-columns: 1fr 1fr; padding-block: clamp(30px, 3vw, 48px); border-bottom: 1px solid var(--line-dark); }
+.team h2 { font-size: clamp(1.7rem, 2.5vw, 2.35rem); margin-block: .35em; }
+.team p:not(:global(.eyebrow)), .offers p:not(:global(.eyebrow)), .example > div:first-child p:not(:global(.eyebrow)) {
+  color: var(--stone-250);
+  line-height: 1.5;
+}
+.team dl, .movements { display: grid; gap: 15px; font-variant-numeric: tabular-nums; }
+.team dl, .movements, .rail > div { padding-inline-end: var(--whatsapp-content-gutter); }
+.team dl div, .movements > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 34%) 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.team dt, .movements dt { color: var(--stone-250); }
+.team dd, .movements dd {
+  display: grid;
+  grid-template-columns: 1fr 2.35rem;
+  gap: 12px;
+  align-items: center;
+  text-align: right;
+  font-weight: 700;
+  margin: 0;
+}
+.team dd span { border-radius: 8px; background: #e2d8c6; }
+.team dd i, .movements i { display: block; height: 6px; border-radius: 6px; background: #925b24; }
+.team dl > div:nth-child(2) i { background: #bd7f26; }
+.team dl > div:last-child i { background: #817560; }
+.offers:global(.accounting-home-offers) { margin: 0; padding-block: clamp(32px, 4vw, 60px); scroll-margin: 0; }
+.offers h2, .example h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); margin-block: .42em; }
+.offers :global(.accounting-home-offer-grid) {
+  gap: clamp(14px, 1.3vw, 20px);
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  margin-block: 1.85rem .5rem;
+}
+.offers :global(.accounting-home-offer-grid) > section {
+  background: #fffdf7;
+  border: 1px solid var(--line-dark);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: clamp(20px, 2vw, 32px);
+}
+.offers :global(.accounting-home-offer-grid) > section:first-child {
+  --ivory-100: #fbf7ef;
+  --stone-250: #d1cabf;
+  --amber-400: #f1b24c;
+  --line-dark: #514a41;
+  color: var(--ivory-100);
+  background: #1a1917;
+}
+.offers section p.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--amber-400);
+  text-transform: uppercase;
+  font-size: .78rem;
+  letter-spacing: .05em;
+  font-weight: 700;
+  margin: 0 0 1.2rem;
+}
+.label::before { content: ""; width: 1em; height: 1.2em; border: 1.5px solid; border-radius: 1em 1em 0 0; }
+.offers section :global(.accounting-offer-overview) { width: auto; display: block; color: var(--ivory-100); }
+.offers section h3 { font-size: clamp(1.55rem, 2vw, 2rem); margin: 0 0 .6em; }
+.offers section p:global(.accounting-offer-price) {
+  white-space: normal;
+  text-align: start;
+  color: var(--ivory-100);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  margin-block: 0 14px;
+}
+.offers section :global(.accounting-offer-price) small { display: inline-block; margin: 0; font-weight: 500; font-size: .77em; }
+.offers section details { margin-bottom: 16px; }
+.offers section details summary { min-height: 44px; }
+.offers section > a:global(.text-link) {
+  justify-content: start;
+  border-radius: 0;
+  border-top: 1px solid var(--line-dark);
+  padding: 18px 0 0;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--amber-400);
+}
+.note { font-size: .97rem; }
+.note a { color: var(--amber-400); }
+.example:global(.accounting-worked-examples) { grid-template-columns: minmax(0, 42fr) minmax(0, 52fr); column-gap: 6%; }
+.example > div:first-child > a { margin-top: 1.1em; text-decoration: underline; text-underline-offset: 3px; }
+.example :global(.accounting-home-example) { padding: 0; border: 0; }
+.movements dd { grid-template-columns: 1fr 7.8em; }
+.movements i { height: 9px; background: var(--stone-400); }
+.movements div:first-child i { background: var(--accent); }
+.movements > div:last-child { display: flex; justify-content: space-between; border-top: 1px solid var(--line-dark); padding-top: 20px; }
+.movements div:last-child dt { font-weight: 700; color: var(--ivory-100); }
+.movements div:last-child dd { display: block; color: var(--accent); font-size: 1.24em; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .team dl, .movements { font-size: .94rem; }
+  .rail p a { margin-left: .35em; }
+  .offers :global(.accounting-home-offer-grid) { grid-template-columns: 1fr; }
+  .offers :global(.accounting-home-offer-grid) > section { padding-inline-end: max(20px, var(--whatsapp-content-gutter)); }
+}
+@media (max-width: 800px) {
+  .intro, .team > div, .example:global(.accounting-worked-examples) { grid-template-columns: 1fr; gap: 22px; padding-block: 30px; }
+  .hero .intro h1 { font-size: clamp(1.6rem, 8.45vw, 3.5rem); margin-block: .55em .52em; }
+  .hero .intro :global(.hero-actions) { margin-top: 18px; gap: 3px 16px; }
+  .hero .intro :global(.button) { padding-inline: 16px; min-height: 46px; font-size: .93rem; }
+  .intro :global(.accounting-lead) { font-size: 1.02rem; line-height: 1.5; }
+  .intro .reviews { display: inline-flex; font-size: .93rem; }
+  .intro > img { max-width: 520px; margin: auto; }
+  .rail .reviews { display: none; }
+  .rail p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-size: .94rem; padding-top: 7px; }
+  .rail p a { margin-left: 0; }
+  .offers section > a:global(.text-link) { width: auto; }
+  .team dl div, .movements > div { grid-template-columns: 42% 1fr; gap: 6px; }
+  .team dd, .movements dd { gap: 6px; }
+}
+@media (max-width: 520px) {
+  .hero .intro :global(.hero-actions) { align-items: start; flex-direction: column; }
+  .hero .intro :global(.button) { gap: 6px; font-size: .9rem; }
+  .team dl div { grid-template-columns: 8rem 1fr; }
+  .movements > div { display: flex; justify-content: space-between; }
+  .movements dd { display: block; white-space: nowrap; }
+  .movements dd span { display: none; }
+  .movements div:last-child { flex-wrap: wrap; }
+}

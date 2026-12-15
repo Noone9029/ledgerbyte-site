@@ -4,7 +4,7 @@ import catalogue from "./home-service-scopes.json";
 
 const scopes = new Map(catalogue.flatMap(group => group.items.map(item => [item.slug, item.scope] as const)));
 const aliases: Record<string, string> = {
-  "accounting-bookkeeping": "outsourced managed bookkeeping bookkeeper bookkeepers book keeping catch up books backlog cleanup bank reconciliation small businesses UAE Saudi Arabia Pakistan United States US",
+  "accounting-bookkeeping": "outsourced managed bookkeeping bookkeeper bookkeepers book keeping catch up books backlog cleanup bank reconciliation small businesses Dubai bookkeeping Sharjah Abu Dhabi QuickBooks Xero Zoho Books UAE Saudi Arabia Pakistan United States US",
   "accounts-receivable": "outsourced accounts receivable AR overdue invoices unpaid invoices late customer payments customers paying late outstanding invoices customers owe us receipt allocation aging ageing",
   "accounts-payable": "AP outsourced accounts payable supplier bills vendor bills overdue supplier payments unpaid suppliers outstanding vendor invoices bills to pay vendor reconciliation payment runs",
   "accounting-automation-systems": "automate books automate accounting workflows automated bookkeeping automating invoice reconciliation accounts payable automation UAE Dubai Sharjah",
@@ -41,6 +41,8 @@ const fillerWords = new Set(["a", "an", "and", "are", "for", "help", "i", "in", 
 function normalize(text: string) {
   return text.toLowerCase()
     .replace(/\ba\/([pr])\b/g, "a$1")
+    .replace(/\baed(?=\d)/g, "aed ")
+    .replace(/(\d),(?=\d{3}\b)/g, "$1")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .replace(/\bcashflows?\b/g, "cash flow")
     .replace(/\b(filings?|file|filed)\b/g, "filing")
@@ -51,8 +53,8 @@ function normalize(text: string) {
 }
 
 function hasWord(text: string, word: string) {
-  // Two-letter accounting terms such as AP and AR must stand on their own.
-  return word.length <= 2 ? text.split(" ").includes(word) : text.includes(word);
+  // Match whole amounts and short accounting terms such as AP and AR.
+  return word.length <= 2 || /^\d+$/.test(word) ? text.split(" ").includes(word) : text.includes(word);
 }
 
 const index = accountingServices.map(service => {
@@ -63,7 +65,7 @@ const index = accountingServices.map(service => {
     service,
     scope,
     offer,
-    offerNames: offer ? normalize([offerTerms[service.slug], offer.name].join(" ")) : "",
+    offerNames: offer ? normalize([offerTerms[service.slug], offer.name, "AED", offer.price, offer.unit].join(" ")) : "",
     names,
     terms: normalize([names, scope, service.summary, service.group].join(" ")),
   };
@@ -78,13 +80,22 @@ export function findServices(term: string, category: string) {
     words.includes("vat") && words.some(word => ["bookkeeping", "accounting", "books", "monthly"].includes(word))
   );
   const filingIntent = words.includes("vat") || words.includes("review");
+  const priceIntent = words.includes("aed") || words.some(word => /^\d+$/.test(word));
   return index.flatMap(({ service, scope, offer, offerNames, names, terms }) => {
     if (category && service.group !== category) return [];
     const href = contentPath(service.key);
     const rows = [];
-    const offerIntent = offer?.enquiryHref ? packageIntent : filingIntent;
+    const offerIntent = priceIntent || (offer?.enquiryHref ? packageIntent : filingIntent);
     if (offer && offerIntent && words.every(word => hasWord(offerNames, word))) {
-      rows.push({ service, scope: offer.fit, title: offer.name, href: offer.enquiryHref ?? offer.href, enquiry: offer.name, market: marketNames["regions/uae"], rank: 3 });
+      rows.push({
+        service,
+        scope: `From AED ${offer.price.toLocaleString("en-AE")} ${offer.unit} · ${offer.fit}`,
+        title: offer.name,
+        href: offer.enquiryHref ?? offer.href,
+        enquiry: offer.name,
+        market: marketNames["regions/uae"],
+        rank: 3,
+      });
     }
     if (words.every(word => hasWord(terms, word)) && rows[0]?.href !== href) {
       const rank = !query ? 0 : Number(words.every(word => hasWord(names, word))) + Number(names.includes(query));
