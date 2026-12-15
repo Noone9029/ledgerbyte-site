@@ -13,7 +13,8 @@ import { HomeOffers, HomeWorkingProcess, HomeWorkstreams } from "./home-offers";
 import { catalogueWhatsAppHref } from "@/lib/enquiry-options";
 import { homeUpdate } from "@/content/home-update";
 import { CashBridgePreview } from "./finance-examples";
-import exampleStyles from "./finance-examples.module.css";
+import { HomeIntro } from "./home-intro";
+import styles from "./home-intro.module.css";
 import { buildFaqSchema, buildSchemaGraph, buildUaeOffer, buildWebPageSchema } from "@/lib/schema";
 
 export function AccountingHome() {
@@ -27,38 +28,15 @@ export function AccountingHome() {
       )} />
       <main id="main-content" className="accounting-page accounting-home-flow">
         <ScrollReveals />
-        <section className="accounting-home-hero accounting-wrap" data-home-section="hero">
-          <div>
-            <p className="eyebrow">{home.eyebrow}</p>
-            <h1>{home.heading}</h1>
-            <p className="accounting-lead" data-aeo-answer>{home.intro}</p>
-            <div className="hero-actions">
-              <Link className="button button-amber" href="/build-your-finance-department">
-                Get an instant estimate
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-              <a className="text-link" href="#offers">Explore UAE offers<ArrowUpRight aria-hidden="true" /></a>
-            </div>
-          </div>
-          <figure className="accounting-hero-figure">
-            <div className="accounting-hero-image">
-              <Image src="/art/finance-editorial-v3.webp" alt="Editorial illustration of finance records, reporting and planning" width={1536} height={1024} priority sizes="(max-width: 900px) 90vw, 44vw" />
-            </div>
-            <figcaption className="accounting-hero-caption">
-              <span>LEDGERBYTE</span>
-              <a href="#worked-example">See the profit-to-cash example <span aria-hidden="true">↓</span></a>
-            </figcaption>
-          </figure>
-          <div id="analytics-inline" />
-        </section>
-
+        <HomeIntro />
         <HomeOffers />
 
-        <section id="worked-example" className="accounting-worked-examples accounting-wrap" data-home-section="worked-example" aria-labelledby="worked-example-title" data-scroll-reveal>
-          <div className={exampleStyles.proofIntro}>
-            <p className="eyebrow">Worked example</p>
-            <h2 id="worked-example-title">{accountingPages["insights/profit-and-cash"].heading}</h2>
-            <p>Customers still owe AED 40,000 of the month’s sales. Check when those receipts will arrive before committing cash.</p>
+        <section id="worked-example" className={`accounting-worked-examples accounting-wrap ${styles.example}`} data-home-section="worked-example" aria-labelledby="worked-example-title" data-scroll-reveal>
+          <div>
+            <p className="eyebrow">Illustrative example &nbsp; / &nbsp; One month</p>
+            <h2 id="worked-example-title">AED 30,000 profit. <em>Why did cash fall?</em></h2>
+            <p>Customers paid AED 60,000 of the AED 100,000 you invoiced. You paid out AED 80,000.</p>
+            <Link className="text-link" href="/insights/profit-and-cash#cash-bridge">See the calculation <ArrowUpRight aria-hidden="true" /></Link>
           </div>
           <div className="accounting-home-example"><CashBridgePreview /></div>
           <div className="accounting-receipt-proof">

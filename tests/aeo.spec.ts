@@ -37,7 +37,8 @@ test.describe("crawlable finance answers", () => {
 
   test("home tax links distinguish VAT return filing from the four UAE tax workstreams", async ({ page }) => {
     await page.goto("/");
-    const vatOffer = page.locator("#offers section").filter({ has: page.getByRole("heading", { name: "UAE VAT Return Filing", exact: true }) });
+    const vatOffer = page.locator("#offers section").filter({ has: page.getByRole("heading", { name: "VAT return", exact: true }) });
+    await expect(vatOffer.locator("summary")).toHaveAccessibleName(/^What[’']s included.*VAT return/i);
     await vatOffer.locator("summary").click();
     await expect(vatOffer.locator("details").getByRole("link", { name: /VAT return filing/i })).toHaveAttribute("href", "/uae-vat");
 

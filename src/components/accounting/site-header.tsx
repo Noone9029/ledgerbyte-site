@@ -19,7 +19,7 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
             <ArrowUpRight aria-hidden="true" />
           </Link>
           <Link href="/build-your-finance-department">
-            Finance Team Cost Estimate
+            UAE cost estimate
             <ArrowUpRight aria-hidden="true" />
           </Link>
           <div>

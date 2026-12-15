@@ -14,10 +14,10 @@ import {
   serviceContactHref,
   type AccountingPage,
 } from "@/content/accounting";
-import { founder, homeTeam, team } from "@/content";
+import { founder, homeTeam, introCallHref, team } from "@/content";
 import { guideExamples, relatedInsights } from "@/content/insight-guides";
 import { insightsEnglishUrl } from "@/lib/review-links";
-import { filingOfferForPath } from "@/content/home-update";
+import { filingOfferForPath, homeUpdate } from "@/content/home-update";
 import { enquiryDimensions, enquiryService, serviceWhatsAppHref } from "@/lib/enquiry-options";
 import { CashBridgeWorksheet, CashTimingSample, GuideCashChart, ProcessorSettlementSample, ReceiptMatchingSample } from "./finance-examples";
 import { WorkedExampleFigure } from "./worked-example-figure";
@@ -146,6 +146,9 @@ const pageEnquiryServices: Record<string, string> = {
   "regions/pakistan": "Accounting & Bookkeeping",
 };
 
+const monthlyOffer = homeUpdate.offers.find(offer => offer.serviceSlug === "accounting-bookkeeping");
+const introCallServices = new Set(["fractional-controller", "fractional-cfo-advisory", "finance-department-outsourcing"]);
+
 const exampleThumbnails: Record<string, string> = {
   "services/accounting-automation-systems": "processor-settlement",
   "services/accounting-bookkeeping": "receipt-matching",
@@ -194,6 +197,16 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
   const market = marketNames[pageKey] ?? jurisdiction;
   const enquiryLocation = market ?? serviceEnquiryMarket(service);
   const context = filingOffer?.name ?? service?.title ?? page.formService ?? pageEnquiryServices[pageKey] ?? example?.service;
+  const enquiry = <EnquiryLink label={page.cta} service={context} market={enquiryLocation} form={Boolean(page.formService)} />;
+  const secondaryAction = service && introCallServices.has(service.slug) ? (
+    <a className="text-link" href={introCallHref} target="_blank" rel="noreferrer">
+      Book a 30-minute intro call <ArrowUpRight aria-hidden="true" />
+    </a>
+  ) : pageKey === "regions/united-states" ? (
+    <Link className="text-link" href={serviceContactHref(context, enquiryLocation)}>
+      Request a US bookkeeping quote <ArrowUpRight aria-hidden="true" />
+    </Link>
+  ) : null;
   const dimensions = enquiryDimensions(context ?? "", market ?? "");
   const serviceName = service?.title ?? filingOffer?.name;
   const mainEntity = serviceName ? absoluteUrl(page.path) + "#service"
@@ -271,11 +284,23 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
             <p className="eyebrow">{page.eyebrow ?? group}</p>
             <h1>{page.heading}</h1>
             <p className="accounting-lead">{page.intro}</p>
+            {pageKey === "services/accounting-bookkeeping" && monthlyOffer && (
+              <p>
+                <Link className="text-link" href={monthlyOffer.href}>
+                  UAE accounting from AED {bookkeepingMonthlyMinimum} a month <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </p>
+            )}
             {pageKey === "services/payroll-wps" && service && <p>
               {service.output} <a className="text-link" href="#section-2">Monthly payroll processing support ↓</a>
             </p>}
             {example && <p className="guide-publisher">By <Link href="/about">{SITE_NAME}</Link></p>}
-            <EnquiryLink label={page.cta} service={context} market={enquiryLocation} form={Boolean(page.formService)} />
+            {secondaryAction ? (
+              <div className="hero-actions">
+                {enquiry}
+                {secondaryAction}
+              </div>
+            ) : enquiry}
             {earlyContents && (
               <details className="accounting-toc-compact">
                 <summary>On this page</summary>
@@ -326,6 +351,11 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
             <aside className="accounting-output">
               <p className="eyebrow">SME Accounting + VAT Filing</p>
               <h2>From AED {bookkeepingMonthlyMinimum} per month</h2>
+              {monthlyOffer?.enquiryHref && (
+                <Link className="text-link" href={monthlyOffer.enquiryHref}>
+                  Discuss monthly support <ArrowUpRight aria-hidden="true" />
+                </Link>
+              )}
               <p>The starting team includes 15 hours and VAT filing. A senior accountant reviews reconciliations and flags balances that need your attention.</p>
               <hr />
               <Link href="/build-your-finance-department">Get an instant estimate ↗</Link>

@@ -57,6 +57,7 @@ function inRange(value, min, max) {
 }
 
 export function createEnquiryHref({name, industry, volume, work, pending = [], hours, subtotals, allocatedCost, minimumAdjustment, monthly, hourly, channel, cadence, callbackNumber = ''}, delivery = channel) {
+  if (channel === 'Phone' && !callbackNumber.trim()) return '#callback-number';
   const summary = [
     'Hello LedgerByte, I would like to discuss my '+name.toLowerCase()+' estimate.',
     industry+' | '+volume+' transactions/month',
@@ -69,7 +70,7 @@ export function createEnquiryHref({name, industry, volume, work, pending = [], h
     'Payable estimate: AED '+number(monthly)+'/month before tax.',
     'Blended hourly rate: AED '+money(hourly)+'/hr before tax.',
     'Preferred contact: '+channel+'; '+cadence.toLowerCase()+' check-in. Please confirm scope and availability.',
-    ...(channel === 'Phone' ? ['Please call me back. My phone number (including country code): '+(callbackNumber.trim() || '[enter your number]')] : [])
+    ...(channel === 'Phone' ? ['Please call me back. My phone number (including country code): '+callbackNumber.trim()] : [])
   ].join('\n');
   if (delivery === 'WhatsApp') return 'https://wa.me/971561371569?text='+encodeURIComponent(summary);
   return 'mailto:info@ledgerbyte.io?subject='+encodeURIComponent('Finance Team Cost Estimate — '+name)+'&body='+encodeURIComponent(summary);
@@ -118,13 +119,14 @@ export function initializeBuilder(root) {
     return pct+'% '+(rate<reference?'lower':'higher');
   }
   // Each service specifies a monthly role mix at 150 transactions.
+  const cfoAdvisory = {name:'CFO advisory',hours:[4,1,0,0,0]};
   const services = [
     {name:includedWork,hours:minimumHours},
     {name:'Month-end reporting',hours:[0,2,4,1,0]},
     {name:'Bills & collections',hours:[0,0,1,3,3]},
     {name:'Payroll support',hours:[0,1,2,2,1]},
     {name:'Cash flow & planning',hours:[2,2,1,0,0]},
-    {name:'CFO advisory',hours:[4,1,0,0,0]}
+    cfoAdvisory
   ];
   const selected = new Set([0]);
   if (Array.isArray(saved.work)) {
@@ -226,16 +228,19 @@ export function initializeBuilder(root) {
     roles.forEach((role,i)=>{salaryRates[i]=role.grossAnnual/scheduledHours;byId('salary-'+i).value=salaryRates[i].toFixed(2);});
     render();
   });
-  function workloadHours(scope){
-    const volume=Number(byId('volume').value);
-    const complexity=industries[Number(byId('industry').value)][1];
-    // Leadership and review retain a fixed component as transaction volume changes.
-    const fixedShare=[0.80,0.55,0.32,0.08,0.15];
-    return roles.map((_,i)=>{
-      let base=0;
-      scope.forEach(s => {base+=services[s].hours[i]});
-      const scale=fixedShare[i]+(1-fixedShare[i])*volume/150;
-      return Math.max(minimumHours[i],Math.ceil(base*complexity*scale));
+  function workloadHours(scope) {
+    const volume = Number(byId('volume').value);
+    const industryPercent = Math.round(industries[Number(byId('industry').value)][1] * 100);
+    // Keep both percentages integral until the final division. A tiny excess
+    // above an exact hour would otherwise add a full hour to the estimate.
+    const fixedPercent = [80, 55, 32, 8, 15];
+    const baseline = startingEstimate.volume;
+    return roles.map((_, i) => {
+      let base = 0;
+      scope.forEach(s => { base += services[s].hours[i]; });
+      const weightedVolume = fixedPercent[i] * baseline + (100 - fixedPercent[i]) * volume;
+      const scaled = base * industryPercent * weightedVolume / (100 * 100 * baseline);
+      return Math.max(minimumHours[i], Math.ceil(scaled));
     });
   }
   function recommend(){
@@ -283,6 +288,7 @@ export function initializeBuilder(root) {
     scopeNote.hidden = pending.length === 0;
     byId('workload-scope').hidden = pending.length === 0;
     scopeNote.textContent = pending.length ? pendingWorkLabel+': '+pending.join(', ')+'. The estimate covers the hours shown. Restore recommended hours to cover this workload.' : '';
+    byId('cfo-note').hidden = hours[0] <= suggested[0] || selected.has(services.indexOf(cfoAdvisory));
     const roleGap = byId('role-gap');
     roleGap.hidden = pending.length === 0;
     roleGap.textContent = pending.length ? 'Hours below the recommended mix: '+roles.flatMap((role,i)=>hours[i]<suggested[i]?[role.name+' ('+hours[i]+' of '+suggested[i]+' h)']:[]).join(', ')+'.' : '';
@@ -307,7 +313,14 @@ export function initializeBuilder(root) {
     byId('discuss-label').textContent = channel === 'Phone' ? 'Request a callback by email' : 'Review my team with LedgerByte';
     byId('comm').textContent='Preferred contact · '+channel+' · '+cadence.toLowerCase()+' check-in';
     const callback = byId('callback-number');
+    callback.required = channel === 'Phone';
     const updateDraft = () => {
+      const missingNumber = callback.required && !callback.value.trim();
+      byId('callback-help').hidden = !missingNumber;
+      callback.setAttribute('aria-invalid', String(missingNumber));
+      floatingWhatsApp.target = missingNumber ? '_self' : '_blank';
+      if (missingNumber) floatingWhatsApp.setAttribute('aria-label', 'WhatsApp · Callback number');
+      else floatingWhatsApp.removeAttribute('aria-label');
       const estimate = {
         name, industry: industries[Number(byId('industry').value)][0], volume: byId('volume').value,
         work, pending, hours, ...pricing, channel, cadence, callbackNumber: callback.value

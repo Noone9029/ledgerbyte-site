@@ -124,8 +124,18 @@ export default async function TeamProfilePage({
             <div className="expert-profile-copy">
               <p className="eyebrow hero-reveal">{member.credentials}</p>
               <h1 className="hero-reveal">{member.name}</h1>
-              <span className="hero-reveal">{member.role}</span>
-              <p className="hero-reveal">{member.description}</p>
+              <span className="hero-reveal">{slug === "haider-ali" && "Founder & "}{member.role}</span>
+              <p className="hero-reveal">
+                {member.description}
+                {slug === "haider-ali" && (
+                  <>
+                    <br />
+                    <a className="text-link" href="https://www.linkedin.com/in/haideralich/" target="_blank" rel="noreferrer">
+                      Haider on LinkedIn <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </>
+                )}
+              </p>
             </div>
           </section>
 

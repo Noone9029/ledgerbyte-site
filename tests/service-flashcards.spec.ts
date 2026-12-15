@@ -63,7 +63,7 @@ test("homepage flashcards keep the original eight services and work with hover o
   await expect(second).toHaveAttribute("open", "");
   await expect(deck.locator("details[open]")).toHaveCount(1);
   await expect(second.getByRole("link", { name: /^Discuss/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/971561371569\?text=.*Accounting%20%26%20Bookkeeping/);
-  const explore = second.getByRole("link", { name: /^Explore/ });
+  const explore = second.getByRole("link", { name: "Explore service, Accounting & Bookkeeping", exact: true });
   await expect(explore).toHaveAttribute("href", "/finance/services/accounting-bookkeeping");
   await explore.click();
   await expect(page).toHaveURL(/\/finance\/services\/accounting-bookkeeping$/);
@@ -95,6 +95,30 @@ test("the full catalogue stays searchable and keyboard focus wins over hover", a
   await page.getByLabel("Service category").selectOption("Saudi Arabia");
   await expect(page.locator("[data-service-card]")).toHaveCount(3);
   await expect(page.locator("[data-service-flashcards]")).toHaveCount(1);
+});
+
+test("catalogue searches distinguish monthly bookkeeping from one-off VAT filing", async ({ page }) => {
+  await page.goto("/finance/services");
+  const search = page.getByRole("searchbox");
+  const results = page.locator(".accounting-service-results li");
+  for (const term of ["Dubai bookkeeping", "bookkeeper Dubai", "QuickBooks", "Xero", "Zoho Books", "bookkeeping"]) {
+    await search.fill(term);
+    await expect(results.first().locator("h3 a")).toHaveAttribute("href", "/finance/services/accounting-bookkeeping");
+  }
+  await search.fill("VAT");
+  await expect(results.first().locator("h3 a")).toHaveAttribute("href", "/uae-vat");
+  await search.fill("AED 750");
+  await expect(results).toHaveCount(2);
+  const monthly = results.filter({ hasText: "From AED 750 / month" });
+  await expect(monthly.locator("h3 a")).toHaveText("SME Accounting + VAT Filing");
+  await expect(monthly.locator("h3 a")).toHaveAttribute("href", /^\/contact\?service=SME%20Accounting/);
+  const filing = results.filter({ hasText: "From AED 750 / return" });
+  await expect(filing.locator("h3 a")).toHaveAttribute("href", "/uae-vat");
+  await page.getByLabel("Service category").selectOption("UAE Tax & Formation");
+  await expect(results).toHaveCount(1);
+  await expect(filing).toBeVisible();
+  await search.fill("AED 1,000");
+  await expect(results.locator("h3 a")).toHaveAttribute("href", "/finance/services/corporate-tax-filing");
 });
 
 test("plain-language searches survive a return from a selected service", async ({ page }) => {

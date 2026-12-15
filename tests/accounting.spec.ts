@@ -297,7 +297,7 @@ test("finance navigation, homepage example and team details follow the approved 
     page.locator(".accounting-home-hero + #offers + #worked-example"),
   ).toBeVisible();
   await expect(page.locator("#contact").getByRole("link", { name: "Read our Trustpilot reviews" })).toHaveAttribute("href", "https://www.trustpilot.com/review/ledgerbyte.io");
-  await expect(page.locator(".accounting-home-example")).toContainText("−AED 20,000");
+  await expect(page.locator(".accounting-home-example")).toContainText("− AED 20,000");
   await page.goto("/about");
   await expect(page.locator(".accounting-team-grid")).toContainText(
     "Financial Controller",

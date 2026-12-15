@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import home from "./home-intro.module.css";
 import styles from "./finance-examples.module.css";
 
 const currency = new Intl.NumberFormat("en-AE");
@@ -64,31 +64,27 @@ export function GuideCashChart({ view }: { view: "result" | "movements" }) {
 }
 
 export function CashBridgePreview() {
-  const totals = [
-    { label: "Accounting profit", amount: balances[1] },
-    { label: "Operating cash generated", amount: balances[4] },
-    { label: "Change in cash", amount: balances[6] },
+  const movements = [
+    { label: "Customer receipts", amount: 60000 },
+    { label: "Operating payments", amount: -50000 },
+    ...bridge.slice(4),
   ];
-  const min = Math.min(0, ...totals.map(row => row.amount));
-  const max = Math.max(0, ...totals.map(row => row.amount));
+  const largest = Math.max(...movements.map(({ amount }) => Math.abs(amount)));
+  const change = movements.reduce((sum, row) => sum + row.amount, 0);
+  const signed = (amount: number) => `${amount < 0 ? "−" : "+"} AED ${currency.format(Math.abs(amount))}`;
   return (
-    <div className={styles.visual}>
-      <figure className={styles.preview}>
-        <ExampleArt subject="profit-to-cash" />
-        <figcaption>
-          <p className="eyebrow">Profit to cash · One month</p>
-          <dl className={styles.measures}>
-            {totals.map(({ label, amount }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{aed(amount)}<RangeBar to={amount} min={min} max={max} /></dd>
-              </div>
-            ))}
-          </dl>
-          <Link className="text-link" href="/insights/profit-and-cash#cash-bridge">See the calculation ↗</Link>
-        </figcaption>
-      </figure>
-    </div>
+    <dl className={home.movements}>
+      {movements.map(({ label, amount }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>
+            <span aria-hidden="true"><i style={{ width: `${100 * Math.abs(amount) / largest}%` }} /></span>
+            {signed(amount)}
+          </dd>
+        </div>
+      ))}
+      <div><dt>Change in the bank balance</dt><dd>{signed(change)}</dd></div>
+    </dl>
   );
 }
 

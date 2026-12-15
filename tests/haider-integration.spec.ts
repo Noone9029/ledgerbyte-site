@@ -58,7 +58,7 @@ test("sample workpapers download the records displayed on each service", async (
 
 test("each worked example loads its own illustration at the example section", async ({ page }) => {
   const examples = [
-    ["/", "worked-example", "profit-to-cash"],
+    ["/", "worked-example", "receipt-matching"],
     ["/insights/profit-and-cash", "section-6", "delayed-collection"],
     ["/insights/month-end-close", "section-6", "insurance-prepayment"],
     ["/insights/vat-records", "section-4", "vat-reconciliation"],
@@ -80,24 +80,34 @@ test("each worked example loads its own illustration at the example section", as
   }
 });
 
-test("the SME offer opens a preselected enquiry and the homepage keeps its sliding cards", async ({ page }) => {
+test("the homepage separates monthly bookkeeping from one-off tax returns and preselects the SME offer", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".accounting-home-hero h1")).toHaveText("Why hire one accountant when you can get a finance team?");
-  await expect(page.locator(".accounting-home-hero")).toContainText("Why hire one accountant when you can get a finance team?");
+  const hero = page.locator(".accounting-home-hero");
+  const review = hero.locator('img[src*="uae-bookkeeping-review.webp"]');
+  await expect(review).toBeVisible();
+  await expect.poll(() => review.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(hero.locator("h1")).toHaveText("Bookkeeping and VAT, handled by one team.");
+  await expect(hero).toContainText("From AED 750 a month");
+  await expect(hero).toContainText("15 team hours included");
+  await expect(hero).toContainText("Before tax");
+  await expect(hero.getByRole("link", { name: "Estimate my monthly fee" }))
+    .toHaveAttribute("href", "/build-your-finance-department#builder");
+  await expect(hero.getByRole("link", { name: "I only need a tax return" })).toHaveAttribute("href", "#filing");
+  await expect(hero.getByRole("link", { name: "Read our Trustpilot reviews" }))
+    .toHaveAttribute("href", "https://www.trustpilot.com/review/ledgerbyte.io");
   await expect(page.locator(".accounting-home-offer")).toHaveCount(3);
-  await expect(page.locator(".accounting-offer-price").first()).toContainText("AED 750");
   const offers = page.locator("#offers");
   await expect(offers.locator(".accounting-home-offer details[open]")).toHaveCount(0);
-  await expect(offers.getByText("Monthly bookkeeping, senior review and UAE VAT filing.")).toBeVisible();
-  const vat = offers.locator(".accounting-home-offer").filter({ has: page.getByRole("heading", { name: "UAE VAT Return Filing", exact: true }) });
-  await expect(vat.locator(".accounting-offer-price")).toContainText(/750\s*\/ return/);
-  await expect(vat.locator(".accounting-offer-fit")).toHaveText("Preparation and filing for one UAE VAT return.");
-  const builder = offers.getByRole("complementary", { name: "Finance Team Cost Estimate" });
-  await expect(builder).toContainText("From AED 750/month before tax for 15 hours, including bookkeeping, senior review and VAT filing.");
-  await expect(builder.getByRole("link")).toHaveAttribute("href", "/build-your-finance-department");
-  const example = page.getByRole("link", { name: "See the profit-to-cash example" });
-  await expect(example).toHaveAttribute("href", "#worked-example");
-  await expect(page.locator("#worked-example")).toContainText("Operating cash generated");
+  const monthly = offers.locator(".accounting-home-offer").filter({ has: page.getByRole("heading", { name: "Bookkeeping + VAT", exact: true }) });
+  await expect(monthly.locator(".accounting-offer-price")).toContainText(/AED 750\s*a month/);
+  await expect(monthly.locator(".accounting-offer-fit")).toContainText("15 hours of bookkeeping, senior review and admin support");
+  const vat = offers.locator("#filing");
+  await expect(vat.getByRole("heading", { name: "VAT return", exact: true })).toBeVisible();
+  await expect(vat.locator(".accounting-offer-price")).toContainText(/AED 750\s*per return/);
+  await expect(vat.locator(".accounting-offer-fit")).toContainText("one VAT period");
+  await expect(offers.locator(".accounting-offer-price").last()).toContainText(/AED 1,000\s*per return/);
+  await expect(page.locator("#worked-example")).toContainText("Customer receipts");
+  await expect(page.locator("#worked-example")).toContainText("Loan principal repaid");
   await expect(page.locator(".accounting-home-pillars > article")).toHaveCount(4);
   expect(await page.locator("#main-content > section").evaluateAll(sections => sections.map(section =>
     section.getAttribute("data-home-section") ?? (section.classList.contains("accounting-faq") ? "faq" : "unknown"),
@@ -108,6 +118,28 @@ test("the SME offer opens a preselected enquiry and the homepage keeps its slidi
   await offers.locator(".accounting-offer-overview").first().click();
   await expect(page.getByLabel("Support you need")).toHaveValue("SME Accounting + VAT Filing");
   await expect(page.getByLabel("Business location")).toHaveValue("United Arab Emirates");
+});
+
+test("@nojs market and advisory links preserve the visitor's intended service", async ({ page }) => {
+  for (const [market, name, country, service] of [
+    ["uae", "Discuss monthly support", "United Arab Emirates", "SME Accounting + VAT Filing"],
+    ["united-states", "Request a US bookkeeping quote", "United States", "Accounting & Bookkeeping"],
+  ]) {
+    await page.goto(`/regions/${market}`);
+    const link = page.getByRole("link", { name, exact: true });
+    const url = new URL((await link.getAttribute("href"))!, page.url());
+    expect(url.pathname).toBe("/contact");
+    expect(url.searchParams.get("market")).toBe(country);
+    expect(url.searchParams.get("service")).toBe(service);
+    expect(url.hash).toBe("#enquiry-heading");
+  }
+  for (const slug of ["fractional-controller", "fractional-cfo-advisory", "finance-department-outsourcing"]) {
+    await page.goto(`/finance/services/${slug}`);
+    const hero = page.locator(".accounting-detail-hero");
+    await expect(hero.getByRole("link", { name: "Book a 30-minute intro call" }))
+      .toHaveAttribute("href", "https://calendar.app.google/iiXfgRSfJQorNTiD8");
+    await expect(hero.locator('a[href^="https://wa.me/"]').first()).toBeVisible();
+  }
 });
 
 test("a scoped enquiry form keeps the offer in its draft until the visitor selects another service", async ({ page }) => {
@@ -223,8 +255,8 @@ test("the homepage and full catalogue find the offers visitors are sold", async 
 test("@nojs the UAE offer links open a prefilled package enquiry and scoped filing chats", async ({ page }) => {
   await page.goto("/");
   for (const [cta, name, scope] of [
-    ["File your VAT return now", "VAT Return Filing", "Preparation and filing for one UAE VAT return"],
-    ["File your corporate tax return now", "UAE Corporate Tax Return Filing", "Preparation and filing for the agreed corporate tax period."],
+    ["Ask about VAT on WhatsApp", "VAT Return Filing", "Preparation and filing for one UAE VAT return"],
+    ["Ask about corporate tax on WhatsApp", "UAE Corporate Tax Return Filing", "Preparation and filing for the agreed corporate tax period."],
   ]) {
     const link = page.locator("#offers").getByRole("link", { name: cta, exact: true });
     const chat = new URL((await link.getAttribute("href"))!);
@@ -236,7 +268,7 @@ test("@nojs the UAE offer links open a prefilled package enquiry and scoped fili
   }
   const offers = page.locator("#offers");
   const packageLink = await offers.locator(".accounting-offer-overview").first().getAttribute("href");
-  await expect(offers.getByRole("link", { name: "Discuss SME support" })).toHaveAttribute("href", packageLink!);
+  await expect(offers.getByRole("link", { name: "Discuss monthly support" })).toHaveAttribute("href", packageLink!);
   await offers.locator(".accounting-offer-overview").first().click();
   await expect(page.getByLabel("Support you need")).toHaveValue("SME Accounting + VAT Filing");
   await expect(page.getByLabel("Business location")).toHaveValue("United Arab Emirates");
@@ -244,12 +276,12 @@ test("@nojs the UAE offer links open a prefilled package enquiry and scoped fili
 
 for (const filing of [
   {
-    name: "UAE VAT Return Filing", previousNames: ["VAT Return Filing", "VAT Return Support"], heading: "UAE VAT Return Filing",
+    name: "UAE VAT Return Filing", previousNames: ["VAT Return Filing", "VAT Return Support"], heading: "UAE VAT Return Filing", cardHeading: "VAT return",
     path: "/uae-vat", action: "File your VAT return now", price: /AED 750\s*\/ return/,
   },
   {
     name: "UAE Corporate Tax Return Filing", previousNames: ["UAE Corporate Tax Review & Filing", "UAE Corporate Tax Filing"],
-    heading: "UAE Corporate Tax Return Filing", path: "/finance/services/corporate-tax-filing",
+    heading: "UAE Corporate Tax Return Filing", path: "/finance/services/corporate-tax-filing", cardHeading: "Corporate tax return",
     action: "File your corporate tax return now", price: /AED 1,000\s*\/ return/,
   },
 ]) {
@@ -257,7 +289,7 @@ for (const filing of [
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const offerLink = page.locator("#offers .accounting-offer-overview").filter({
-      has: page.getByRole("heading", { name: filing.name, exact: true }),
+      has: page.getByRole("heading", { name: filing.cardHeading, exact: true }),
     });
     await offerLink.scrollIntoViewIfNeeded();
     await offerLink.click();
@@ -329,8 +361,20 @@ test("finance builder keeps displayed prices and all enquiry channels in sync", 
   await page.getByRole("spinbutton", { name: "Senior accountant monthly hours", exact: true }).fill("5");
   await expect(page.locator("#monthly-total")).toHaveText("750");
   await expect(page.locator("#hours")).toHaveText("16 hrs / mo");
+  const callbackNumber = page.getByLabel("Callback number", { exact: true });
   for (const channel of ["Email", "WhatsApp", "Phone"]) {
     await page.getByLabel("Preferred contact", { exact: true }).selectOption(channel);
+    if (channel === "Phone") {
+      await callbackNumber.fill("   ");
+      await expect(page.locator("#callback-help")).toBeVisible();
+      for (const link of [page.locator("#discuss"), page.locator("a.floating-whatsapp"), page.locator("footer").getByRole("link", { name: "WhatsApp", exact: true })]) {
+        await expect(link).toHaveAttribute("href", /#callback-number$/);
+      }
+      await page.locator("#discuss").click();
+      await expect(callbackNumber).toBeFocused();
+      await callbackNumber.fill("+1 202-555-0100");
+      await expect(page.locator("#callback-help")).toBeHidden();
+    }
     const href = (await page.locator("#discuss").getAttribute("href"))!;
     expect(decodeURIComponent(href)).toContain("Payable estimate: AED 750/month before tax.");
     expect(decodeURIComponent(href)).toContain("Allocated role hours: AED 655/month.");
@@ -343,8 +387,6 @@ test("finance builder keeps displayed prices and all enquiry channels in sync", 
     expect(floating.origin + floating.pathname).toBe("https://wa.me/971561371569");
     expect(floating.searchParams.get("text")).toBe(reviewUrl.searchParams.get(channel === "WhatsApp" ? "text" : "body"));
   }
-  const callbackNumber = page.getByLabel("Callback number (optional)");
-  await callbackNumber.fill("+1 202-555-0100");
   await expect(page.getByRole("link", { name: "Request a callback by email" })).toHaveAttribute("href", /%2B1%20202-555-0100/);
   await expect(page.locator("a.floating-whatsapp")).toHaveAttribute("href", /%2B1%20202-555-0100/);
   await page.getByLabel("Preferred contact", { exact: true }).selectOption("WhatsApp");
@@ -372,6 +414,24 @@ test("the package minimum stops increasing the estimate once allocated hours rea
   const draft = new URL((await page.locator("a.floating-whatsapp").getAttribute("href"))!).searchParams.get("text");
   expect(draft).toContain("Payable estimate: AED 775/month before tax.");
   expect(draft).not.toContain("Adjustment to reach the minimum");
+});
+
+test("an exact junior accountant workload does not add a rounding hour", async ({ page }) => {
+  await page.goto("/build-your-finance-department");
+  await page.locator("#industry").selectOption({ label: "Hospitality & restaurants" });
+  await page.locator("#volume").fill("300");
+  await page.getByRole("button", { name: "Payroll support", exact: true }).click();
+  await expect(page.getByLabel("Junior accountant monthly hours")).toHaveValue("24");
+  await expect(page.locator("#monthly-total")).toHaveText("2,070");
+});
+
+test("manual CFO hours clarify advisory scope without changing the minimum", async ({ page }) => {
+  await page.goto("/build-your-finance-department");
+  await page.getByLabel("Fractional CFO monthly hours").fill("1");
+  await expect(page.locator("#monthly-total")).toHaveText("750");
+  await expect(page.locator("#cfo-note")).toBeVisible();
+  await page.getByRole("button", { name: "CFO advisory", exact: true }).click();
+  await expect(page.locator("#cfo-note")).toBeHidden();
 });
 
 test("finance builder scales workload and enforces the included minimum hours", async ({ page }) => {
@@ -405,9 +465,10 @@ test("finance builder carries role adjustments into payroll and restores the tab
   await expect(senior).toHaveValue("12");
   await expect(page.locator("#cadence")).toHaveValue("Weekly");
   await expect(page.locator("#channel")).toHaveValue("Phone");
+  await page.getByLabel("Callback number", { exact: true }).fill("+1 202-555-0100");
   const draft = decodeURIComponent((await page.locator("#discuss").getAttribute("href"))!);
   expect(draft).toContain("AED 1,270/month before tax");
-  expect(draft).toContain("My phone number (including country code)");
+  expect(draft).toContain("My phone number (including country code): +1 202-555-0100");
   await page.getByRole("button", { name: "Restore recommended hours" }).click();
   await expect(senior).toHaveValue("6");
   await expect(page.locator("#monthly-total")).toHaveText("910");
@@ -450,6 +511,7 @@ test("finance builder keeps base bookkeeping in the estimate and quotes only exc
   await expect(page.getByRole("status").filter({ hasText: "Requested work needing a quote" })).toContainText(shortfall);
   for (const channel of ["Email", "WhatsApp", "Phone"]) {
     await page.locator("#channel").selectOption(channel);
+    if (channel === "Phone") await page.getByLabel("Callback number", { exact: true }).fill("+1 202-555-0100");
     const draft = decodeURIComponent((await page.locator("#discuss").getAttribute("href"))!);
     expect(draft).toContain("Work covered by these hours: Bookkeeping with VAT filing\n");
     expect(draft).toContain("Requested work needing a quote: " + shortfall);
