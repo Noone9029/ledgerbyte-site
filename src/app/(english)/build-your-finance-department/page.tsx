@@ -120,7 +120,7 @@ function ContactPreferences() {
     <div id="callback-field" className={styles.callbackNumber} hidden>
       <label htmlFor="callback-number" className="field">Callback number</label>
       <input id="callback-number" type="tel" autoComplete="tel" maxLength={40} aria-describedby="callback-help" />
-      <p id="callback-help" className={styles.notice} hidden>Enter your phone number with the country code to request a callback.</p>
+      <p id="callback-help" className={styles.notice} hidden>Enter 7 to 15 digits including your country code, for example +1 202 555 0100.</p>
     </div>
     <p className="helper">At kickoff, we’ll agree your check-in schedule and how to flag an urgent question. <Link href="/how-we-work">See our working process</Link> or <Link href="/regions/uae">explore UAE accounting and bookkeeping services</Link>.</p>
   </section>;
@@ -188,12 +188,17 @@ export default function FinanceDepartmentPage() {
     <div className={`workspace accounting-wrap ${styles.workspace}`} id="builder">
       <fieldset className="builder-fields" id="builder-controls" aria-labelledby="builder-title" disabled>
         <Business />
-        <section className="form-section"><SectionTitle icon="work">Work to cover</SectionTitle><p className="helper">Your hours cover bookkeeping and VAT filing. Any extra time needed for that work is quoted separately.</p><div className="chips" id="work" /></section>
+        <section className="form-section">
+          <SectionTitle icon="work">Work to cover</SectionTitle>
+          <p className="helper">Your hours cover bookkeeping and VAT filing. Any extra time needed for that work is quoted separately.</p>
+          <div className="chips" id="work" />
+          <p id="advisory-preview" className={styles.notice} hidden />
+        </section>
         <section id="role-hours" tabIndex={-1} className="form-section">
           <SectionTitle icon="team">Roles, rates &amp; hours</SectionTitle>
           <p className="helper">Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Hours you add or remove carry over when your workload changes.</p>
           <div id="roles" />
-          <p id="cfo-note" className={styles.notice} role="status" hidden><strong>You’ve added CFO hours</strong><br />To include those hours in your request, select CFO advisory. We’ll confirm the scope with you.</p>
+          <p id="cfo-note" className={styles.notice} role="status" hidden><strong>Your extra CFO time is already included in your estimate and enquiry.</strong> CFO advisory is a separate, optional service.</p>
           <p id="role-gap" className={styles.notice} hidden />
           <button className="plain" id="restore" type="button">Restore recommended hours</button>
         </section>

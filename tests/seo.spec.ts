@@ -120,10 +120,23 @@ test("sitemap, permanent redirects and footer cover the current service routes",
     }));
   }, xml);
   const urls = entries.map((entry) => entry.url);
-  for (const path of ["/regions/ireland", "/finance/services/accounts-payable"] as const) {
-    const updated = entries.find(entry => entry.url === origin + path)?.lastModified;
-    expect(updated, path).toBeTruthy();
-    expect(updated! >= "2026-12-13", path).toBe(true);
+  const updates = {
+    "2026-12-13": ["/regions/ireland", "/finance/services/accounts-payable"],
+    "2026-12-15": [
+      "/", "/finance/services", "/about/team/haider-ali",
+      "/regions/uae", "/regions/united-kingdom", "/regions/united-states",
+      "/finance/services/accounting-bookkeeping", "/finance/services/fractional-cfo-advisory",
+      "/finance/services/fractional-controller", "/finance/services/finance-department-outsourcing",
+    ],
+    "2026-12-16": ["/build-your-finance-department", "/uae-vat", "/finance/services/corporate-tax-filing"],
+  };
+  for (const [date, changedPaths] of Object.entries(updates)) {
+    for (const path of changedPaths) {
+      const url = origin + (path === "/" ? "" : path);
+      const updated = entries.find(entry => entry.url === url)?.lastModified;
+      expect(updated, path).toBeTruthy();
+      expect(updated! >= date, path).toBe(true);
+    }
   }
   expect(urls.some(url => url?.startsWith(origin + "/samples/"))).toBe(false);
   expect(urls).toHaveLength(paths.length);

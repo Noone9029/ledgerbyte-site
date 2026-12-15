@@ -37,7 +37,7 @@ test("every supplied page renders its complete copy with correct metadata and wo
     await expect(page.locator("main h1"), path).toBeVisible();
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth - innerWidth,
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       ),
       path,
     ).toBeLessThanOrEqual(1);
@@ -82,6 +82,19 @@ test("every supplied page renders its complete copy with correct metadata and wo
     ).toEqual([]);
   }
   expect(errors).toEqual([]);
+});
+
+test("@reduced homepage fits the available width beside a vertical scrollbar", async ({ page }) => {
+  // A 320px window with a 15px scrollbar leaves 305px for the page.
+  await page.setViewportSize({ width: 305, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const overflow = await page.evaluate(() => {
+    const root = document.documentElement;
+    return Math.max(root.scrollWidth, document.body.offsetWidth) - root.clientWidth;
+  });
+  expect(overflow).toBe(0);
 });
 
 test("@nojs service, market and forecast references link to their canonical pages in the copy", async ({ page }) => {

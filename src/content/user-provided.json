@@ -178,6 +178,10 @@
     "value": "UAE cost estimate. How we calculate your fee. We add up the cost of your selected hours. The minimum is AED 750 a month before tax, even if those hours cost less. You’ve added CFO hours. To include those hours in your request, select CFO advisory. We’ll confirm the scope with you. Enter your phone number with the country code to request a callback.",
     "source": "LedgerByte Design V2, approved by Haider on 15 December 2026."
   },
+  "decemberEstimatorFollowUp": {
+    "value": "Your extra CFO time is already included in your estimate and enquiry. CFO advisory is a separate, optional service. CFO advisory would add 4 CFO hours and 1 controller hour. Your estimate would be AED 1,445 a month before tax. Enter 7 to 15 digits including your country code, for example +1 202 555 0100.",
+    "source": "16 December 2026 post-merge audit fixes requested by Haider. The advisory example uses 150 professional services transactions and one extra CFO hour. Live hours and fees follow the buyer’s selections."
+  },
   "decemberEnquiryReview": {
     "value": "Bookkeeping for UK businesses We reconcile your books each month and flag anything that needs your attention. At year-end, we prepare schedules in the format your UK accountant needs. We agree any local tax or filing work separately. Book a 30-minute intro call. Request a US bookkeeping quote. UAE accounting from AED 750 a month. Discuss monthly support. Haider on LinkedIn. Founder & Managing Partner.",
     "source": "LedgerByte Design V2, approved by Haider on 15 December 2026."
