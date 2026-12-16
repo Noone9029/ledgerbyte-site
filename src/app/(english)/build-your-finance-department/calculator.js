@@ -56,8 +56,16 @@ function inRange(value, min, max) {
   return Number.isFinite(value) && value >= min && value <= max;
 }
 
+function isCallbackNumber(value) {
+  // Check the format only. Keep the caller's spacing and punctuation in the draft.
+  const phone = value.trim();
+  if (!/^(?:\+|00)?[1-9](?:[ .-]?(?:\(\d+\)|\d))*$/.test(phone)) return false;
+  const digits = phone.replace(/^00/, '').replace(/\D/g, '');
+  return inRange(digits.length, 7, 15);
+}
+
 export function createEnquiryHref({name, industry, volume, work, pending = [], hours, subtotals, allocatedCost, minimumAdjustment, monthly, hourly, channel, cadence, callbackNumber = ''}, delivery = channel) {
-  if (channel === 'Phone' && !callbackNumber.trim()) return '#callback-number';
+  if (channel === 'Phone' && !isCallbackNumber(callbackNumber)) return '#callback-number';
   const summary = [
     'Hello LedgerByte, I would like to discuss my '+name.toLowerCase()+' estimate.',
     industry+' | '+volume+' transactions/month',
@@ -128,6 +136,7 @@ export function initializeBuilder(root) {
     {name:'Cash flow & planning',hours:[2,2,1,0,0]},
     cfoAdvisory
   ];
+  const advisoryIndex = services.indexOf(cfoAdvisory);
   const selected = new Set([0]);
   if (Array.isArray(saved.work)) {
     for (const value of saved.work) {
@@ -171,6 +180,7 @@ export function initializeBuilder(root) {
     const button = document.createElement('button');
     button.className='chip'; button.type='button'; button.textContent=service.name;
     button.setAttribute('aria-pressed',selected.has(index));
+    if (index === advisoryIndex) button.setAttribute('aria-describedby', 'advisory-preview');
     if(index===0){
       button.disabled=true;
       button.textContent='Included in your hours · '+includedWork;
@@ -243,10 +253,31 @@ export function initializeBuilder(root) {
       return Math.max(minimumHours[i], Math.ceil(scaled));
     });
   }
+  function adjustedHours(recommended) {
+    return recommended.map((h,i)=>Math.min(1000,Math.max(minimumHours[i],h+adjustments[i])));
+  }
+  function showAdvisoryPreview() {
+    const preview = byId('advisory-preview');
+    const show = hours[0] > suggested[0] && !selected.has(advisoryIndex);
+    byId('cfo-note').hidden = !show;
+    preview.hidden = !show;
+    if (!show) {
+      preview.textContent = '';
+      return;
+    }
+    // Preview the same workload, adjustments and minimum as an actual selection.
+    const next = adjustedHours(workloadHours([...selected, advisoryIndex]));
+    const added = ['CFO', 'controller'].flatMap((role, i) => {
+      const delta = next[i] - hours[i];
+      return delta ? [delta+' '+role+(delta === 1 ? ' hour' : ' hours')] : [];
+    });
+    const change = added.length ? 'add '+added.join(' and ') : 'leave your hours unchanged';
+    preview.textContent = 'CFO advisory would '+change+'. Your estimate would be AED '+number(priceHours(next).monthly)+' a month before tax.';
+  }
   function recommend(){
     const volume=Number(byId('volume').value);
     suggested=workloadHours(selected);
-    hours=suggested.map((h,i)=>Math.min(1000,Math.max(minimumHours[i],h+adjustments[i])));
+    hours=adjustedHours(suggested);
     hours.forEach((h,i)=>{byId('role-'+i).value=h});
     byId('count').value=number(volume);
     const slider=byId('volume');
@@ -288,7 +319,7 @@ export function initializeBuilder(root) {
     scopeNote.hidden = pending.length === 0;
     byId('workload-scope').hidden = pending.length === 0;
     scopeNote.textContent = pending.length ? pendingWorkLabel+': '+pending.join(', ')+'. The estimate covers the hours shown. Restore recommended hours to cover this workload.' : '';
-    byId('cfo-note').hidden = hours[0] <= suggested[0] || selected.has(services.indexOf(cfoAdvisory));
+    showAdvisoryPreview();
     const roleGap = byId('role-gap');
     roleGap.hidden = pending.length === 0;
     roleGap.textContent = pending.length ? 'Hours below the recommended mix: '+roles.flatMap((role,i)=>hours[i]<suggested[i]?[role.name+' ('+hours[i]+' of '+suggested[i]+' h)']:[]).join(', ')+'.' : '';
@@ -315,11 +346,11 @@ export function initializeBuilder(root) {
     const callback = byId('callback-number');
     callback.required = channel === 'Phone';
     const updateDraft = () => {
-      const missingNumber = callback.required && !callback.value.trim();
-      byId('callback-help').hidden = !missingNumber;
-      callback.setAttribute('aria-invalid', String(missingNumber));
-      floatingWhatsApp.target = missingNumber ? '_self' : '_blank';
-      if (missingNumber) floatingWhatsApp.setAttribute('aria-label', 'WhatsApp · Callback number');
+      const invalidNumber = callback.required && !isCallbackNumber(callback.value);
+      byId('callback-help').hidden = !invalidNumber;
+      callback.setAttribute('aria-invalid', String(invalidNumber));
+      floatingWhatsApp.target = invalidNumber ? '_self' : '_blank';
+      if (invalidNumber) floatingWhatsApp.setAttribute('aria-label', 'WhatsApp · Callback number');
       else floatingWhatsApp.removeAttribute('aria-label');
       const estimate = {
         name, industry: industries[Number(byId('industry').value)][0], volume: byId('volume').value,

@@ -112,7 +112,6 @@ html {
 }
 
 body {
-  min-width: 320px;
   margin: 0;
   overflow-x: clip;
   background:
@@ -3926,7 +3925,8 @@ button:active,
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .accounting-flashcard {
+  .accounting-flashcard,
+  .accounting-flashcard * {
     transition: none;
   }
 }

@@ -277,12 +277,12 @@ test("@nojs the UAE offer links open a prefilled package enquiry and scoped fili
 for (const filing of [
   {
     name: "UAE VAT Return Filing", previousNames: ["VAT Return Filing", "VAT Return Support"], heading: "UAE VAT Return Filing", cardHeading: "VAT return",
-    path: "/uae-vat", action: "File your VAT return now", price: /AED 750\s*\/ return/,
+    path: "/uae-vat", action: "Ask about VAT on WhatsApp", price: /AED 750\s*\/ return/,
   },
   {
     name: "UAE Corporate Tax Return Filing", previousNames: ["UAE Corporate Tax Review & Filing", "UAE Corporate Tax Filing"],
     heading: "UAE Corporate Tax Return Filing", path: "/finance/services/corporate-tax-filing", cardHeading: "Corporate tax return",
-    action: "File your corporate tax return now", price: /AED 1,000\s*\/ return/,
+    action: "Ask about corporate tax on WhatsApp", price: /AED 1,000\s*\/ return/,
   },
 ]) {
   test(`@nojs mobile buyers can request ${filing.name} in WhatsApp`, async ({ page, context }) => {
@@ -300,7 +300,10 @@ for (const filing of [
     await expect(lead).toContainText(/authoriz/i);
     await expect(lead).toContainText(/(?:we|LedgerByte) (?:file|submit)/i);
     await expect(page.locator(".accounting-detail-hero aside")).toContainText(filing.price);
-    const action = page.locator("main > section").last().getByRole("link", { name: filing.action, exact: true });
+    const heroAction = page.locator(".accounting-detail-hero").getByRole("link", { name: filing.action, exact: true });
+    const action = page.locator(".accounting-closing").getByRole("link", { name: filing.action, exact: true });
+    await expect(heroAction).toBeVisible();
+    await expect(heroAction).toHaveAttribute("href", (await action.getAttribute("href"))!);
     await context.route("https://wa.me/**", route => route.fulfill({ status: 200, contentType: "text/plain", body: "Test handoff" }));
     const [popup] = await Promise.all([page.waitForEvent("popup"), action.click()]);
     const chat = new URL(popup.url());
@@ -425,12 +428,75 @@ test("an exact junior accountant workload does not add a rounding hour", async (
   await expect(page.locator("#monthly-total")).toHaveText("2,070");
 });
 
-test("manual CFO hours clarify advisory scope without changing the minimum", async ({ page }) => {
+test("callback drafts require a plausible international phone number across all three links", async ({ page }) => {
   await page.goto("/build-your-finance-department");
-  await page.getByLabel("Fractional CFO monthly hours").fill("1");
+  const channel = page.locator("#channel");
+  await channel.selectOption("Phone");
+  const phone = page.locator("#callback-number");
+  const email = page.locator("#discuss");
+  const chat = page.locator("a.floating-whatsapp");
+  const footer = page.locator("footer").getByRole("link", { name: "WhatsApp", exact: true });
+  for (const valid of ["+1 (202) 555-0100", "00971 50 123 4567", "971.50.123.4567"]) {
+    await phone.fill(valid);
+    await expect(phone).toHaveAttribute("aria-invalid", "false");
+    await expect(page.locator("#callback-help")).toBeHidden();
+    await expect(email).toHaveAttribute("href", /^mailto:/);
+    await expect(chat).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+    for (const link of [email, chat, footer]) {
+      expect(decodeURIComponent((await link.getAttribute("href"))!)).toContain(valid);
+    }
+  }
+  // A bad edit must also remove the previous valid number from existing links.
+  for (const invalid of ["abc", "+1 202-555-0100x", "123", "00000000", "+1+2025550100", "+1234567890123456"]) {
+    await phone.fill(invalid);
+    await expect(phone).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#callback-help")).toBeVisible();
+    for (const link of [email, chat, footer]) await expect(link).toHaveAttribute("href", /#callback-number$/);
+  }
+  await footer.click();
+  await expect(phone).toBeFocused();
+  await channel.selectOption("Email");
+  await expect(email).toHaveAttribute("href", /^mailto:/);
+  await expect(chat).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+  await expect(footer).toHaveAttribute("href", (await chat.getAttribute("href"))!);
+  await expect(email).not.toHaveAttribute("href", /1234567890123456/);
+});
+
+test("manual CFO hours are included and the advisory preview matches the optional package", async ({ page }) => {
+  await page.goto("/build-your-finance-department");
+  const cfo = page.getByLabel("Fractional CFO monthly hours");
+  const advisory = page.getByRole("button", { name: "CFO advisory", exact: true });
+  const preview = page.locator("#advisory-preview");
+  await expect(preview).toBeHidden();
+  await cfo.fill("1");
   await expect(page.locator("#monthly-total")).toHaveText("750");
-  await expect(page.locator("#cfo-note")).toBeVisible();
-  await page.getByRole("button", { name: "CFO advisory", exact: true }).click();
+  await expect(page.locator("#cfo-note")).toContainText("already included in your estimate and enquiry");
+  await expect(preview).toContainText("add 4 CFO hours and 1 controller hour");
+  await expect(preview).toContainText("AED 1,445 a month before tax");
+  await expect(advisory).toHaveAttribute("aria-pressed", "false");
+  for (const link of [page.locator("#discuss"), page.locator("a.floating-whatsapp")]) {
+    const draft = decodeURIComponent((await link.getAttribute("href"))!);
+    expect(draft).toMatch(/Fractional CFO . 1 h\/month/);
+    expect(draft).toContain("Payable estimate: AED 750/month");
+    expect(draft).not.toContain("CFO advisory");
+  }
+  await advisory.click();
+  await expect(page.locator("#cfo-note")).toBeHidden();
+  await expect(preview).toBeHidden();
+  await expect(cfo).toHaveValue("5");
+  await expect(page.getByLabel("Fractional controller monthly hours")).toHaveValue("1");
+  await expect(page.locator("#monthly-total")).toHaveText("1,445");
+  await advisory.click();
+  await expect(cfo).toHaveValue("1");
+  await expect(page.locator("#monthly-total")).toHaveText("750");
+  await page.locator("#volume").fill("300");
+  await expect(preview).toContainText("add 5 CFO hours and 2 controller hours");
+  const predicted = (await preview.innerText()).match(/AED ([\d,]+)/)?.[1];
+  await advisory.click();
+  expect(await page.locator("#monthly-total").innerText()).toBe(predicted);
+  await advisory.click();
+  await page.locator("#restore").click();
+  await expect(preview).toBeHidden();
   await expect(page.locator("#cfo-note")).toBeHidden();
 });
 
