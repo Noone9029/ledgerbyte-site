@@ -54,6 +54,8 @@ export function AccountingContactForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!enhanced || inFlight.current) return;
+    // An autofilled form can be submitted without a focus or change event.
+    start();
     const form = new FormData(event.currentTarget);
     const payload = Object.fromEntries(form.entries());
     setFallbackService(String(payload.service || ""));

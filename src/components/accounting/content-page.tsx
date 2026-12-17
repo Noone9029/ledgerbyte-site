@@ -6,18 +6,16 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { StructuredData } from "@/components/structured-data";
 import {
   accountingPages,
-  accountingServices,
   contentPath,
   marketNames,
-  serviceEnquiryMarket,
-  serviceJurisdiction,
   serviceContactHref,
   type AccountingPage,
 } from "@/content/accounting";
-import { founder, homeTeam, introCallHref, team } from "@/content";
+import { founder, homeTeam, introCallHref, introCallLabel, team } from "@/content";
 import { guideExamples, relatedInsights } from "@/content/insight-guides";
 import { insightsEnglishUrl } from "@/lib/review-links";
-import { filingOfferForPath, homeUpdate } from "@/content/home-update";
+import { pageEnquiry } from "@/lib/page-enquiry";
+import { homeUpdate } from "@/content/home-update";
 import { enquiryDimensions, enquiryService, serviceWhatsAppHref } from "@/lib/enquiry-options";
 import { CashBridgeWorksheet, CashTimingSample, GuideCashChart, ProcessorSettlementSample, ReceiptMatchingSample } from "./finance-examples";
 import { WorkedExampleFigure } from "./worked-example-figure";
@@ -139,13 +137,6 @@ export function TeamGrid({ locale = "en", compact = false }: { locale?: "en" | "
     </div>
   );
 }
-const pageEnquiryServices: Record<string, string> = {
-  "insights/month-end-close": "Month-End & Year-End Close Support",
-  "regions/uae": "Accounting & Bookkeeping",
-  "regions/united-states": "Accounting & Bookkeeping",
-  "regions/pakistan": "Accounting & Bookkeeping",
-};
-
 const monthlyOffer = homeUpdate.offers.find(offer => offer.serviceSlug === "accounting-bookkeeping");
 const introCallServices = new Set(["fractional-controller", "fractional-cfo-advisory", "finance-department-outsourcing"]);
 
@@ -173,9 +164,8 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
   const example = guideExamples[pageKey];
   const profitGuide = pageKey === "insights/profit-and-cash";
   const hasNumberedSteps = page.sections.some(section => /^\d+\.\s/.test(section.heading));
-  const filingOffer = filingOfferForPath(page.path);
+  const { filingOffer, service, jurisdiction, market, context, enquiryLocation } = pageEnquiry(pageKey);
   const dateModified = getPageSeo(page.path as SeoPagePath)?.lastModified;
-  const service = accountingServices.find((item) => item.key === pageKey);
   const earlyContents = Boolean(service) || pageKey.startsWith("insights/");
   const contentsLinks = page.sections.map((section, i) => (
     <a key={section.heading} href={`#section-${i + 1}`}>{section.heading}</a>
@@ -193,14 +183,10 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
       : pageKey.startsWith("insights/")
         ? "Insights"
         : "Accounting. Tax. Advisory.");
-  const jurisdiction = filingOffer ? marketNames["regions/uae"] : serviceJurisdiction(service?.group);
-  const market = marketNames[pageKey] ?? jurisdiction;
-  const enquiryLocation = market ?? serviceEnquiryMarket(service);
-  const context = filingOffer?.name ?? service?.title ?? page.formService ?? pageEnquiryServices[pageKey] ?? example?.service;
   const enquiry = <EnquiryLink label={page.cta} service={context} market={enquiryLocation} form={Boolean(page.formService)} />;
   const secondaryAction = service && introCallServices.has(service.slug) ? (
     <a className="text-link" href={introCallHref} target="_blank" rel="noreferrer">
-      Book a 30-minute intro call <ArrowUpRight aria-hidden="true" />
+      {introCallLabel} <ArrowUpRight aria-hidden="true" />
     </a>
   ) : pageKey === "regions/united-states" ? (
     <Link className="text-link" href={serviceContactHref(context, enquiryLocation)}>
@@ -301,6 +287,12 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
                 {secondaryAction}
               </div>
             ) : enquiry}
+            {(pageKey === "regions/uae" || pageKey === "services/accounting-bookkeeping") && (
+              <p><Link className="text-link" href="/uae-bank-cleanup">One-off bank reconciliation for AED 500 <ArrowUpRight aria-hidden="true" /></Link></p>
+            )}
+            {pageKey === "regions/united-states" && (
+              <p><Link className="text-link" href="/us-cpa-support">Bookkeeping support for US CPA firms <ArrowUpRight aria-hidden="true" /></Link></p>
+            )}
             {earlyContents && (
               <details className="accounting-toc-compact">
                 <summary>On this page</summary>

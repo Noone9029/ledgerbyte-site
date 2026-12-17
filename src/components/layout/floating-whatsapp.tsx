@@ -4,7 +4,9 @@ import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-export function FooterWhatsApp({ href, startingHref }: { href: string; startingHref: string }) {
+type ShortcutProps = { href: string; pageLinks: Record<string, string> };
+
+export function FooterWhatsApp({ href, startingHref, pageLinks }: ShortcutProps & { startingHref: string }) {
   const pathname = usePathname();
   const link = useRef<HTMLAnchorElement>(null);
   const needsDraft = pathname === "/contact" || pathname === "/build-your-finance-department";
@@ -25,16 +27,16 @@ export function FooterWhatsApp({ href, startingHref }: { href: string; startingH
   }, [needsDraft, pathname]);
 
   const fallback = pathname === "/build-your-finance-department" ? startingHref
-    : pathname === "/contact" ? "#whatsapp-enquiry" : href;
+    : pathname === "/contact" ? "#whatsapp-enquiry" : pageLinks[pathname] ?? href;
   return <a key={pathname} ref={link} href={fallback}
     target={fallback.startsWith("#") ? undefined : "_blank"} rel="noreferrer">WhatsApp</a>;
 }
 
-export function EnglishFloatingWhatsApp({ href }: { href: string }) {
+export function EnglishFloatingWhatsApp({ href, pageLinks }: ShortcutProps) {
   const pathname = usePathname();
   // These pages render the same button with their own current enquiry draft.
   if (pathname === "/contact" || pathname === "/build-your-finance-department") return null;
-  return <FloatingWhatsApp href={href} />;
+  return <FloatingWhatsApp href={pageLinks[pathname] ?? href} />;
 }
 
 export function FloatingWhatsApp({ href }: { href: string }) {

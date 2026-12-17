@@ -42,6 +42,8 @@ export function buildGlobalSchema(): JsonLdNode {
       "@type": ["Organization", "AccountingService"],
       "@id": ORGANIZATION_ID,
       name: SITE_NAME,
+      foundingDate: "2025",
+      numberOfEmployees: { "@type": "QuantitativeValue", minValue: 2, maxValue: 10 },
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",

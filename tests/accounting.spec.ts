@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import content from "../src/content/accounting.json";
+import { campaigns } from "../src/content/campaigns";
 import { homeUpdate } from "../src/content/home-update";
 
 const routes = [
@@ -343,6 +344,7 @@ test("contact retains service context and separates email acceptance from WhatsA
   await page.getByLabel("Support you need").selectOption("External Audit Coordination");
   const expectedChoices = new Set([
     "", ...content.services.map(service => service.title), ...homeUpdate.offers.map(offer => offer.name),
+    ...Object.values(campaigns).map(campaign => campaign.service),
     "UAE VAT support", "Not sure yet",
   ]);
   const choices = await page.getByLabel("Support you need").locator("option").evaluateAll(
@@ -433,6 +435,7 @@ test("contact API rejects bad data and validates every service without sending m
     "VAT Return Support",
     "UAE Corporate Tax Review & Filing",
     "UAE Corporate Tax Filing",
+    ...Object.values(campaigns).map(campaign => campaign.service),
     "UAE VAT support",
     "Not sure yet",
   ])

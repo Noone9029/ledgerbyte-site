@@ -121,6 +121,11 @@ test("sitemap, permanent redirects and footer cover the current service routes",
   }, xml);
   const urls = entries.map((entry) => entry.url);
   const updates = {
+    "2026-12-17": [
+      "/uae-bank-cleanup", "/us-cpa-support", "/contact", "/about", "/about/team/haider-ali",
+      "/build-your-finance-department", "/uae-vat", "/regions/united-states", "/regions/uae",
+      ...content.services.map(service => "/finance/services/" + service.slug),
+    ],
     "2026-12-13": ["/regions/ireland", "/finance/services/accounts-payable"],
     "2026-12-15": [
       "/", "/finance/services", "/about/team/haider-ali",

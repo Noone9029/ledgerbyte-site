@@ -9,6 +9,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { availableArabicPairs } from "@/lib/localization";
 import { getPageSeo } from "@/content/seo";
 import { publicEnglishPaths } from "@/lib/public-english-paths";
+import { pageWhatsAppLinks } from "@/lib/page-enquiry";
 import { EnglishFloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { accountingContact } from "@/content/accounting";
 import { buildGlobalSchema } from "@/lib/schema";
@@ -109,7 +110,7 @@ export default function RootLayout({
         {children}
         <AccountingFooter />
         <SiteAnalytics allowedPaths={publicEnglishPaths} />
-        <EnglishFloatingWhatsApp href={accountingContact.social.whatsapp} />
+        <EnglishFloatingWhatsApp pageLinks={pageWhatsAppLinks} href={accountingContact.social.whatsapp} />
       </body>
     </html>
   );

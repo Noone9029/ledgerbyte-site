@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EnquiryLink } from "./enquiry-link";
 import { Brand } from "@/components/layout/brand";
+import { pageWhatsAppLinks } from "@/lib/page-enquiry";
 import { FooterWhatsApp } from "@/components/layout/floating-whatsapp";
 import { createEnquiryHref, startingEstimate } from "@/app/(english)/build-your-finance-department/calculator";
 import { insightsEnglishUrl } from "@/lib/review-links";
@@ -56,7 +57,7 @@ export function AccountingFooter() {
             >
               {accountingContact.contact.phone}
             </a>
-            <FooterWhatsApp href={accountingContact.social.whatsapp} startingHref={createEnquiryHref(startingEstimate, "WhatsApp")} />
+            <FooterWhatsApp pageLinks={pageWhatsAppLinks} href={accountingContact.social.whatsapp} startingHref={createEnquiryHref(startingEstimate, "WhatsApp")} />
             <address>{accountingContact.contact.address.join(", ")}</address>
           </div>
         </div>

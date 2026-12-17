@@ -136,7 +136,7 @@ test("@nojs market and advisory links preserve the visitor's intended service", 
   for (const slug of ["fractional-controller", "fractional-cfo-advisory", "finance-department-outsourcing"]) {
     await page.goto(`/finance/services/${slug}`);
     const hero = page.locator(".accounting-detail-hero");
-    await expect(hero.getByRole("link", { name: "Book a 30-minute intro call" }))
+    await expect(hero.getByRole("link", { name: "Book a 15-minute virtual coffee with Haider" }))
       .toHaveAttribute("href", "https://calendar.app.google/iiXfgRSfJQorNTiD8");
     await expect(hero.locator('a[href^="https://wa.me/"]').first()).toBeVisible();
   }
@@ -359,7 +359,7 @@ test("finance builder keeps displayed prices and all enquiry channels in sync", 
   await expect(page.locator("#savings .comparison").first()).toContainText("28% lower");
   await expect(page.locator("#estimate").getByRole("link", { name: "Read our Trustpilot reviews" }))
     .toHaveAttribute("href", "https://www.trustpilot.com/review/ledgerbyte.io");
-  await expect(page.locator("#estimate").getByRole("link", { name: "Book a 30-minute intro call", exact: true }))
+  await expect(page.locator("#estimate").getByRole("link", { name: "Book a 15-minute virtual coffee with Haider", exact: true }))
     .toHaveAttribute("href", "https://calendar.app.google/iiXfgRSfJQorNTiD8");
   await page.getByRole("spinbutton", { name: "Senior accountant monthly hours", exact: true }).fill("5");
   await expect(page.locator("#monthly-total")).toHaveText("750");
@@ -498,6 +498,81 @@ test("manual CFO hours are included and the advisory preview matches the optiona
   await page.locator("#restore").click();
   await expect(preview).toBeHidden();
   await expect(page.locator("#cfo-note")).toBeHidden();
+});
+
+test("the advisory preview flags a carried controller reduction and restores only missing hours", async ({ page }) => {
+  await page.goto("/build-your-finance-department");
+  const payroll = page.getByRole("button", { name: "Payroll support", exact: true });
+  const advisory = page.getByRole("button", { name: "CFO advisory", exact: true });
+  const preview = page.locator("#advisory-preview");
+  const complete = page.locator("#complete-advisory");
+  const cfo = page.getByLabel("Fractional CFO monthly hours");
+  const controller = page.getByLabel("Fractional controller monthly hours");
+  await cfo.fill("1");
+  await payroll.click();
+  await controller.fill("0");
+  await payroll.click();
+  await expect(advisory).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#monthly-total")).toHaveText("750");
+  await expect(preview).toContainText("AED 1,345");
+  await expect(preview).toContainText("short by 1 controller hour");
+  await expect(preview).toContainText("CFO advisory needs a separate quote");
+  await expect(complete).toContainText("AED 1,445/month");
+  await complete.click();
+  await expect(advisory).toHaveAttribute("aria-pressed", "true");
+  await expect(cfo).toHaveValue("5");
+  await expect(controller).toHaveValue("1");
+  await expect(page.locator("#monthly-total")).toHaveText("1,445");
+  await expect(page.locator("#covered-work")).toContainText("CFO advisory");
+  await expect(complete).toBeHidden();
+  await expect(preview).toBeHidden();
+  await expect(page.locator("#scope-note")).toBeHidden();
+  // Restoring an active advisory selection must also retain non-advisory edits.
+  const senior = page.getByLabel("Senior accountant monthly hours");
+  await senior.fill("6");
+  await controller.fill("0");
+  await expect(complete).toContainText("AED 1,565/month");
+  await complete.click();
+  await expect(senior).toHaveValue("6");
+  await expect(controller).toHaveValue("1");
+  for (const link of [page.locator("#discuss"), page.locator("a.floating-whatsapp")]) {
+    const draft = decodeURIComponent((await link.getAttribute("href"))!);
+    expect(draft).toContain("Payable estimate: AED 1,565/month");
+    expect(draft).not.toContain("Requested work needing a quote");
+  }
+});
+
+test("fractional role edits match the total and drafts before blur", async ({ page }) => {
+  await page.goto("/build-your-finance-department");
+  const cfo = page.getByLabel("Fractional CFO monthly hours");
+  await cfo.fill("1.5");
+  await expect(cfo).toHaveValue("2");
+  await expect(page.locator("#monthly-total")).toHaveText("895");
+  await expect(page.locator("#mix")).toContainText("2 h × AED 150/hr");
+  for (const link of [page.locator("#discuss"), page.locator("a.floating-whatsapp")]) {
+    expect(decodeURIComponent((await link.getAttribute("href"))!)).toContain("Payable estimate: AED 895/month");
+  }
+});
+
+test("clearing pay after a reset does not restore a discarded salary from the previous page load", async ({ page }) => {
+  await page.goto("/build-your-finance-department");
+  const salary = page.locator("#salary-3");
+  const openPay = async () => {
+    await expect(page.locator("#industry")).toBeEnabled();
+    await page.getByText("Adjust the in-house hiring assumptions", { exact: true }).click();
+    await page.getByText("Adjust gross pay by role", { exact: true }).click();
+  };
+  await openPay();
+  await salary.fill("80");
+  await page.reload();
+  await openPay();
+  await expect(salary).toHaveValue("80.00");
+  await page.getByRole("button", { name: "Restore benchmark assumptions" }).click();
+  await salary.fill("");
+  await salary.blur();
+  await expect(salary).toHaveValue("31.73");
+  await expect(page.locator("#savings .comparison").last()).toContainText("15% lower");
+  await expect(page.locator("#monthly-total")).toHaveText("750");
 });
 
 test("finance builder scales workload and enforces the included minimum hours", async ({ page }) => {
