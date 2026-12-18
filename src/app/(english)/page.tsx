@@ -9,7 +9,7 @@ export const metadata = {
     description: accountingPages.home.description,
   }),
   other: {
-    "business-profile-verification": "KuDpIhA5jfO4m7Uasek1CPJf7SvV3ykNzZNO8eikVO8",
+    "business-profile-verification": "tiJKapQgIvCiKSsFK2FWh1PxpKFgjUdwPjiMc6D7DNw",
   },
 };
 
