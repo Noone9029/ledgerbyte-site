@@ -12,8 +12,12 @@ for (const path of ["/", "/finance/services"]) {
       ["UK bookkeeping", "/regions/united-kingdom"],
       ["AED 500", "/uae-bank-cleanup"],
       ["bank clean-up", "/uae-bank-cleanup"],
+      ["accountant", "/finance/services/accounting-bookkeeping"],
+      ["KSA bookkeeping", "/finance/services/accounting-bookkeeping"],
+      ["Saudi Arabia bookkeeping", "/finance/services/accounting-bookkeeping"],
       ["CPA", "/us-cpa-support"],
       ["tax season overflow", "/us-cpa-support"],
+      ["paid pilot", "/us-cpa-support"],
     ]) {
       await search.fill(term);
       await expect(first).toHaveAttribute("href", href);
@@ -23,13 +27,15 @@ for (const path of ["/", "/finance/services"]) {
     expect(chat.searchParams.get("text")).toContain("US CPA Firm Support");
     expect(chat.searchParams.get("text")).toContain("United States");
 
-    for (const term of ["bookkeeping price", "bookkeeping Dubai AED 750"]) {
+    for (const term of ["bookkeeping price", "bookkeeping Dubai AED 750", "Dubai accountant", "cost of bookkeeping"]) {
       await search.fill(term);
       await expect(first).toHaveAttribute("href", /^\/contact\?service=SME%20Accounting/);
       await expect(results.getByText("Estimate my monthly fee")).toHaveAttribute("href", "/build-your-finance-department#builder");
     }
-    await search.fill("AED 5000");
-    await expect(page.getByText("No matching services")).toBeVisible();
+    for (const term of ["AED 5000", "KSA bookkeeping AED 750", "Dubai paid pilot"]) {
+      await search.fill(term);
+      await expect(page.getByText("No matching services")).toBeVisible();
+    }
     await search.fill("AED 500");
     await page.getByLabel("Service category").selectOption("Saudi Arabia");
     await expect(page.getByText("No matching services")).toBeVisible();

@@ -290,7 +290,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
             {(pageKey === "regions/uae" || pageKey === "services/accounting-bookkeeping") && (
               <p><Link className="text-link" href="/uae-bank-cleanup">One-off bank reconciliation for AED 500 <ArrowUpRight aria-hidden="true" /></Link></p>
             )}
-            {pageKey === "regions/united-states" && (
+            {(pageKey === "regions/united-states" || pageKey === "services/accounting-bookkeeping") && (
               <p><Link className="text-link" href="/us-cpa-support">Bookkeeping support for US CPA firms <ArrowUpRight aria-hidden="true" /></Link></p>
             )}
             {earlyContents && (

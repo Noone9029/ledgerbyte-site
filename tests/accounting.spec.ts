@@ -340,12 +340,12 @@ test("contact retains service context and separates email acceptance from WhatsA
   const draft = new URL((await discussion.getAttribute("href"))!);
   expect(draft.origin + draft.pathname).toBe("https://wa.me/971561371569");
   expect(draft.searchParams.get("text")).toContain("External Audit Coordination");
-  await page.locator('footer a[href="/contact"]').first().click();
-  await page.getByLabel("Support you need").selectOption("External Audit Coordination");
+  await page.locator('footer a[href^="/contact?"]').first().click();
+  await expect(page.getByLabel("Support you need")).toHaveValue("External Audit Coordination");
   const expectedChoices = new Set([
     "", ...content.services.map(service => service.title), ...homeUpdate.offers.map(offer => offer.name),
     ...Object.values(campaigns).map(campaign => campaign.service),
-    "UAE VAT support", "Not sure yet",
+    "Finance Team Cost Estimate", "UAE VAT support", "Not sure yet",
   ]);
   const choices = await page.getByLabel("Support you need").locator("option").evaluateAll(
     options => options.map(option => (option as HTMLOptionElement).value),

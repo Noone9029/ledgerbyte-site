@@ -59,6 +59,11 @@ test("canonical pages expose valid metadata and parseable page graphs", async ({
       expect(() => JSON.parse(script), path).not.toThrow();
     const nodes = scripts.flatMap(script => JSON.parse(script)["@graph"] ?? []);
     expect(nodes.find(node => node["@id"] === origin + "/#organization")?.["@type"]).toContain("AccountingService");
+    if (path === "/finance/services/accounting-bookkeeping" || path === "/finance/services/cash-flow-working-capital") {
+      const service = nodes.find(node => node["@id"] === origin + path + "#service");
+      const country = path.endsWith("/accounting-bookkeeping") ? "United Kingdom" : "Ireland";
+      expect(service.areaServed).toContainEqual({ "@type": "Country", name: country });
+    }
     const pageId = (path === "/" ? origin + "/" : origin + path) + "#webpage";
     expect(nodes.filter(node => node["@id"] === pageId), path + " page identity").toHaveLength(1);
     expect(await response!.text(), path + " server-rendered page identity").toContain(`"@id":"${pageId}"`);
@@ -121,6 +126,11 @@ test("sitemap, permanent redirects and footer cover the current service routes",
   }, xml);
   const urls = entries.map((entry) => entry.url);
   const updates = {
+    "2026-12-19": [
+      "/", "/build-your-finance-department", "/contact", "/finance/services",
+      "/finance/services/accounting-bookkeeping", "/finance/services/cash-flow-working-capital",
+      "/uae-bank-cleanup", "/us-cpa-support",
+    ],
     "2026-12-17": [
       "/uae-bank-cleanup", "/us-cpa-support", "/contact", "/about", "/about/team/haider-ali",
       "/build-your-finance-department", "/uae-vat", "/regions/united-states", "/regions/uae",

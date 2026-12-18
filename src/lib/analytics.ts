@@ -3,7 +3,7 @@ import serviceIdentifiers from "@/content/service-identifiers.json";
 
 export const CONSENT_COOKIE = "ledgerbyte-analytics-consent";
 export type Consent = "granted" | "denied" | null;
-export type LedgerByteAnalyticsEvent = "ai_referral_session" | "contact_email" | "contact_form_start" | "contact_phone" | "contact_whatsapp" | "generate_lead" | "service_cta_click";
+export type LedgerByteAnalyticsEvent = "ai_referral_session" | "booking_click" | "contact_email" | "contact_form_start" | "contact_phone" | "contact_whatsapp" | "generate_lead" | "service_cta_click";
 type Parameters = Record<string, string | number | boolean | undefined>;
 let runtime: { enabled: boolean; paths: readonly string[] } = { enabled: false, paths: [] };
 
@@ -52,14 +52,27 @@ export function classifyAiReferrer(referrer: string, search = "") {
 }
 export function safePageDimensions(path: string) {
   const fields: Parameters = { locale: path === "/ar" || path.startsWith("/ar/") ? "ar" : "en" };
-  const selector = path === "/contact" ? "main form.accounting-contact-form" : "main[data-analytics-market],main[data-analytics-service]";
+  const formPage = path === "/contact" || path === "/build-your-finance-department";
+  const selector = formPage ? "main form.accounting-contact-form" : "main[data-analytics-market],main[data-analytics-service]";
   const context = typeof document.querySelector === "function" ? document.querySelector<HTMLElement>(selector)?.dataset : undefined;
   const market = path.match(/\/regions\/([a-z-]+)(?:\/|$)/)?.[1] || (path !== "/404" ? context?.analyticsMarket : undefined);
   if (market && ["uae", "saudi-arabia", "united-states", "us", "united-kingdom", "ireland", "pakistan", "all"].includes(market)) fields.market = market === "united-states" ? "us" : market;
   const service = path.match(/\/finance\/services\/([a-z-]+)$/)?.[1] || (path !== "/404" ? context?.analyticsService : undefined);
   if (service && serviceIdentifiers.includes(service)) fields.service_slug = service;
+  // Use the approved page slug or selected offer, never a query string or free text.
+  const offer = formPage ? context?.analyticsOffer : path.slice(1);
+  if (offer === "uae-bank-cleanup" || offer === "us-cpa-support") fields.offer_id = offer;
   return fields;
 }
+
+export function trackLinkClick(url: URL, bookingHref: string) {
+  if (url.href === bookingHref) trackEvent("booking_click");
+  else if (url.protocol === "mailto:") trackEvent("contact_email");
+  else if (url.protocol === "tel:") trackEvent("contact_phone");
+  else if (url.hostname === "wa.me") trackEvent("contact_whatsapp");
+  else if (/^(blog\.)?ledgerbyte\.io$/.test(url.hostname) && /^\/(ar\/)?contact$/.test(url.pathname)) trackEvent("service_cta_click");
+}
+
 export function trackEvent(name: LedgerByteAnalyticsEvent, parameters: Parameters = {}) {
   if (typeof window === "undefined" || !runtime.enabled || readConsent() !== "granted" || typeof window.gtag !== "function") return false;
   const path = safeAnalyticsPath(location.pathname, runtime.paths);

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { EnquiryLink } from "./enquiry-link";
 import { Brand } from "@/components/layout/brand";
-import { pageWhatsAppLinks } from "@/lib/page-enquiry";
+import { pageContactLinks, pageWhatsAppLinks } from "@/lib/page-enquiry";
 import { FooterWhatsApp } from "@/components/layout/floating-whatsapp";
 import { createEnquiryHref, startingEstimate } from "@/app/(english)/build-your-finance-department/calculator";
 import { insightsEnglishUrl } from "@/lib/review-links";
@@ -20,7 +20,7 @@ export function AccountingFooter() {
             <Brand />
             <p>{accountingCopy.C01.footer_description}</p>
           </div>
-          <EnquiryLink className="button button-amber">
+          <EnquiryLink className="button button-amber" pageLinks={pageContactLinks}>
             Get in touch ↗
           </EnquiryLink>
         </div>

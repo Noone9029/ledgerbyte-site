@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { campaigns } from "../src/content/campaigns";
-import { accountingServices } from "../src/content/accounting";
+import { accountingServices, serviceContactHref } from "../src/content/accounting";
 
 for (const [path, campaign] of Object.entries(campaigns)) {
   test(`${path} is linked from its market and carries the brief into the enquiry`, async ({ page }) => {
@@ -10,8 +10,14 @@ for (const [path, campaign] of Object.entries(campaigns)) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(campaign.heading);
     await expect(page.locator("main")).toContainText(campaign.privacy);
     const chat = await page.locator('main a[href^="https://wa.me/"]').getAttribute("href");
-    expect(new URL(chat!).searchParams.get("text")).toContain(campaign.service);
-    expect(new URL(chat!).searchParams.get("text")).toContain(campaign.market);
+    const draft = new URL(chat!).searchParams.get("text");
+    expect(draft).toContain(campaign.service);
+    expect(draft).toContain(campaign.market);
+    for (const prompt of campaign.prompts) expect(draft).toContain(prompt);
+    const contact = serviceContactHref(campaign.service, campaign.market);
+    const shortcuts = page.locator('header a[href^="/contact"], footer a[href^="/contact"]');
+    await expect(shortcuts).toHaveCount(3);
+    for (const shortcut of await shortcuts.all()) await expect(shortcut).toHaveAttribute("href", contact);
     await expect(page.locator("a.floating-whatsapp")).toHaveAttribute("href", chat!);
     await expect(page.locator('footer a[href^="https://wa.me/"]')).toHaveAttribute("href", chat!);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
@@ -21,6 +27,32 @@ for (const [path, campaign] of Object.entries(campaigns)) {
     await expect(page.getByLabel("Support you need")).toHaveValue(campaign.service);
     await expect(page.getByLabel("Business location")).toHaveValue(campaign.market);
     await expect(page.locator("a.floating-whatsapp")).toHaveAttribute("href", chat!);
+    await expect(page.locator("form.accounting-contact-form")).toHaveAttribute("data-analytics-offer", path.slice(1));
+    const message = page.getByLabel("What would you like help with?");
+    await expect(message).toHaveAccessibleDescription(`${campaign.request} ${campaign.privacy}`);
+    await expect(message).toHaveAttribute("placeholder", campaign.prompts.join("\n"));
+    await message.fill("Private text for the form only");
+    await page.getByLabel("Business location").fill("Private location");
+    const currentDraft = await page.locator("a.floating-whatsapp").getAttribute("href");
+    expect(decodeURIComponent(currentDraft!)).not.toContain("Private");
+    await page.getByLabel("Support you need").selectOption("Accounting & Bookkeeping");
+    await expect(page.locator("#enquiry-campaign-hint")).toHaveCount(0);
+    await expect(page.locator("form.accounting-contact-form")).not.toHaveAttribute("data-analytics-offer");
+    await expect(message).toHaveValue("Private text for the form only");
+    await expect(page.locator("a.floating-whatsapp")).not.toHaveAttribute("href", /Accounting%20software/);
+  });
+
+  test(`@nojs ${path} header and footer preserve service, market and draft prompts`, async ({ page }) => {
+    await page.goto(path);
+    const contact = serviceContactHref(campaign.service, campaign.market);
+    await expect(page.locator("header .accounting-header-cta")).toHaveAttribute("href", contact);
+    const footer = page.locator("footer .accounting-footer-lead a.button");
+    await expect(footer).toHaveAttribute("href", contact);
+    await footer.click();
+    await expect(page.locator("main a.floating-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+    const chat = await page.locator("main a.floating-whatsapp").getAttribute("href");
+    const draft = new URL(chat!).searchParams.get("text");
+    for (const field of [campaign.service, campaign.market, ...campaign.prompts]) expect(draft).toContain(field);
   });
 }
 

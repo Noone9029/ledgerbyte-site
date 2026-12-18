@@ -197,5 +197,9 @@
   "estimatorWholeHours20261217": {
     "source": "Estimator interaction changes requested after the 17 December 2026 website audit.",
     "value": "Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Enter whole hours. We round fractions to the nearest hour and carry your adjustments over when your workload changes."
+  },
+  "dec19Enquiries": {
+    "source": "19 December 2026 website audit follow-up. Interface text reflects existing calculator rates, the monthly minimum, campaign questions and the request to support online enquiries.",
+    "value": "The starting package covers bookkeeping, senior review and VAT filing. The estimator counts any controller or CFO hours you add toward the AED 750 minimum. For example, one CFO hour brings the starting team’s work to AED 745, so the estimate stays at AED 750. We confirm the scope and fee for ongoing controller or CFO advisory separately.\nThe AED 750 minimum applies to the combined cost of all selected hours. Adding one CFO hour to the starting team brings the cost to AED 745, so the estimate stays at AED 750.\nSend estimate online\nOpen email draft\nOpen WhatsApp draft\nWe’ll receive the hours, fee and scope above, including any work that needs a separate quote.\nWhatsApp number with country code\nEnter 7 to 15 digits, for example +1 202 555 0100.\nEnter a valid callback number\nbefore sending.\nPhone callback\nSend your estimate\nMonth to reconcile\nAccounting software\nApproximate number of statement lines\nNumber of accounts\nMonths involved\nTarget handoff date"
   }
 }
