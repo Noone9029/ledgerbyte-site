@@ -5,7 +5,7 @@ import catalogue from "./home-service-scopes.json";
 
 const scopes = new Map(catalogue.flatMap(group => group.items.map(item => [item.slug, item.scope] as const)));
 const aliases: Record<string, string> = {
-  "accounting-bookkeeping": "outsourced managed bookkeeping bookkeeper bookkeepers book keeping catch up books backlog cleanup bank reconciliation small businesses Dubai bookkeeping Sharjah Abu Dhabi QuickBooks Xero Zoho Books UAE Saudi Arabia Pakistan United States US",
+  "accounting-bookkeeping": "outsourced managed bookkeeping accountant accountants bookkeeper bookkeepers book keeping catch up books backlog cleanup bank reconciliation small businesses Dubai bookkeeping Sharjah Abu Dhabi QuickBooks Xero Zoho Books UAE Saudi Arabia Pakistan United States US",
   "accounts-receivable": "outsourced accounts receivable AR overdue invoices unpaid invoices late customer payments customers paying late outstanding invoices customers owe us receipt allocation aging ageing",
   "accounts-payable": "AP outsourced accounts payable supplier bills vendor bills overdue supplier payments unpaid suppliers outstanding vendor invoices bills to pay vendor reconciliation payment runs",
   "accounting-automation-systems": "automate books automate accounting workflows automated bookkeeping automating invoice reconciliation accounts payable automation UAE Dubai Sharjah",
@@ -33,12 +33,13 @@ const aliases: Record<string, string> = {
 // A broad VAT query can include the return, registration and compliance as distinct destinations.
 const offerTerms: Record<string, string> = {
   "tax-vat-compliance": "standalone uae vat return filing quarterly prepare preparation support",
-  "accounting-bookkeeping": "uae sme accounting vat filing bookkeeping bookkeeper package tax management monthly books support",
+  "accounting-bookkeeping": "uae sme accounting accountant accountants vat filing bookkeeping bookkeeper package tax management monthly books support",
   "corporate-tax-filing": "uae corporate tax ct review filing",
 };
 
-const fillerWords = new Set(["a", "an", "and", "are", "for", "from", "help", "i", "in", "me", "my", "need", "our", "per", "services", "service", "the", "to", "with"]);
-const uaeLocations = "uae dubai sharjah abu dhabi ajman fujairah ras al khaimah umm al quwain";
+const fillerWords = new Set(["a", "an", "and", "are", "for", "from", "help", "i", "in", "me", "my", "need", "of", "our", "per", "services", "service", "the", "to", "with"]);
+const emirates = ["uae", "dubai", "sharjah", "abu dhabi", "ajman", "fujairah", "ras al khaimah", "umm al quwain"];
+const uaeLocations = emirates.join(" ");
 
 function normalize(text: string) {
   return text.toLowerCase()
@@ -52,6 +53,7 @@ function normalize(text: string) {
     .replace(/\b(register|registering)\b/g, "registration")
     .replace(/\bunited arab emirates\b/g, "uae")
     .replace(/\bunited kingdom\b/g, "uk")
+    .replace(/\bksa\b/g, "saudi arabia")
     .replace(/\bclean up\b/g, "cleanup")
     .replace(/\b(prices?|pricing|costs?|fees?|rates?)\b/g, "price")
     .trim();
@@ -74,7 +76,7 @@ const bookkeepingRoutes = [
     href: "/uae-bank-cleanup", title: bank.heading, scope: bank.intro, enquiry: bank.service, market: bank.market,
   },
   {
-    triggers: ["cpa", "cpas", "overflow", "season"],
+    triggers: ["cpa", "cpas", "overflow", "season", "pilot"],
     terms: normalize(`${pilot.heading} ${pilot.eyebrow} ${pilot.market} cpas outsourced outsourcing paid pilot cleanup reconciliation`),
     href: "/us-cpa-support", title: pilot.heading, scope: pilot.intro, enquiry: pilot.service, market: pilot.market,
   },
@@ -106,7 +108,8 @@ export function findServices(term: string, category: string) {
   const tokens = query.split(" ").filter(Boolean);
   const keywords = tokens.filter(word => !fillerWords.has(word));
   const words = keywords.length ? keywords : tokens;
-  const packageIntent = words.includes("sme") || words.includes("package") || (
+  const localAccountant = /\baccountants?\b/.test(query) && emirates.some(place => ` ${query} `.includes(` ${place} `));
+  const packageIntent = localAccountant || words.includes("sme") || words.includes("package") || (
     words.includes("vat") && words.some(word => ["bookkeeping", "accounting", "books", "monthly"].includes(word))
   );
   const filingIntent = words.includes("vat") || words.includes("review");

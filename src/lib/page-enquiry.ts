@@ -1,4 +1,4 @@
-import { accountingPages, accountingServices, marketNames, serviceEnquiryMarket, serviceJurisdiction } from "@/content/accounting";
+import { accountingPages, accountingServices, marketNames, serviceContactHref, serviceEnquiryMarket, serviceJurisdiction } from "@/content/accounting";
 import { campaigns } from "@/content/campaigns";
 import { filingOfferForPath } from "@/content/home-update";
 import { guideExamples } from "@/content/insight-guides";
@@ -25,12 +25,18 @@ export function pageEnquiry(pageKey: string) {
 
 // Only pass public links to the client. Contact and estimator drafts stay page-local.
 export const pageWhatsAppLinks: Record<string, string> = {};
+export const pageContactLinks: Record<string, string> = {};
+
+function addPageLinks(path: string, service?: string, market?: string) {
+  if (!service && !market) return;
+  pageWhatsAppLinks[path] = serviceWhatsAppHref(service, market);
+  pageContactLinks[path] = serviceContactHref(service, market);
+}
+
 for (const [key, page] of Object.entries(accountingPages)) {
   const { context, enquiryLocation } = pageEnquiry(key);
-  if (context || enquiryLocation) {
-    pageWhatsAppLinks[page.path] = serviceWhatsAppHref(context, enquiryLocation);
-  }
+  addPageLinks(page.path, context, enquiryLocation);
 }
 for (const [path, { service, market }] of Object.entries(campaigns)) {
-  pageWhatsAppLinks[path] = serviceWhatsAppHref(service, market);
+  addPageLinks(path, service, market);
 }

@@ -6,11 +6,20 @@ export const financeEnquiryChoices = [...new Set([
   ...homeUpdate.offers.map(offer => offer.name),
   ...accountingServices.map((service) => service.title),
   ...Object.values(campaigns).map(campaign => campaign.service),
+  "Finance Team Cost Estimate",
   "UAE VAT support",
   "Not sure yet",
 ])];
 
 const markets = new Set(Object.values(marketNames));
+const campaignOptions = Object.entries(campaigns).map(([path, campaign]) => ({
+  ...campaign,
+  offerId: path.slice(1),
+}));
+
+export function selectedCampaign(service: string) {
+  return campaignOptions.find(item => item.service === service);
+}
 
 // Only a public market name can be carried into a link. The location field also accepts private free text.
 export function enquiryMarket(value: unknown) {
@@ -34,8 +43,9 @@ export function enquiryService(value: unknown) {
 
 export function enquiryDimensions(service: string, market: string) {
   const offer = selectedOffer(service) ?? homeUpdate.offers.find(item => item.service === service);
-  const campaign = Object.values(campaigns).find(item => item.service === service);
+  const campaign = selectedCampaign(service);
   return {
+    offerId: campaign?.offerId,
     service: campaign ? "accounting-bookkeeping" : offer?.serviceSlug ?? accountingServices.find(item => item.title === service)?.slug,
     market: Object.entries(marketNames).find(([, name]) => name === market)?.[0].split("/")[1],
   };
@@ -49,6 +59,11 @@ function enquiryDraft(service: string, market: string) {
     if (offer) message += ` ${offer.fit}`;
   }
   if (enquiryMarket(market)) message += ` Market: ${market}.`;
+  const campaign = selectedCampaign(service);
+  if (campaign) {
+    // Only include the public prompts. Never forward text entered in the form.
+    message += "\n\n" + campaign.prompts.map(prompt => `${prompt}: …`).join("\n");
+  }
   return message;
 }
 

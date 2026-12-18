@@ -48,6 +48,49 @@ test("contact events include only recognized market and service selections", () 
   api.trackEvent("contact_whatsapp");
   assert.deepEqual(events[1][2], { page_path: "/contact", locale: "en" });
 });
+test("campaign clicks and accepted enquiries share only fixed offer IDs", () => {
+  for (const id of ["uae-bank-cleanup", "us-cpa-support"]) {
+    const path = "/" + id;
+    const campaign = environment(path);
+    campaign.jar.set("ledgerbyte-analytics-consent", "granted");
+    campaign.api.configureAnalytics(true, [path]);
+    campaign.api.trackLinkClick(new URL("https://ledgerbyte.io/contact?service=private"), "");
+    campaign.api.trackLinkClick(new URL("https://wa.me/123456789?text=private"), "");
+    const expected = { page_path: path, locale: "en", offer_id: id };
+    assert.deepEqual(campaign.events, [
+      ["event", "service_cta_click", expected],
+      ["event", "contact_whatsapp", expected],
+    ]);
+
+    const { api, jar, document, events } = environment();
+    jar.set("ledgerbyte-analytics-consent", "granted");
+    api.configureAnalytics(true, ["/contact"]);
+    const dataset = { analyticsOffer: id, analyticsService: "accounting-bookkeeping" };
+    document.querySelector = selector => selector === "main form.accounting-contact-form" ? { dataset } : null;
+    api.trackEvent("generate_lead", { method: "email" });
+    assert.deepEqual(events[0][2], {
+      page_path: "/contact", locale: "en", service_slug: "accounting-bookkeeping", offer_id: id, method: "email",
+    });
+    dataset.analyticsOffer = "private@example.com";
+    api.trackEvent("contact_form_start", { offer_id: "private@example.com" });
+    assert.deepEqual(events[1][2], { page_path: "/contact", locale: "en", service_slug: "accounting-bookkeeping" });
+  }
+});
+
+test("only an opted-in click on the configured calendar emits booking_click, never a lead", () => {
+  const path = "/build-your-finance-department";
+  const { api, jar, events } = environment(path);
+  const booking = "https://calendar.app.google/example";
+  api.configureAnalytics(true, [path]);
+  api.trackLinkClick(new URL(booking), booking);
+  jar.set("ledgerbyte-analytics-consent", "granted");
+  api.trackLinkClick(new URL(booking + "-other"), booking);
+  api.trackLinkClick(new URL(booking), booking);
+  api.revokeAnalytics();
+  api.trackLinkClick(new URL(booking), booking);
+  assert.deepEqual(events, [["event", "booking_click", { page_path: path, locale: "en" }]]);
+});
+
 test("AI referrals identify a known source without conversation paths or arbitrary subdomains", () => {
   const { api, jar, events } = environment(); jar.set("ledgerbyte-analytics-consent", "granted"); api.configureAnalytics(true, ["/contact"]);
   assert.equal(api.classifyAiReferrer("https://chatgpt.com.attacker.example/"), null);

@@ -1,10 +1,11 @@
 "use client";
+import { introCallHref } from "@/content";
 import { consentLabels } from "@/content/consent-ui";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
-import { analyticsReferrer, classifyAiReferrer, configureAnalytics, CONSENT_COOKIE, type Consent, readConsent, revokeAnalytics, safeAnalyticsPath, safePageDimensions, trackEvent, writePreference } from "@/lib/analytics";
+import { analyticsReferrer, classifyAiReferrer, configureAnalytics, CONSENT_COOKIE, type Consent, readConsent, revokeAnalytics, safeAnalyticsPath, safePageDimensions, trackEvent, trackLinkClick, writePreference } from "@/lib/analytics";
 
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const production = process.env.NEXT_PUBLIC_VERCEL_ENV === "production";
@@ -89,11 +90,7 @@ export function SiteAnalytics({ allowedPaths = [] }: { allowedPaths?: string[] }
     const handleClick = (event: MouseEvent) => {
       const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a") : null;
       if (!anchor) return;
-      const url = new URL(anchor.href, location.href);
-      if (url.protocol === "mailto:") trackEvent("contact_email");
-      else if (url.protocol === "tel:") trackEvent("contact_phone");
-      else if (url.hostname === "wa.me") trackEvent("contact_whatsapp");
-      else if (/^(blog\.)?ledgerbyte\.io$/.test(url.hostname) && /^\/(ar\/)?contact$/.test(url.pathname)) trackEvent("service_cta_click");
+      trackLinkClick(new URL(anchor.href, location.href), introCallHref);
     };
     document.addEventListener("click", handleClick, { capture: true });
     return () => document.removeEventListener("click", handleClick, { capture: true });

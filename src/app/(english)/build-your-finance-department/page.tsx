@@ -114,7 +114,7 @@ function ContactPreferences() {
       <p><strong>A senior review.</strong> Your package includes at least four senior accountant hours. We check reconciliations and explain unusual balances before handing the figures over.</p>
     </div>
     <div className="inputs">
-      <div><label htmlFor="channel" className="field">Preferred contact</label><select id="channel"><option>Email</option><option>WhatsApp</option><option value="Phone">Phone callback (via email)</option></select></div>
+      <div><label htmlFor="channel" className="field">Preferred contact</label><select id="channel"><option>Email</option><option>WhatsApp</option><option value="Phone">Phone callback</option></select></div>
       <div><label htmlFor="cadence" className="field">Preferred check-in</label><select id="cadence"><option>Monthly</option><option>Twice monthly</option><option>Weekly</option></select></div>
     </div>
     <div id="callback-field" className={styles.callbackNumber} hidden>
@@ -171,8 +171,8 @@ function Estimate() {
     <p id="covered-work" className="helper" />
     <p id="scope-note" className={styles.notice} hidden />
     <p id="comm" className="comm-summary">Preferred contact · Email · monthly check-in</p>
-    <a className="cta button button-amber" id="discuss" href={createEnquiryHref(startingEstimate)}><span className="icon" data-icon="chat" aria-hidden="true" /><span id="discuss-label">Review my team with LedgerByte</span></a>
-    <p className="footnote">Review and send your enquiry in WhatsApp or email.</p>
+    <BuilderControls />
+    <a className="finance-link" id="discuss" href={createEnquiryHref(startingEstimate)}><span className="icon" data-icon="chat" aria-hidden="true" /><span id="discuss-label">Open email draft</span></a>
     <a className={`cta button button-outline ${styles.bookingButton}`} href={introCallHref} target="_blank" rel="noreferrer">
       {introCallLabel} <span aria-hidden="true">↗</span>
     </a>
@@ -198,6 +198,7 @@ export default function FinanceDepartmentPage() {
         <section id="role-hours" tabIndex={-1} className="form-section">
           <SectionTitle icon="team">Roles, rates &amp; hours</SectionTitle>
           <p className="helper">Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Enter whole hours. We round fractions to the nearest hour and carry your adjustments over when your workload changes.</p>
+          <p className="helper" id="minimum-rule">The AED 750 minimum applies to the combined cost of all selected hours. Adding one CFO hour to the starting team brings the cost to AED 745, so the estimate stays at AED 750.</p>
           <div id="roles" />
           <p id="cfo-note" className={styles.notice} role="status" hidden><strong>Your extra CFO time is already included in your estimate and enquiry.</strong> CFO advisory is a separate, optional service.</p>
           <p id="role-gap" className={styles.notice} hidden />
@@ -212,6 +213,5 @@ export default function FinanceDepartmentPage() {
     <div className="mobile-est" id="mobile" hidden><strong id="mobile-price">{monthlyPrice}</strong><a className="button button-amber button-small" href="#estimate">View estimate <span aria-hidden="true">↓</span></a></div>
     <div role="status" id="status" className="sr-only" />
     <FloatingWhatsApp href={createEnquiryHref(startingEstimate, "WhatsApp")} />
-    <BuilderControls />
   </main>;
 }

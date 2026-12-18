@@ -3,6 +3,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { accountingGroups, accountingServices } from "@/content/accounting";
+import { pageContactLinks } from "@/lib/page-enquiry";
 import { EnquiryLink } from "./enquiry-link";
 import { NavigationBehaviour } from "./navigation-behaviour";
 
@@ -66,7 +67,7 @@ export function AccountingHeader() {
           <Navigation />
         </nav>
         <div className="accounting-header-actions">
-          <EnquiryLink className="button button-amber accounting-header-cta">
+          <EnquiryLink className="button button-amber accounting-header-cta" pageLinks={pageContactLinks}>
             Get in touch
             <ArrowUpRight aria-hidden="true" />
           </EnquiryLink>
@@ -78,7 +79,7 @@ export function AccountingHeader() {
             </summary>
             <nav aria-label="Mobile navigation">
               <Navigation mobile />
-              <EnquiryLink className="button button-amber">
+              <EnquiryLink className="button button-amber" pageLinks={pageContactLinks}>
                 Get in touch
                 <ArrowUpRight aria-hidden="true" />
               </EnquiryLink>

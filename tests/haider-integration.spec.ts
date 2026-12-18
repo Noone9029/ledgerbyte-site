@@ -723,3 +723,75 @@ test("@reduced finance builder remains operable with reduced motion", async ({ p
     expect(timing.iterations).toBeLessThanOrEqual(1);
   }
 });
+
+test("online estimate keeps the current fee and quote scope and only confirms a delivery ID", async ({ page }) => {
+  const sent: { message: string; service: string; location: string }[] = [];
+  await page.route("**/api/contact", route => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill(sent.length === 1
+      ? { status: 202, json: { message: "Request received." } }
+      : { status: 201, json: { enquiryId: "mock-accepted" } });
+  });
+  await page.goto("/build-your-finance-department");
+  await page.getByLabel("Fractional CFO monthly hours").fill("1");
+  await expect(page.locator("#minimum-rule")).toContainText("AED 745");
+  await page.getByText("Send estimate online", { exact: true }).click();
+  const form = page.getByRole("form", { name: "Send your estimate" });
+  await form.getByLabel("Name", { exact: true }).fill("Sample Buyer");
+  await form.getByLabel("Email").fill("buyer@example.invalid");
+  const send = form.getByRole("button", { name: "Send enquiry" });
+  await send.click();
+  await expect(form.getByRole("alert")).toBeVisible();
+  expect(sent[0]).toMatchObject({ service: "Finance Team Cost Estimate", location: "United Arab Emirates" });
+  expect(sent[0].message).toContain("Payable estimate: AED 750/month");
+  expect(sent[0].message).toContain("Fractional CFO · 1 h/month");
+  await send.click();
+  await expect(form.getByRole("status")).toContainText("accepted for email delivery");
+  await expect(send).toBeDisabled();
+
+  await page.getByRole("button", { name: "CFO advisory", exact: true }).click();
+  await page.getByLabel("Fractional controller monthly hours").fill("0");
+  await expect(form.getByRole("status")).toHaveCount(0);
+  await expect(send).toBeEnabled();
+  await send.click();
+  await expect(form.getByRole("status")).toBeVisible();
+  expect(sent).toHaveLength(3);
+  expect(sent[2].message).toContain("Payable estimate: AED 1,345/month");
+  expect(sent[2].message).toContain("Requested work needing a quote: CFO advisory");
+  expect(sent[2].message).toEqual(new URL((await page.locator("#discuss").getAttribute("href"))!).searchParams.get("body"));
+  expect(page.url()).not.toContain("buyer");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test("online callback and WhatsApp requests require the correct number and discard it on channel change", async ({ page }) => {
+  const messages: string[] = [];
+  await page.route("**/api/contact", route => {
+    messages.push(route.request().postDataJSON().message);
+    return route.fulfill({ status: 201, json: { enquiryId: "mock-accepted" } });
+  });
+  await page.goto("/build-your-finance-department");
+  const channel = page.getByLabel("Preferred contact", { exact: true });
+  await channel.selectOption("Phone");
+  await page.getByText("Send estimate online", { exact: true }).click();
+  const form = page.getByRole("form", { name: "Send your estimate" });
+  await form.getByLabel("Name", { exact: true }).fill("Sample Buyer");
+  await form.getByLabel("Email").fill("buyer@example.invalid");
+  const send = form.getByRole("button", { name: "Send enquiry" });
+  await expect(send).toBeDisabled();
+  await page.getByLabel("Callback number", { exact: true }).fill("+1 202 555 0110");
+  await send.click();
+  await expect(form.getByRole("status")).toBeVisible();
+  expect(messages[0]).toContain("+1 202 555 0110");
+  await channel.selectOption("WhatsApp");
+  await expect(send).toBeDisabled();
+  await form.getByLabel("WhatsApp number").fill("+1 202 555 0121");
+  await send.click();
+  await expect(form.getByRole("status")).toBeVisible();
+  expect(messages[1]).toContain("+1 202 555 0121");
+  expect(messages[1]).not.toContain("0110");
+  await channel.selectOption("Email");
+  await send.click();
+  await expect(form.getByRole("status")).toBeVisible();
+  expect(messages[2]).not.toContain("202 555");
+  expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("202 555");
+});

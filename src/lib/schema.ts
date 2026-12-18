@@ -18,6 +18,12 @@ const serviceAreas = [
   "Pakistan",
 ].map((name) => ({ "@type": "Country", name }));
 
+// These two services also have dedicated market enquiries.
+const additionalMarket: Record<string, string> = {
+  "/finance/services/accounting-bookkeeping": marketNames["regions/united-kingdom"],
+  "/finance/services/cash-flow-working-capital": marketNames["regions/ireland"],
+};
+
 const sameAs = [
   "https://www.linkedin.com/company/ledger-byte/",
   "https://www.facebook.com/p/LedgerByte-61565427584875",
@@ -246,7 +252,11 @@ export function buildServiceSchema({
     provider: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: { "@id": url + "#webpage" },
     ...(offer ? { offers: buildUaeOffer(offer) } : {}),
-    areaServed: jurisdiction ? [{ "@type": "Country", name: jurisdiction }] : serviceAreas,
+    areaServed: jurisdiction
+      ? [{ "@type": "Country", name: jurisdiction }]
+      : additionalMarket[path]
+        ? [...serviceAreas, { "@type": "Country", name: additionalMarket[path] }]
+        : serviceAreas,
   };
 }
 

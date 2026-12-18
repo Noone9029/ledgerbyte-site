@@ -1,21 +1,8 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { useEnquirySubmission } from "./use-enquiry-submission";
 import arabicDrafts from "@/content/seo-drafts/contact-ar-ui.json";
-import { enquiryDimensions, enquiryMarket, financeEnquiryChoices, selectedOffer, serviceEmailHref, serviceWhatsAppHref } from "@/lib/enquiry-options";
+import { enquiryDimensions, enquiryMarket, financeEnquiryChoices, selectedCampaign, selectedOffer, serviceEmailHref, serviceWhatsAppHref } from "@/lib/enquiry-options";
 import { useEnquiryService } from "./enquiry-channels";
-import { trackEvent } from "@/lib/analytics";
-import { useHydrated } from "@/lib/use-hydrated";
-
-const deliveryFailure =
-  "We could not send your enquiry. Please try again or contact us by email.";
-const acceptedFeedback =
-  "Your enquiry has been accepted for email delivery. Please keep this page if you need your entered details.";
-const safeFailures = new Set([
-  deliveryFailure,
-  "Please check the required fields and try again.",
-  "Please wait before trying again, or contact us by email.",
-  "Email delivery is unavailable. Please email info@ledgerbyte.io or choose WhatsApp.",
-]);
 
 export function AccountingContactForm({
   initialService, initialMarket = "", locale = "en",
@@ -23,97 +10,20 @@ export function AccountingContactForm({
   initialService: string; initialMarket?: string; locale?: "en" | "ar";
 }) {
   const selection = useEnquiryService();
-  const dimensions = enquiryDimensions(selection?.service ?? initialService, selection?.market ?? initialMarket);
-  const offer = selectedOffer(selection?.service ?? initialService);
-  const enhanced = useHydrated();
-  const [fallbackService, setFallbackService] = useState(initialService);
+  const service = selection?.service ?? initialService;
+  const dimensions = enquiryDimensions(service, selection?.market ?? initialMarket);
+  const offer = selectedOffer(service);
+  const campaign = selectedCampaign(service);
   const ar = locale === "ar";
   const say = (en: string) => ar ? (arabicDrafts.labels[en as keyof typeof arabicDrafts.labels] || en) : en;
-  const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
-  >("idle");
-  const [feedback, setFeedback] = useState("");
-  const startedAt = useRef(0);
-  const hasStarted = useRef(false);
-  const inFlight = useRef(false);
-  const acceptedPayload = useRef<string | null>(null);
-  function start() {
-    if (!startedAt.current) startedAt.current = Date.now();
-    if (!hasStarted.current) {
-      hasStarted.current = true;
-      trackEvent("contact_form_start", { page_path: "/contact" });
-    }
-  }
-  function edit() {
-    start();
-    if (!inFlight.current) {
-      setStatus("idle");
-      setFeedback("");
-    }
-  }
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!enhanced || inFlight.current) return;
-    // An autofilled form can be submitted without a focus or change event.
-    start();
-    const form = new FormData(event.currentTarget);
-    const payload = Object.fromEntries(form.entries());
-    setFallbackService(String(payload.service || ""));
-    const payloadKey = JSON.stringify(payload);
-    if (acceptedPayload.current === payloadKey) {
-      setStatus("success");
-      setFeedback(say(acceptedFeedback));
-      return;
-    }
-    inFlight.current = true;
-    setStatus("sending");
-    setFeedback("");
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 20000);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, startedAt: startedAt.current }),
-        signal: controller.signal,
-      });
-      if (!response.headers.get("content-type")?.includes("application/json"))
-        throw new Error();
-      const result = (await response.json()) as {
-        message?: string;
-        enquiryId?: string;
-      };
-      if (
-        !response.ok ||
-        typeof result.enquiryId !== "string" ||
-        !result.enquiryId
-      ) {
-        setStatus("error");
-        setFeedback(
-          result.message && safeFailures.has(result.message)
-            ? say(result.message)
-            : say(deliveryFailure),
-        );
-        return;
-      }
-      acceptedPayload.current = payloadKey;
-      setStatus("success");
-      setFeedback(say(acceptedFeedback));
-      trackEvent("generate_lead", { method: "email", page_path: "/contact" });
-    } catch {
-      setStatus("error");
-      setFeedback(say(deliveryFailure));
-    } finally {
-      window.clearTimeout(timeout);
-      inFlight.current = false;
-    }
-  }
+  const { enhanced, start, edit, submit, status, feedback, fallbackService } = useEnquirySubmission(say);
   return (
     <>
       <form
         className="accounting-contact-form"
         data-analytics-market={dimensions.market}
         data-analytics-service={dimensions.service}
+        data-analytics-offer={dimensions.offerId}
         hidden={!enhanced}
         method="post"
         action="/api/contact"
@@ -187,13 +97,19 @@ export function AccountingContactForm({
               maxLength={120}
             />
           </label>
+          {campaign && (
+            <p id="enquiry-campaign-hint" className="accounting-privacy-hint">
+              {campaign.request} {campaign.privacy}
+            </p>
+          )}
           <label>
             {say("What would you like help with?")} <small>{say("(optional)")}</small>
             <textarea
               name="message"
+              aria-describedby={campaign ? "enquiry-campaign-hint" : undefined}
               rows={5}
               maxLength={2000}
-              placeholder={say("Briefly describe your needs and the period or task involved.")}
+              placeholder={campaign?.prompts.join("\n") ?? say("Briefly describe your needs and the period or task involved.")}
             />
           </label>
           <div className="accounting-honeypot" aria-hidden="true">

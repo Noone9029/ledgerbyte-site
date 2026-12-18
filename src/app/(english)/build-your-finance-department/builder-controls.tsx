@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { EstimateForm, type EstimateDraft } from "./estimate-form";
 import { initializeBuilder } from "./calculator";
 
 const initialized = new WeakSet<HTMLElement>();
 
 export function BuilderControls() {
+  const [draft, setDraft] = useState<EstimateDraft | null>(null);
   const marker = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const root = marker.current?.closest<HTMLElement>("[data-finance-builder]");
     if (!root) return;
     if (!initialized.has(root)) {
-      initializeBuilder(root);
+      initializeBuilder(root, setDraft);
       initialized.add(root);
     }
 
@@ -39,5 +41,8 @@ export function BuilderControls() {
     return () => observer.disconnect();
   }, []);
 
-  return <span hidden ref={marker} />;
+  return <>
+    <span hidden ref={marker} />
+    {draft && <EstimateForm draft={draft} />}
+  </>;
 }

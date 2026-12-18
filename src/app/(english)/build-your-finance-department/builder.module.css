@@ -132,3 +132,30 @@ main:global(.finance-builder) .workspace {
     width: auto;
   }
 }
+
+.online {
+  margin-block: 18px 12px;
+}
+
+.online summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.online summary::-webkit-details-marker { display: none; }
+.online summary::after { content: "+"; }
+.online[open] summary::after { content: "−"; }
+
+.online form {
+  padding-block: 10px 20px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.online fieldset {
+  min-inline-size: 0;
+  margin-block-start: 18px;
+  border: 0;
+  padding: 0;
+}
+
+.online button:disabled { opacity: .65; cursor: default; }

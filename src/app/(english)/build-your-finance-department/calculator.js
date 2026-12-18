@@ -56,7 +56,7 @@ function inRange(value, min, max) {
   return Number.isFinite(value) && value >= min && value <= max;
 }
 
-function isCallbackNumber(value) {
+export function isCallbackNumber(value) {
   // Check the format only. Keep the caller's spacing and punctuation in the draft.
   const phone = value.trim();
   if (!/^(?:\+|00)?[1-9](?:[ .-]?(?:\(\d+\)|\d))*$/.test(phone)) return false;
@@ -64,9 +64,8 @@ function isCallbackNumber(value) {
   return inRange(digits.length, 7, 15);
 }
 
-export function createEnquiryHref({name, industry, volume, work, pending = [], hours, subtotals, allocatedCost, minimumAdjustment, monthly, hourly, channel, cadence, callbackNumber = ''}, delivery = channel) {
-  if (channel === 'Phone' && !isCallbackNumber(callbackNumber)) return '#callback-number';
-  const summary = [
+function estimateSummary({name, industry, volume, work, pending = [], hours, subtotals, allocatedCost, minimumAdjustment, monthly, hourly, channel, cadence, callbackNumber = ''}) {
+  return [
     'Hello LedgerByte, I would like to discuss my '+name.toLowerCase()+' estimate.',
     industry+' | '+volume+' transactions/month',
     'Work covered by these hours: '+(work.join(', ') || 'Custom role hours only'),
@@ -80,12 +79,18 @@ export function createEnquiryHref({name, industry, volume, work, pending = [], h
     'Preferred contact: '+channel+'; '+cadence.toLowerCase()+' check-in. Please confirm scope and availability.',
     ...(channel === 'Phone' ? ['Please call me back. My phone number (including country code): '+callbackNumber.trim()] : [])
   ].join('\n');
+}
+
+export function createEnquiryHref(estimate, delivery = estimate.channel) {
+  const { name, channel, callbackNumber = '' } = estimate;
+  if (channel === 'Phone' && !isCallbackNumber(callbackNumber)) return '#callback-number';
+  const summary = estimateSummary(estimate);
   if (delivery === 'WhatsApp') return 'https://wa.me/971561371569?text='+encodeURIComponent(summary);
   return 'mailto:info@ledgerbyte.io?subject='+encodeURIComponent('Finance Team Cost Estimate — '+name)+'&body='+encodeURIComponent(summary);
 }
 
 /** Initialise the owner-approved calculator on one mounted builder. */
-export function initializeBuilder(root) {
+export function initializeBuilder(root, onEstimate) {
   const byId = id => root.querySelector('#' + id);
   const floatingWhatsApp = root.querySelector('.floating-whatsapp');
   const saved = readSession();
@@ -202,6 +207,7 @@ export function initializeBuilder(root) {
     byId('roles').append(row);
     const input=byId('role-'+index);
     input.min=minimumHours[index];
+    if (index < 2) input.setAttribute('aria-describedby', 'minimum-rule');
     if(minimumHours[index]) input.parentElement.firstElementChild.textContent='Min '+minimumHours[index]+' h/mo';
     input.addEventListener('input',() => {
       const entered = input.valueAsNumber;
@@ -378,7 +384,7 @@ export function initializeBuilder(root) {
     if(!totalHours) byId('mix').textContent='Select work or add role hours to build your estimate.';
     const channel=byId('channel').value, cadence=byId('cadence').value;
     byId('callback-field').hidden = channel !== 'Phone';
-    byId('discuss-label').textContent = channel === 'Phone' ? 'Request a callback by email' : 'Review my team with LedgerByte';
+    byId('discuss-label').textContent = channel === 'Phone' ? 'Request a callback by email' : channel === 'WhatsApp' ? 'Open WhatsApp draft' : 'Open email draft';
     byId('comm').textContent='Preferred contact · '+channel+' · '+cadence.toLowerCase()+' check-in';
     const callback = byId('callback-number');
     callback.required = channel === 'Phone';
@@ -393,6 +399,7 @@ export function initializeBuilder(root) {
         name, industry: industries[Number(byId('industry').value)][0], volume: byId('volume').value,
         work, pending, hours, ...pricing, channel, cadence, callbackNumber: callback.value
       };
+      onEstimate({ message: invalidNumber ? '' : estimateSummary(estimate), channel });
       byId('discuss').href = createEnquiryHref(estimate);
       floatingWhatsApp.href = createEnquiryHref(estimate, 'WhatsApp');
     };
