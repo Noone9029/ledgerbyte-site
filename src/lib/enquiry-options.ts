@@ -1,9 +1,11 @@
 import { accountingContact, accountingCopy, accountingServices, getAccountingService, marketNames, serviceEnquiryMarket } from "@/content/accounting";
+import { campaigns } from "@/content/campaigns";
 import { homeUpdate } from "@/content/home-update";
 
 export const financeEnquiryChoices = [...new Set([
   ...homeUpdate.offers.map(offer => offer.name),
   ...accountingServices.map((service) => service.title),
+  ...Object.values(campaigns).map(campaign => campaign.service),
   "UAE VAT support",
   "Not sure yet",
 ])];
@@ -32,8 +34,9 @@ export function enquiryService(value: unknown) {
 
 export function enquiryDimensions(service: string, market: string) {
   const offer = selectedOffer(service) ?? homeUpdate.offers.find(item => item.service === service);
+  const campaign = Object.values(campaigns).find(item => item.service === service);
   return {
-    service: offer?.serviceSlug ?? accountingServices.find(item => item.title === service)?.slug,
+    service: campaign ? "accounting-bookkeeping" : offer?.serviceSlug ?? accountingServices.find(item => item.title === service)?.slug,
     market: Object.entries(marketNames).find(([, name]) => name === market)?.[0].split("/")[1],
   };
 }

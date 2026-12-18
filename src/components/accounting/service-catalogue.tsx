@@ -8,6 +8,9 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { accountingCopy, accountingGroups, accountingServices, accountingShowcaseServices } from "@/content/accounting";
 import { serviceWhatsAppHref } from "@/lib/enquiry-options";
 import { findServices } from "@/content/service-search";
+import { homeUpdate } from "@/content/home-update";
+
+const monthlyOfferHref = homeUpdate.offers.find(offer => offer.enquiryHref)?.enquiryHref;
 
 type CatalogueVisit = {
   path: string;
@@ -142,6 +145,9 @@ export function ServiceCatalogue({ children }: { children?: ReactNode }) {
               <div>
                 <h3><Link href={href}>{title}</Link></h3>
                 <p>{scope}</p>
+                {href === monthlyOfferHref && (
+                  <Link className="text-link" href="/build-your-finance-department#builder">Estimate my monthly fee</Link>
+                )}
               </div>
               <a className="text-link" aria-label={`Discuss ${title}`} href={serviceWhatsAppHref(enquiry, market)} target="_blank" rel="noreferrer">Discuss ↗</a>
             </li>

@@ -27,6 +27,11 @@
 - [KSA VAT Services](https://ledgerbyte.io/finance/services/ksa-vat)
 - [ZATCA Filing Support](https://ledgerbyte.io/finance/services/zatca-filing)
 
+## One-off projects
+
+- [UAE bank reconciliation for AED 500](https://ledgerbyte.io/uae-bank-cleanup)
+- [Bookkeeping support for US CPA firms](https://ledgerbyte.io/us-cpa-support)
+
 ## Markets
 
 - [Outsourced accounting and bookkeeping for UAE businesses](https://ledgerbyte.io/regions/uae)

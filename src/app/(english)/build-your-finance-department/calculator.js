@@ -180,7 +180,10 @@ export function initializeBuilder(root) {
     const button = document.createElement('button');
     button.className='chip'; button.type='button'; button.textContent=service.name;
     button.setAttribute('aria-pressed',selected.has(index));
-    if (index === advisoryIndex) button.setAttribute('aria-describedby', 'advisory-preview');
+    if (index === advisoryIndex) {
+      button.id = 'advisory';
+      button.setAttribute('aria-describedby', 'advisory-preview');
+    }
     if(index===0){
       button.disabled=true;
       button.textContent='Included in your hours · '+includedWork;
@@ -201,8 +204,11 @@ export function initializeBuilder(root) {
     input.min=minimumHours[index];
     if(minimumHours[index]) input.parentElement.firstElementChild.textContent='Min '+minimumHours[index]+' h/mo';
     input.addEventListener('input',() => {
-      const value = Math.min(1000,Math.max(minimumHours[index],Math.round(Number(input.value)||0)));
-      if(Number(input.value)>1000) input.value=value;
+      const entered = input.valueAsNumber;
+      // Allow a blank or a first digit below the minimum while typing a larger number.
+      if (!Number.isFinite(entered)) return;
+      const value = Math.min(1000,Math.max(minimumHours[index],Math.round(entered)));
+      if (!Number.isInteger(entered) || entered > 1000 || entered < 0) input.value=value;
       hours[index]=value;
       adjustments[index]=value-suggested[index];
       render();
@@ -232,7 +238,11 @@ export function initializeBuilder(root) {
   const salaries=document.createElement('details');
   salaries.className='sources';salaries.innerHTML='<summary>Adjust gross pay by role</summary><p class="helper">AED per scheduled hour, before employer expenses and paid time off.</p><div class="assumption-grid"></div>';
   fields.after(salaries);
-  roles.forEach((role,i)=>addAssumption(salaries.lastElementChild,'salary-'+i,role.name,Number(salaryRates[i].toFixed(2)),0,10000,v=>{salaryRates[i]=v;},0.01));
+  roles.forEach((role,i)=>{
+    // The fallback on blur is always the benchmark, even after reloading a custom rate.
+    addAssumption(salaries.lastElementChild,'salary-'+i,role.name,Number((role.grossAnnual/scheduledHours).toFixed(2)),0,10000,v=>{salaryRates[i]=v;},0.01);
+    byId('salary-'+i).value=salaryRates[i].toFixed(2);
+  });
   byId('reset-assumptions').addEventListener('click',()=>{
     assumptions.forEach(([key,,value])=>{params[key]=value;byId(key).value=value;});
     roles.forEach((role,i)=>{salaryRates[i]=role.grossAnnual/scheduledHours;byId('salary-'+i).value=salaryRates[i].toFixed(2);});
@@ -256,24 +266,51 @@ export function initializeBuilder(root) {
   function adjustedHours(recommended) {
     return recommended.map((h,i)=>Math.min(1000,Math.max(minimumHours[i],h+adjustments[i])));
   }
+  function missingHours(service, allocated, required) {
+    return service.hours.map((h, i) => h > 0 ? Math.max(0, required[i] - allocated[i]) : 0);
+  }
   function showAdvisoryPreview() {
     const preview = byId('advisory-preview');
-    const show = hours[0] > suggested[0] && !selected.has(advisoryIndex);
-    byId('cfo-note').hidden = !show;
-    preview.hidden = !show;
-    if (!show) {
+    const complete = byId('complete-advisory');
+    const active = selected.has(advisoryIndex);
+    const extraCfo = hours[0] > suggested[0] && !active;
+    byId('cfo-note').hidden = !extraCfo;
+    const required = active ? suggested : workloadHours([...selected, advisoryIndex]);
+    const next = adjustedHours(required);
+    const missing = missingHours(cfoAdvisory, next, required);
+    const gap = missing.some(Boolean);
+    preview.hidden = !extraCfo && !gap;
+    complete.hidden = !gap;
+    const roleNames = ['CFO', 'controller'];
+    const describe = amounts => roleNames.flatMap((role, i) => {
+      const count = amounts[i];
+      return count ? [count+' '+role+(count === 1 ? ' hour' : ' hours')] : [];
+    }).join(' and ');
+    if (gap) {
+      const restored = next.map((h, i) => h + missing[i]);
+      const lead = active ? 'Your estimate is' : 'Selecting CFO advisory would bring the estimate to';
+      preview.textContent = lead+' AED '+number(priceHours(next).monthly)+' a month before tax. Your adjustments leave the team short by '+describe(missing)+'. CFO advisory needs a separate quote.';
+      complete.textContent = (active ? 'Restore missing advisory hours' : 'Include advisory with the missing hours')+' for AED '+number(priceHours(restored).monthly)+'/month before tax';
+      return;
+    }
+    if (!extraCfo) {
       preview.textContent = '';
       return;
     }
-    // Preview the same workload, adjustments and minimum as an actual selection.
-    const next = adjustedHours(workloadHours([...selected, advisoryIndex]));
-    const added = ['CFO', 'controller'].flatMap((role, i) => {
-      const delta = next[i] - hours[i];
-      return delta ? [delta+' '+role+(delta === 1 ? ' hour' : ' hours')] : [];
-    });
-    const change = added.length ? 'add '+added.join(' and ') : 'leave your hours unchanged';
+    const added = describe(next.map((h, i) => h - hours[i]));
+    const change = added ? 'add '+added : 'leave your hours unchanged';
     preview.textContent = 'CFO advisory would '+change+'. Your estimate would be AED '+number(priceHours(next).monthly)+' a month before tax.';
   }
+  byId('complete-advisory').addEventListener('click', () => {
+    // Restore only missing advisory hours. Preserve extra time and unrelated edits.
+    cfoAdvisory.hours.forEach((h, i) => {
+      if (h > 0 && adjustments[i] < 0) adjustments[i] = 0;
+    });
+    selected.add(advisoryIndex);
+    byId('advisory').setAttribute('aria-pressed', 'true');
+    recommend();
+    byId('advisory').focus();
+  });
   function recommend(){
     const volume=Number(byId('volume').value);
     suggested=workloadHours(selected);
@@ -293,7 +330,7 @@ export function initializeBuilder(root) {
     for (const serviceIndex of selected) {
       if (serviceIndex === 0) continue;
       const service = services[serviceIndex];
-      const short = service.hours.some((h, i) => h > 0 && hours[i] < suggested[i]);
+      const short = missingHours(service, hours, suggested).some(Boolean);
       (short ? pending : work).push(service.name);
     }
     const pricing = priceHours(hours);

@@ -59,7 +59,10 @@ export async function POST(request: Request) {
   if (website)
     return NextResponse.json({ message: "Request received." }, { status: 202 });
   const now = Date.now();
-  if (now - startedAt < 1500 || now - startedAt > 86400000)
+  // Autofill can complete the form instantly. Allow modest client clock skew
+  // while keeping the expiry, honeypot and per-IP submission limit.
+  const ageMs = now - startedAt;
+  if (ageMs < -5 * 60_000 || ageMs > 24 * 60 * 60_000)
     return NextResponse.json({ message: failure }, { status: 400 });
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";

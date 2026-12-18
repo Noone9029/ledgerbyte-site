@@ -1,0 +1,84 @@
+.hero, .next, .details {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
+  overflow-wrap: anywhere;
+}
+
+.hero { grid-template-columns: minmax(0, 1.15fr) minmax(21rem, 1fr); }
+.hero h1, .sheet figcaption, .details h2, .next h2 {
+  font: 400 clamp(1.55rem, 2.2vw, 2rem)/1.16 Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+.hero h1 {
+  max-width: 20ch;
+  font-size: clamp(2rem, 4.1vw, 3.8rem);
+  margin-bottom: .4em;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.35rem;
+  margin-top: 1.5rem;
+}
+.actions a, .next a { min-height: 44px; text-align: center; }
+.actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.sheet {
+  margin: 0;
+  padding: clamp(1.15rem, 3vw, 2.8rem);
+  background: var(--graphite-850);
+  border-block-start: 3px solid var(--amber-fill);
+  border-radius: 0 0 1rem 1rem;
+}
+.sheet figcaption { margin-bottom: 1.25rem; }
+.sheet figcaption span {
+  display: block;
+  font-family: var(--font-cabinet-grotesk), Arial, sans-serif;
+  line-height: 1.5;
+  margin-bottom: .65rem;
+}
+.sheet dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem 1rem;
+  padding-block: .75rem;
+  border-top: 1px solid var(--line-dark);
+}
+.sheet dt, .details p, .next p { color: var(--stone-250); }
+.sheet dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sheet dl > div:last-child {
+  padding-bottom: 0;
+  color: var(--amber-400);
+  border-top: 3px double var(--line-dark);
+}
+.sheet dl > div:last-child dt { font-weight: 700; color: inherit; }
+
+.details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  border-block: 1px solid var(--line-dark);
+}
+.details h2 { margin-block: .65rem; }
+.details p, .next p { font-size: 1.075rem; line-height: 1.6; max-width: 65ch; }
+.next {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-inline-end: var(--whatsapp-content-gutter);
+}
+.next h2 { margin-bottom: .7rem; }
+.next p + p { margin-top: .55rem; font-size: .95rem; }
+
+@media (max-width: 850px) {
+  .hero, .details, .next { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(1.95rem, 7vw, 3.2rem); }
+  .next { justify-items: start; gap: 1.4rem; padding-inline-end: 0; }
+  .next a { max-width: calc(100% - var(--whatsapp-content-gutter)); }
+}
+@media (max-width: 480px) {
+  .actions { justify-content: center; }
+  .sheet dl > div { flex-direction: column; }
+}

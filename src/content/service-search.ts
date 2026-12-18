@@ -1,4 +1,5 @@
-import { accountingServices, contentPath, marketNames, serviceEnquiryMarket } from "./accounting";
+import { accountingPages, accountingServices, contentPath, marketNames, serviceEnquiryMarket } from "./accounting";
+import { campaigns } from "./campaigns";
 import { homeUpdate } from "./home-update";
 import catalogue from "./home-service-scopes.json";
 
@@ -32,11 +33,12 @@ const aliases: Record<string, string> = {
 // A broad VAT query can include the return, registration and compliance as distinct destinations.
 const offerTerms: Record<string, string> = {
   "tax-vat-compliance": "standalone uae vat return filing quarterly prepare preparation support",
-  "accounting-bookkeeping": "uae sme accounting vat filing bookkeeping package tax management monthly books support",
-  "corporate-tax-filing": "uae corporate tax review filing",
+  "accounting-bookkeeping": "uae sme accounting vat filing bookkeeping bookkeeper package tax management monthly books support",
+  "corporate-tax-filing": "uae corporate tax ct review filing",
 };
 
-const fillerWords = new Set(["a", "an", "and", "are", "for", "help", "i", "in", "me", "my", "need", "our", "services", "service", "the", "to", "with"]);
+const fillerWords = new Set(["a", "an", "and", "are", "for", "from", "help", "i", "in", "me", "my", "need", "our", "per", "services", "service", "the", "to", "with"]);
+const uaeLocations = "uae dubai sharjah abu dhabi ajman fujairah ras al khaimah umm al quwain";
 
 function normalize(text: string) {
   return text.toLowerCase()
@@ -49,6 +51,9 @@ function normalize(text: string) {
     .replace(/\breturns\b/g, "return")
     .replace(/\b(register|registering)\b/g, "registration")
     .replace(/\bunited arab emirates\b/g, "uae")
+    .replace(/\bunited kingdom\b/g, "uk")
+    .replace(/\bclean up\b/g, "cleanup")
+    .replace(/\b(prices?|pricing|costs?|fees?|rates?)\b/g, "price")
     .trim();
 }
 
@@ -57,15 +62,40 @@ function hasWord(text: string, word: string) {
   return word.length <= 2 || /^\d+$/.test(word) ? text.split(" ").includes(word) : text.includes(word);
 }
 
+// These are specific routes into bookkeeping. Keep them out of the default
+// service count and require a relevant market, workload or exact amount.
+const bank = campaigns["/uae-bank-cleanup"];
+const pilot = campaigns["/us-cpa-support"];
+const uk = accountingPages["regions/united-kingdom"];
+const bookkeepingRoutes = [
+  {
+    triggers: ["cleanup", "reconciliation", String(bank.price)],
+    terms: normalize(`${bank.heading} ${bank.eyebrow} ${uaeLocations} account statement bookkeeping price`),
+    href: "/uae-bank-cleanup", title: bank.heading, scope: bank.intro, enquiry: bank.service, market: bank.market,
+  },
+  {
+    triggers: ["cpa", "cpas", "overflow", "season"],
+    terms: normalize(`${pilot.heading} ${pilot.eyebrow} ${pilot.market} cpas outsourced outsourcing paid pilot cleanup reconciliation`),
+    href: "/us-cpa-support", title: pilot.heading, scope: pilot.intro, enquiry: pilot.service, market: pilot.market,
+  },
+  {
+    triggers: ["uk"],
+    terms: normalize(`${uk.heading} accounting bookkeeper month end close support`),
+    href: contentPath("regions/united-kingdom"), title: uk.heading, scope: uk.description,
+    enquiry: "Accounting & Bookkeeping", market: marketNames["regions/united-kingdom"],
+  },
+];
+
 const index = accountingServices.map(service => {
   const scope = scopes.get(service.slug) ?? service.output;
   const offer = homeUpdate.offers.find(item => item.serviceSlug === service.slug);
-  const names = normalize([service.title, aliases[service.slug]].filter(Boolean).join(" "));
+  const locations = service.group === "UAE Tax & Formation" ? uaeLocations : "";
+  const names = normalize([service.title, aliases[service.slug], locations].filter(Boolean).join(" "));
   return {
     service,
     scope,
     offer,
-    offerNames: offer ? normalize([offerTerms[service.slug], offer.name, "AED", offer.price, offer.unit].join(" ")) : "",
+    offerNames: offer ? normalize([offerTerms[service.slug], offer.name, uaeLocations, "price AED", offer.price, offer.unit].join(" ")) : "",
     names,
     terms: normalize([names, scope, service.summary, service.group].join(" ")),
   };
@@ -80,11 +110,18 @@ export function findServices(term: string, category: string) {
     words.includes("vat") && words.some(word => ["bookkeeping", "accounting", "books", "monthly"].includes(word))
   );
   const filingIntent = words.includes("vat") || words.includes("review");
-  const priceIntent = words.includes("aed") || words.some(word => /^\d+$/.test(word));
+  const priceIntent = words.includes("price") || words.includes("aed") || words.some(word => /^\d+$/.test(word));
   return index.flatMap(({ service, scope, offer, offerNames, names, terms }) => {
     if (category && service.group !== category) return [];
     const href = contentPath(service.key);
     const rows = [];
+    if (service.slug === "accounting-bookkeeping") {
+      for (const { triggers, terms, ...destination } of bookkeepingRoutes) {
+        if (triggers.some(trigger => words.includes(trigger)) && words.every(word => hasWord(terms, word))) {
+          rows.push({ service, ...destination, rank: 4 });
+        }
+      }
+    }
     const offerIntent = priceIntent || (offer?.enquiryHref ? packageIntent : filingIntent);
     if (offer && offerIntent && words.every(word => hasWord(offerNames, word))) {
       rows.push({
@@ -94,7 +131,7 @@ export function findServices(term: string, category: string) {
         href: offer.enquiryHref ?? offer.href,
         enquiry: offer.name,
         market: marketNames["regions/uae"],
-        rank: 3,
+        rank: filingIntent && !offer.enquiryHref ? 4 : 3,
       });
     }
     if (words.every(word => hasWord(terms, word)) && rows[0]?.href !== href) {

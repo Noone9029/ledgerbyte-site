@@ -62,17 +62,6 @@ export const trustPoints = [
   },
 ] as const;
 
-export const companyStory = {
-  title: "The LedgerByte Story",
-  paragraphs: [
-    "Founded in the transformative post-COVID era of 2020, Ledger Byte began as a nimble freelance practice and has since evolved into a premier accounting and financial management firm serving clients across global markets.",
-    "Guided by the Japanese Kaizen philosophy of continuous improvement, we blend transparency, innovation, and meticulous attention to detail to position our clients for sustained success. Our team of more than 20 accomplished professionals delivers a comprehensive suite of services—full-cycle accounting, management and statutory reporting, VAT and corporate tax advisory, budgeting, payroll administration, systems implementation, and internal control reviews—through scalable solutions that grow seamlessly with each client's needs.",
-    "This commitment to excellence reflects the vision of our founder, Haider Ali, a seasoned finance and technology expert who recognized the urgent need to modernize traditional accounting and finance operations. Determined to remove barriers to growth, he created a firm where strategic insight and advanced technology work in seamless harmony.",
-    "Today, with a growing global presence, Ledger Byte integrates cutting-edge fintech with deep financial expertise to provide end-to-end financial solutions. From disciplined accounting operations to enterprise-level automation, we are the trusted partner that delivers clarity, precision, and strategic insight for sustainable growth and lasting success.",
-  ],
-  source: "rendered-text/ledgerbyte.io/about-us.txt",
-} as const;
-
 export const companyPrinciples = [
   {
     title: "Our Mission",
@@ -124,8 +113,7 @@ export const founder: TeamMember = {
   role: "Managing Partner",
   credentials: "CGMA, ACMA",
   image: "/team/haider-ali-approved.jpg",
-  description:
-    "Haider founded LedgerByte after working in finance across Pakistan and the GCC. He helps owners work out whether they can afford a new hire, how much cash a project needs and when to ask a client for a deposit.",
+  description: userProvidedCopy.haiderAliDescription.value,
   source: "src/content/user-provided.json#haiderAliDescription",
 };
 
@@ -182,6 +170,7 @@ export const financeTools = [
   "QuickBooks",
 ] as const;
 
+export const introCallLabel = userProvidedCopy.estimateBookingButton.value;
 export const introCallHref = "https://calendar.app.google/iiXfgRSfJQorNTiD8";
 
 export const contactDetails = {

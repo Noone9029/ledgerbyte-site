@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
-import { founder, introCallHref } from "@/content";
+import { founder, introCallHref, introCallLabel } from "@/content";
 import { accountingContact } from "@/content/accounting";
 import { bookkeepingMonthlyMinimum } from "@/content/finance-pricing";
 import { StructuredData } from "@/components/structured-data";
@@ -174,7 +174,7 @@ function Estimate() {
     <a className="cta button button-amber" id="discuss" href={createEnquiryHref(startingEstimate)}><span className="icon" data-icon="chat" aria-hidden="true" /><span id="discuss-label">Review my team with LedgerByte</span></a>
     <p className="footnote">Review and send your enquiry in WhatsApp or email.</p>
     <a className={`cta button button-outline ${styles.bookingButton}`} href={introCallHref} target="_blank" rel="noreferrer">
-      Book a 30-minute intro call <span aria-hidden="true">↗</span>
+      {introCallLabel} <span aria-hidden="true">↗</span>
     </a>
     <a className="finance-link" href={accountingContact.social.trustpilot}>Read our Trustpilot reviews <span aria-hidden="true">↗</span></a>
   </aside>;
@@ -193,10 +193,11 @@ export default function FinanceDepartmentPage() {
           <p className="helper">Your hours cover bookkeeping and VAT filing. Any extra time needed for that work is quoted separately.</p>
           <div className="chips" id="work" />
           <p id="advisory-preview" className={styles.notice} hidden />
+          <button type="button" id="complete-advisory" className="plain" aria-describedby="advisory-preview" hidden />
         </section>
         <section id="role-hours" tabIndex={-1} className="form-section">
           <SectionTitle icon="team">Roles, rates &amp; hours</SectionTitle>
-          <p className="helper">Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Hours you add or remove carry over when your workload changes.</p>
+          <p className="helper">Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Enter whole hours. We round fractions to the nearest hour and carry your adjustments over when your workload changes.</p>
           <div id="roles" />
           <p id="cfo-note" className={styles.notice} role="status" hidden><strong>Your extra CFO time is already included in your estimate and enquiry.</strong> CFO advisory is a separate, optional service.</p>
           <p id="role-gap" className={styles.notice} hidden />

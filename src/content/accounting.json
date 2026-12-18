@@ -2422,7 +2422,7 @@
           "answer": "We look at the period to cover, the number of transactions and any gaps in the records. For example, tell us if earlier months still need reconciling so we can agree on that work before we quote."
         },
         {
-          "question": "Does SME Accounting + VAT Filing include all four pillars?",
+          "question": "Does the AED 750 monthly package include controller or CFO services?",
           "answer": "The starting price applies to SME Accounting + VAT Filing. Controller and fractional CFO services are separately scoped and quoted. Discuss the combination your business needs."
         },
         {
@@ -2558,7 +2558,7 @@
     },
     "about": {
       "title": "About Our Accounting, Tax & Advisory Team | LedgerByte",
-      "description": "Meet LedgerByte's accounting, reporting, tax and client-success team. Learn about the firm's origins and its practical approach to business finance.",
+      "description": "Founded in 2025 by Haider Ali, LedgerByte is a Sharjah-based team providing bookkeeping, reporting, tax and CFO support for growing businesses.",
       "path": "/about",
       "heading": "A team behind the records, reports and next decision.",
       "intro": "LedgerByte brings accounting, reporting and finance advisory into a connected service for startups and SMEs. The work begins with the records and leads to the questions management needs to answer.",
@@ -2566,10 +2566,10 @@
       "cardStrapline": "",
       "sections": [
         {
-          "heading": "From a freelance practice to a finance team",
+          "heading": "How LedgerByte started",
           "paragraphs": [
-            "LedgerByte began as a freelance practice in 2020. Founded by Haider Ali, it developed into an accounting and financial-management business. Haider's background includes finance work across Pakistan and the GCC.",
-            "Today, the 22-service range connects bookkeeping, month-end and year-end close, receivables, payables, accounting systems and payroll with management reporting, planning and cash flow. Full finance department outsourcing, fractional controller and fractional CFO support offer distinct levels of operational ownership and leadership. UAE and Saudi tax, company formation and audit workstreams have their own scopes."
+            "Haider Ali founded LedgerByte in 2025 after working in finance across Pakistan and the GCC. Based in Sharjah, our team of 2–10 employees supports business owners with bookkeeping, tax and financial decisions.",
+            "We can take care of the monthly close, payroll and reporting or work alongside your accountant. If you need help with cash flow, budgets or a hiring decision, you can bring in a controller or fractional CFO."
           ],
           "bullets": []
         },
