@@ -1,9 +1,16 @@
 import { AccountingHome } from "@/components/accounting/home-page";
 import { accountingPages } from "@/content/accounting";
 import { createMetadata } from "@/lib/seo";
-export const metadata = createMetadata({
-  path: "/",
-  title: accountingPages.home.title,
-  description: accountingPages.home.description,
-});
+
+export const metadata = {
+  ...createMetadata({
+    path: "/",
+    title: accountingPages.home.title,
+    description: accountingPages.home.description,
+  }),
+  other: {
+    "business-profile-verification": "KuDpIhA5jfO4m7Uasek1CPJf7SvV3ykNzZNO8eikVO8",
+  },
+};
+
 export default AccountingHome;
