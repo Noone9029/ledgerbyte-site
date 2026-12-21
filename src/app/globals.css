@@ -5521,3 +5521,6 @@ html[lang=ar] .accounting-flashcards{display:grid;min-height:0;overflow:visible;
   .finance-builder .mobile-est:not([hidden]) { padding-block: 2px max(2px, env(safe-area-inset-bottom)); }
   body:has(.finance-builder .mobile-est:not([hidden])) .floating-whatsapp { bottom: calc(57px + env(safe-area-inset-bottom)); }
 }
+
+.project-price { margin-block: 1.25rem; line-height: 1.55; }
+.accounting-form-panel > .button { margin-block: 1rem; }

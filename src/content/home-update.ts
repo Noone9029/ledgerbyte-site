@@ -76,7 +76,7 @@ export const homeUpdate = {
     { title: "Review and approve", text: "Review balances, calculations and the business context. Confirm client approval and authorized submission roles." },
     { title: "Hand over and plan the next cycle", text: "Provide the agreed output and open items, then confirm the next inputs and any scope changes." },
   ],
-  preparation: "For our first conversation, tell us where you operate, which accounting system you use and the last month you closed. Mention any backlog or upcoming deadline. A short overview is enough.",
+  preparation: "For our first conversation, tell us where you operate, which accounting system you use and the last month you closed. Mention any backlog or deadline. A short overview is enough.",
   founder: "That’s the question I want your numbers to help you answer. Can you take on a bigger project without tying up too much cash? Can you hire now and still cover next month’s commitments? I started LedgerByte to bring the books, tax work and financial planning together, so you can see what a decision will cost before you make it.",
 };
 

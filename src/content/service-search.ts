@@ -1,10 +1,13 @@
-import { accountingPages, accountingServices, contentPath, marketNames, serviceEnquiryMarket } from "./accounting";
+import { accountingPages, serviceDirectory, contentPath, marketNames, serviceEnquiryMarket } from "./accounting";
+import { projectOfferFor } from "./project-offers";
 import { campaigns } from "./campaigns";
 import { homeUpdate } from "./home-update";
 import catalogue from "./home-service-scopes.json";
 
 const scopes = new Map(catalogue.flatMap(group => group.items.map(item => [item.slug, item.scope] as const)));
 const aliases: Record<string, string> = {
+  "uae-e-invoicing-readiness": "einvoicing electronic invoices readiness check",
+  "year-end-close-2027-budget": "December close 2026 budget 2027",
   "accounting-bookkeeping": "outsourced managed bookkeeping accountant accountants bookkeeper bookkeepers book keeping catch up books backlog cleanup bank reconciliation small businesses Dubai bookkeeping Sharjah Abu Dhabi QuickBooks Xero Zoho Books UAE Saudi Arabia Pakistan United States US",
   "accounts-receivable": "outsourced accounts receivable AR overdue invoices unpaid invoices late customer payments customers paying late outstanding invoices customers owe us receipt allocation aging ageing",
   "accounts-payable": "AP outsourced accounts payable supplier bills vendor bills overdue supplier payments unpaid suppliers outstanding vendor invoices bills to pay vendor reconciliation payment runs",
@@ -15,7 +18,7 @@ const aliases: Record<string, string> = {
   "financial-reporting-mis": "management reporting services Dubai UAE Pakistan management accounts monthly reporting pack KPI",
   "budgeting-forecasting": "rolling forecast annual budget budget versus actual variance financial planning",
   "cash-flow-working-capital": "cash flow forecasting short term cash runway working capital 13 week cash flow forecast",
-  "fractional-cfo-advisory": "chief financial officer outsourced CFO part time CFO Dubai UAE Sharjah",
+  "fractional-cfo-advisory": "fractional CFO advisory chief financial officer outsourced CFO part time CFO Dubai UAE Sharjah",
   "payroll-wps-management": "outsourced payroll processing WPS payroll service UAE Dubai monthly payroll run salary salaries wages protection system payslips",
   "tax-vat-compliance": "monthly tax compliance UAE VAT returns VAT filing tax support",
   "corporate-tax-filing": "UAE corporate tax return tax returns CT return preparation file business corporate tax return",
@@ -88,8 +91,9 @@ const bookkeepingRoutes = [
   },
 ];
 
-const index = accountingServices.map(service => {
-  const scope = scopes.get(service.slug) ?? service.output;
+const index = serviceDirectory.map(service => {
+  const project = projectOfferFor(service.title);
+  const scope = project?.terms ?? scopes.get(service.slug) ?? service.output;
   const offer = homeUpdate.offers.find(item => item.serviceSlug === service.slug);
   const locations = service.group === "UAE Tax & Formation" ? uaeLocations : "";
   const names = normalize([service.title, aliases[service.slug], locations].filter(Boolean).join(" "));
@@ -99,7 +103,7 @@ const index = accountingServices.map(service => {
     offer,
     offerNames: offer ? normalize([offerTerms[service.slug], offer.name, uaeLocations, "price AED", offer.price, offer.unit].join(" ")) : "",
     names,
-    terms: normalize([names, scope, service.summary, service.group].join(" ")),
+    terms: normalize([names, scope, service.summary, service.group, project ? "price" : ""].join(" ")),
   };
 });
 
@@ -129,7 +133,7 @@ export function findServices(term: string, category: string) {
     if (offer && offerIntent && words.every(word => hasWord(offerNames, word))) {
       rows.push({
         service,
-        scope: `From AED ${offer.price.toLocaleString("en-AE")} ${offer.unit} · ${offer.fit}`,
+        scope: `From AED ${offer.price.toLocaleString("en-AE")} ${offer.unit} before tax · ${offer.fit}`,
         title: offer.name,
         href: offer.enquiryHref ?? offer.href,
         enquiry: offer.name,

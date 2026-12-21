@@ -1,3 +1,4 @@
+import { projectOffers, cfo } from "@/content/project-offers";
 import { accountingPages, accountingServices, marketNames, serviceContactHref, serviceEnquiryMarket, serviceJurisdiction } from "@/content/accounting";
 import { campaigns } from "@/content/campaigns";
 import { filingOfferForPath } from "@/content/home-update";
@@ -19,7 +20,7 @@ export function pageEnquiry(pageKey: string) {
   const jurisdiction = filingOffer ? marketNames["regions/uae"] : serviceJurisdiction(service?.group);
   const market = marketNames[pageKey] ?? jurisdiction;
   const enquiryLocation = market ?? serviceEnquiryMarket(service);
-  const context = filingOffer?.name ?? service?.title ?? page.formService ?? pageEnquiryServices[pageKey] ?? example?.service;
+  const context = projectOffers.find(item => item.href === page.path)?.name ?? filingOffer?.name ?? service?.title ?? page.formService ?? pageEnquiryServices[pageKey] ?? example?.service;
   return { service, filingOffer, jurisdiction, market, context, enquiryLocation };
 }
 
@@ -40,3 +41,5 @@ for (const [key, page] of Object.entries(accountingPages)) {
 for (const [path, { service, market }] of Object.entries(campaigns)) {
   addPageLinks(path, service, market);
 }
+
+addPageLinks("/", cfo.name);

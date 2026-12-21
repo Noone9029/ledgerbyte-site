@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function reveal(page: Page) {
-  const section = page.locator(".accounting-home-process-section");
+  const section = page.locator("[data-home-section=process]");
   await expect(section).toHaveAttribute("data-reveal-state", "ready");
   const frames = await section.evaluate(async (element) => {
     element.scrollIntoView({ block: "center", behavior: "instant" });
@@ -27,7 +27,7 @@ test("scroll reveals keep the original page height, stay readable and play once"
   await page.goto("/", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const baseline = await page.evaluate(() => document.documentElement.scrollHeight);
-  // Both views have the search controls. The only intended layout difference here is the motion preference.
+  // The only intended layout difference here is the motion preference.
   const fallback = await browser.newContext({ reducedMotion: "reduce", viewport: page.viewportSize()! });
   const staticPage = await fallback.newPage();
   await staticPage.goto(page.url(), { waitUntil: "networkidle" });
@@ -52,26 +52,26 @@ test("scroll reveals keep the original page height, stay readable and play once"
 test("keyboard focus and unavailable animation support leave content usable", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) < 1024, "Desktop reveals only");
   await page.goto("/", { waitUntil: "networkidle" });
-  const section = page.locator(".accounting-finance-services");
-  const control = section.getByRole("link", { name: "Accounting & Bookkeeping" });
+  const section = page.locator("[data-home-section=founder]");
+  const control = section.getByRole("link", { name: "Book a 15-minute call" });
   await control.focus();
   await expect(section).toHaveAttribute("data-reveal-state", "done");
   await expect(control).toBeFocused();
   expect(await section.evaluate((element) => element.getAnimations().length)).toBe(0);
   await page.addInitScript(() => { Object.defineProperty(Element.prototype, "animate", { value: undefined }); });
   await page.reload({ waitUntil: "networkidle" });
-  await expect(page.locator(".accounting-home-process-section")).toHaveCSS("opacity", "1");
-  await expect(page.locator(".accounting-home-process-section")).toHaveCSS("transform", "none");
+  await expect(page.locator("[data-home-section=process]")).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-home-section=process]")).toHaveCSS("transform", "none");
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
 });
 
 test("narrow screens keep the original static presentation", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) >= 1024, "Desktop enhancement is covered separately");
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.locator(".accounting-home-process-section")).toHaveAttribute("data-reveal-state", "static");
-  await expect(page.locator(".accounting-home-process-section")).toHaveCSS("transform", "none");
+  await expect(page.locator("[data-home-section=process]")).toHaveAttribute("data-reveal-state", "static");
+  await expect(page.locator("[data-home-section=process]")).toHaveCSS("transform", "none");
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
-  await expect(page.locator(".accounting-home-pillars article")).toHaveCount(4);
+  await expect(page.locator("#offers h3")).toHaveCount(3);
 });
 
 test("@reduced changing the preference cancels reveals immediately", async ({ page }) => {
@@ -87,12 +87,12 @@ test("@reduced changing the preference cancels reveals immediately", async ({ pa
 test("@nojs every reveal section remains fully visible without scripts", async ({ page }) => {
   await page.goto("/");
   const sections = page.locator("[data-scroll-reveal]");
-  await expect(sections).toHaveCount(8);
+  await expect(sections).toHaveCount(6);
   for (const section of await sections.all()) {
     await expect(section).toHaveCSS("opacity", "1");
     await expect(section).toHaveCSS("transform", "none");
   }
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
-  await page.locator("main").getByRole("link", { name: "All 22 services", exact: true }).click();
-  await expect(page.locator("[data-service-card]")).toHaveCount(22);
+  await page.locator("main").getByRole("link", { name: "Need bookkeeping, VAT or corporate tax? See all services.", exact: true }).click();
+  await expect(page.locator("[data-service-card]")).toHaveCount(24);
 });

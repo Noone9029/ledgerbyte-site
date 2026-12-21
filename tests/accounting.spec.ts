@@ -211,8 +211,7 @@ test("filing prices survive the handoff and worked examples reconcile", async ({
     await page.goto(route);
     await expect(page.locator(".accounting-detail-hero aside")).toContainText(`AED ${price}`);
   }
-  await page.goto("/");
-  await page.getByRole("link", { name: "See the calculation" }).click();
+  await page.goto("/insights/profit-and-cash#cash-bridge");
   await expect(page).toHaveURL(/\/insights\/profit-and-cash#cash-bridge$/);
   const worksheet = page.getByRole("table", { name: "Illustrative cash bridge · AED" });
   await expect(worksheet.locator("tfoot")).toContainText("-20,000");
@@ -222,17 +221,15 @@ test("filing prices survive the handoff and worked examples reconcile", async ({
 });
 
 test("guide cards lead to illustrated articles and the profit guide shows its ledger once", async ({ page }) => {
-  for (const path of ["/#guides", "/insights"]) {
-    await page.goto(path);
-    const cards = page.locator(path === "/insights" ? 'section[aria-label="Practical guides"] li' : "#guides li");
-    await expect(cards).toHaveCount(3);
-    for (const [slug, art] of [
-      ["month-end-close", "insurance-prepayment"],
-      ["profit-and-cash", "profit-to-cash"],
-      ["vat-records", "vat-reconciliation"],
-    ]) {
-      await expect(cards.locator(`a[href="/insights/${slug}"] img[src*="${art}.webp"]`)).toBeVisible();
-    }
+  await page.goto("/insights");
+  const cards = page.locator('section[aria-label="Practical guides"] li');
+  await expect(cards).toHaveCount(3);
+  for (const [slug, art] of [
+    ["month-end-close", "insurance-prepayment"],
+    ["profit-and-cash", "profit-to-cash"],
+    ["vat-records", "vat-reconciliation"],
+  ]) {
+    await expect(cards.locator(`a[href="/insights/${slug}"] img[src*="${art}.webp"]`)).toBeVisible();
   }
   await page.goto("/insights/profit-and-cash");
   await expect(page.locator('main img[src*="profit-to-cash.webp"]')).toHaveCount(1);
@@ -243,11 +240,11 @@ test("guide cards lead to illustrated articles and the profit guide shows its le
   await expect(page.getByRole("table", { name: "Illustrative cash bridge · AED" })).toBeVisible();
 });
 
-test("catalogue shows all 22 services and filters by task and category", async ({
+test("catalogue shows all 24 services and filters by task and category", async ({
   page,
 }) => {
   await page.goto("/finance/services");
-  await expect(page.locator("[data-service-card]")).toHaveCount(22);
+  await expect(page.locator("[data-service-card]")).toHaveCount(24);
   await page.getByRole("searchbox").fill("registration");
   await expect(
     page.getByRole("heading", { name: "UAE VAT Registration", exact: true }),
@@ -272,10 +269,10 @@ test("catalogue shows all 22 services and filters by task and category", async (
     page.getByRole("heading", { name: "No matching services" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Show all services" }).click();
-  await expect(page.locator("[data-service-card]")).toHaveCount(22);
+  await expect(page.locator("[data-service-card]")).toHaveCount(24);
 });
 
-test("finance navigation, homepage example and team details follow the approved layout", async ({
+test("finance navigation, project offers and team details follow the approved layout", async ({
   page,
 }) => {
   await page.goto("/");
@@ -307,11 +304,9 @@ test("finance navigation, homepage example and team details follow the approved 
     nav.locator('a[href*="products"], a[href^="/technology"]'),
   ).toHaveCount(0);
   await page.goto("/");
-  await expect(
-    page.locator(".accounting-home-hero + #offers + #worked-example"),
-  ).toBeVisible();
-  await expect(page.locator("#contact").getByRole("link", { name: "Read our Trustpilot reviews" })).toHaveAttribute("href", "https://www.trustpilot.com/review/ledgerbyte.io");
-  await expect(page.locator(".accounting-home-example")).toContainText("− AED 20,000");
+  await expect(page.locator("#offers")).toBeVisible();
+  await expect(page.locator("#offers").getByRole("link", { name: "Read our Trustpilot reviews" })).toHaveAttribute("href", "https://www.trustpilot.com/review/ledgerbyte.io");
+  await expect(page.locator(".accounting-home-example")).toHaveCount(0);
   await page.goto("/about");
   await expect(page.locator(".accounting-team-grid")).toContainText(
     "Financial Controller",
@@ -343,7 +338,8 @@ test("contact retains service context and separates email acceptance from WhatsA
   await page.locator('footer a[href^="/contact?"]').first().click();
   await expect(page.getByLabel("Support you need")).toHaveValue("External Audit Coordination");
   const expectedChoices = new Set([
-    "", ...content.services.map(service => service.title), ...homeUpdate.offers.map(offer => offer.name),
+    "", "Part-time CFO", "Year-End Close & 2027 Budget", "UAE E-Invoicing Readiness Check",
+    ...content.services.filter(s => s.slug !== "fractional-cfo-advisory").map(s => s.title), ...homeUpdate.offers.map(offer => offer.name),
     ...Object.values(campaigns).map(campaign => campaign.service),
     "Finance Team Cost Estimate", "UAE VAT support", "Not sure yet",
   ]);
@@ -431,6 +427,7 @@ test("contact API rejects bad data and validates every service without sending m
   };
   for (const service of [
     ...content.services.map((s) => s.title),
+    "Part-time CFO", "Year-End Close & 2027 Budget", "UAE E-Invoicing Readiness Check",
     ...homeUpdate.offers.map(offer => offer.name),
     "VAT Return Support",
     "UAE Corporate Tax Review & Filing",
@@ -528,7 +525,7 @@ test("@nojs supplied content and all services remain available without JavaScrip
     await expect(page.locator("main h1")).toBeVisible();
   }
   await page.goto("/finance/services");
-  await expect(page.locator("[data-service-card]")).toHaveCount(22);
+  await expect(page.locator("[data-service-card]")).toHaveCount(24);
   await page.goto("/contact");
   await expect(
     page.getByRole("link", { name: "WhatsApp ↗", exact: true }),
@@ -538,15 +535,10 @@ test("@nojs supplied content and all services remain available without JavaScrip
 test("the supplied founder portrait and team credentials follow visitors from the homepage to profiles and the builder", async ({ page }) => {
   const portrait = /haider-ali-approved\.jpg/;
   await page.goto("/");
-  const roster = page.locator("#team");
-  await expect(roster.locator(".accounting-founder-note img")).toHaveAttribute("src", portrait);
-  await expect(roster.locator("article h3")).toHaveText(["Muhammad Ahmad", "Faisal Nawaz", "Sayyam Nasir", "Alina Khalid"]);
-  await expect(roster).toContainText("FCA with an EY background");
-  await expect(roster).toContainText("MPhil in Development Studies");
-  const rosterBounds = await roster.locator(".accounting-team-roster").boundingBox();
-  const whatsappBounds = await page.locator(".floating-whatsapp").boundingBox();
-  expect(rosterBounds!.x + rosterBounds!.width).toBeLessThan(whatsappBounds!.x);
-  await roster.getByRole("link", { name: /Haider Ali/ }).click();
+  await expect(page.locator('[data-home-section="founder"] img')).toHaveAttribute("src", portrait);
+  await page.goto("/about/team/haider-ali");
+  await expect(page.locator("main")).toContainText("He spent eight years as CFO");
+  await expect(page.locator("main").getByRole("link", { name: "Book a 15-minute call" })).toBeVisible();
   await expect(page.locator(".expert-profile-image img")).toHaveAttribute("src", portrait);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", portrait);
 
@@ -564,7 +556,7 @@ test("@reduced motion keeps the review stable and usable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator(".accounting-home-pillars article")).toHaveCount(4);
+  await expect(page.locator("#offers h3")).toHaveCount(3);
   await page.locator(".accounting-faq summary").first().click();
   await expect(page.locator(".accounting-faq details").first()).toHaveAttribute(
     "open",

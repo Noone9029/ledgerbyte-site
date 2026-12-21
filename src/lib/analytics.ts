@@ -50,6 +50,10 @@ export function classifyAiReferrer(referrer: string, search = "") {
     return match ? { source: match[1], hostname: match[0] } : null;
   } catch { return null; }
 }
+function allowedOffer(value: unknown): value is string {
+  return typeof value === "string" && ["part-time-cfo", "year-end-close-2027-budget", "uae-e-invoicing-readiness", "uae-bank-cleanup", "us-cpa-support"].includes(value);
+}
+
 export function safePageDimensions(path: string) {
   const fields: Parameters = { locale: path === "/ar" || path.startsWith("/ar/") ? "ar" : "en" };
   const formPage = path === "/contact" || path === "/build-your-finance-department";
@@ -60,23 +64,25 @@ export function safePageDimensions(path: string) {
   const service = path.match(/\/finance\/services\/([a-z-]+)$/)?.[1] || (path !== "/404" ? context?.analyticsService : undefined);
   if (service && serviceIdentifiers.includes(service)) fields.service_slug = service;
   // Use the approved page slug or selected offer, never a query string or free text.
-  const offer = formPage ? context?.analyticsOffer : path.slice(1);
-  if (offer === "uae-bank-cleanup" || offer === "us-cpa-support") fields.offer_id = offer;
+  const offer = formPage ? context?.analyticsOffer : path === "/finance/services/fractional-cfo-advisory" || path === "/" ? "part-time-cfo" : path.slice(1);
+  if (allowedOffer(offer)) fields.offer_id = offer;
   return fields;
 }
 
-export function trackLinkClick(url: URL, bookingHref: string) {
-  if (url.href === bookingHref) trackEvent("booking_click");
+export function trackLinkClick(url: URL, bookingHref: string, offer?: string) {
+  const fields = { offer_id: offer };
+  if (url.href === bookingHref) trackEvent("booking_click", fields);
   else if (url.protocol === "mailto:") trackEvent("contact_email");
   else if (url.protocol === "tel:") trackEvent("contact_phone");
-  else if (url.hostname === "wa.me") trackEvent("contact_whatsapp");
-  else if (/^(blog\.)?ledgerbyte\.io$/.test(url.hostname) && /^\/(ar\/)?contact$/.test(url.pathname)) trackEvent("service_cta_click");
+  else if (url.hostname === "wa.me") trackEvent("contact_whatsapp", fields);
+  else if (/^(blog\.)?ledgerbyte\.io$/.test(url.hostname) && /^\/(ar\/)?contact$/.test(url.pathname)) trackEvent("service_cta_click", fields);
 }
 
 export function trackEvent(name: LedgerByteAnalyticsEvent, parameters: Parameters = {}) {
   if (typeof window === "undefined" || !runtime.enabled || readConsent() !== "granted" || typeof window.gtag !== "function") return false;
   const path = safeAnalyticsPath(location.pathname, runtime.paths);
   const clean: Parameters = { page_path: path, ...safePageDimensions(path) };
+  if (allowedOffer(parameters.offer_id)) clean.offer_id = parameters.offer_id;
   if (parameters.method === "email") clean.method = "email";
   if (name === "ai_referral_session") {
     const referral = classifyAiReferrer(document.referrer, location.search);

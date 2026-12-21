@@ -5,9 +5,10 @@ import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNod
 import { MagnifyingGlass } from "@phosphor-icons/react";
 import { ServiceFlashcards } from "./service-flashcards";
 import { useHydrated } from "@/lib/use-hydrated";
-import { accountingCopy, accountingGroups, accountingServices, accountingShowcaseServices } from "@/content/accounting";
+import { accountingCopy, accountingGroups, serviceDirectory, accountingShowcaseServices } from "@/content/accounting";
 import { serviceWhatsAppHref } from "@/lib/enquiry-options";
 import { findServices } from "@/content/service-search";
+import { projectOfferFor } from "@/content/project-offers";
 import { homeUpdate } from "@/content/home-update";
 
 const monthlyOfferHref = homeUpdate.offers.find(offer => offer.enquiryHref)?.enquiryHref;
@@ -111,7 +112,7 @@ export function ServiceCatalogue({ children }: { children?: ReactNode }) {
       className={home ? "accounting-home-search" : "accounting-catalogue accounting-wrap"} aria-label="All accounting services">
       {hydrated && <div className="accounting-search">
         <label>
-          <span>{home ? `Search all ${accountingServices.length} services` : "Find your service"}</span>
+          <span>{home ? `Search all ${serviceDirectory.length} services` : "Find your service"}</span>
           <div>
             <MagnifyingGlass aria-hidden="true" />
             <input type="search" ref={field} placeholder={accountingCopy.C06.search_placeholder}
@@ -141,7 +142,7 @@ export function ServiceCatalogue({ children }: { children?: ReactNode }) {
       {showRows && (
         <ul className="accounting-service-results">
           {results.map(({ service, title, scope, href, enquiry, market }) => (
-            <li key={href} data-service-card data-service-slug={service.slug}>
+            <li key={href} data-service-card data-service-slug={service.slug} data-analytics-offer={projectOfferFor(enquiry)?.id}>
               <div>
                 <h3><Link href={href}>{title}</Link></h3>
                 <p>{scope}</p>

@@ -1,10 +1,12 @@
+import { cfo, projectOfferFor, projectOffers } from "@/content/project-offers";
 import { accountingContact, accountingCopy, accountingServices, getAccountingService, marketNames, serviceEnquiryMarket } from "@/content/accounting";
 import { campaigns } from "@/content/campaigns";
 import { homeUpdate } from "@/content/home-update";
 
 export const financeEnquiryChoices = [...new Set([
+  ...projectOffers.map(item => item.name),
   ...homeUpdate.offers.map(offer => offer.name),
-  ...accountingServices.map((service) => service.title),
+  ...accountingServices.filter(item => item.slug !== "fractional-cfo-advisory").map((service) => service.title),
   ...Object.values(campaigns).map(campaign => campaign.service),
   "Finance Team Cost Estimate",
   "UAE VAT support",
@@ -31,7 +33,8 @@ export function selectedOffer(service: string) {
 }
 
 export function currentEnquiryName(service: string) {
-  return homeUpdate.offers.find(offer => offer.previousNames?.includes(service))?.name ?? service;
+  if (service === "Fractional CFO & Finance Advisory" || service === "fractional-cfo-advisory") return cfo.name;
+  return projectOfferFor(service)?.name ?? homeUpdate.offers.find(offer => offer.previousNames?.includes(service))?.name ?? service;
 }
 
 export function enquiryService(value: unknown) {
@@ -45,8 +48,8 @@ export function enquiryDimensions(service: string, market: string) {
   const offer = selectedOffer(service) ?? homeUpdate.offers.find(item => item.service === service);
   const campaign = selectedCampaign(service);
   return {
-    offerId: campaign?.offerId,
-    service: campaign ? "accounting-bookkeeping" : offer?.serviceSlug ?? accountingServices.find(item => item.title === service)?.slug,
+    offerId: projectOfferFor(service)?.id ?? campaign?.offerId,
+    service: service === cfo.name ? "fractional-cfo-advisory" : campaign ? "accounting-bookkeeping" : offer?.serviceSlug ?? accountingServices.find(item => item.title === service)?.slug,
     market: Object.entries(marketNames).find(([, name]) => name === market)?.[0].split("/")[1],
   };
 }
@@ -72,6 +75,8 @@ export function serviceWhatsAppHref(service = "", market = "") {
 }
 
 export function catalogueWhatsAppHref(slug: string) {
+  const project = projectOffers.find(item => item.href.endsWith("/" + slug));
+  if (project) return serviceWhatsAppHref(project.name);
   const service = getAccountingService(slug);
   return serviceWhatsAppHref(service?.title, serviceEnquiryMarket(service));
 }

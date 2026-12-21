@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { accountingGroups, accountingServices } from "@/content/accounting";
-import { pageContactLinks } from "@/lib/page-enquiry";
-import { EnquiryLink } from "./enquiry-link";
+import { accountingGroups, serviceDirectory } from "@/content/accounting";
+import { projectOffers } from "@/content/project-offers";
+import { BookingLink } from "./project-actions";
 import { NavigationBehaviour } from "./navigation-behaviour";
 
 function Navigation({ mobile = false }: { mobile?: boolean }) {
@@ -15,8 +15,11 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
           Services <span aria-hidden="true">+</span>
         </summary>
         <div className="accounting-mega">
+          {projectOffers.map(offer => (
+            <Link key={offer.id} href={offer.href}>{offer.label}<ArrowUpRight aria-hidden="true" /></Link>
+          ))}
           <Link className="accounting-menu-all" href="/finance/services">
-            All {accountingServices.length} services
+            All {serviceDirectory.length} services
             <ArrowUpRight aria-hidden="true" />
           </Link>
           <Link href="/build-your-finance-department">
@@ -25,8 +28,8 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
           </Link>
           <div>
             {accountingGroups.map((group) => {
-              const links = accountingServices
-                  .filter((s) => s.group === group)
+              const links = serviceDirectory
+                  .filter((s) => s.group === group && !projectOffers.some(offer => offer.name === s.title))
                   .map((service) => (
                     <Link
                       key={service.slug}
@@ -51,6 +54,7 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
           </Link>
         </div>
       </details>
+      <Link href="/contact">Contact</Link>
       <Link href="/about">About us</Link>
       <Link href="/how-we-work">How we work</Link>
       <Link href="/insights">Insights</Link>
@@ -67,10 +71,7 @@ export function AccountingHeader() {
           <Navigation />
         </nav>
         <div className="accounting-header-actions">
-          <EnquiryLink className="button button-amber accounting-header-cta" pageLinks={pageContactLinks}>
-            Get in touch
-            <ArrowUpRight aria-hidden="true" />
-          </EnquiryLink>
+          <BookingLink className="button button-amber accounting-header-cta" />
           <ThemeToggle />
           <details className="accounting-mobile-nav">
             <summary aria-label="Navigation menu">
@@ -79,10 +80,7 @@ export function AccountingHeader() {
             </summary>
             <nav aria-label="Mobile navigation">
               <Navigation mobile />
-              <EnquiryLink className="button button-amber" pageLinks={pageContactLinks}>
-                Get in touch
-                <ArrowUpRight aria-hidden="true" />
-              </EnquiryLink>
+              <BookingLink className="button button-amber" />
             </nav>
           </details>
         </div>

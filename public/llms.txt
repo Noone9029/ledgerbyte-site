@@ -1,8 +1,12 @@
 # LedgerByte
 
-> Start with the books, tax returns or cash forecast you need today. Bring in a controller or fractional CFO when your next decision calls for one.
+> Know your cash, your margins and what's coming next. Part-time CFO support, year-end close and e-invoicing help for UAE companies.
 
 ## Services
+
+- [Part-time CFO](https://ledgerbyte.io/finance/services/fractional-cfo-advisory)
+- [Year-End Close & 2027 Budget](https://ledgerbyte.io/year-end-close-2027-budget)
+- [UAE E-Invoicing Readiness Check](https://ledgerbyte.io/uae-e-invoicing-readiness)
 
 - [Accounting & Bookkeeping](https://ledgerbyte.io/finance/services/accounting-bookkeeping)
 - [Accounting Automation & Systems](https://ledgerbyte.io/finance/services/accounting-automation-systems)
@@ -15,7 +19,6 @@
 - [Financial Reporting & MIS](https://ledgerbyte.io/finance/services/financial-reporting-mis)
 - [Budgeting & Forecasting](https://ledgerbyte.io/finance/services/budgeting-forecasting)
 - [Cash Flow & Working Capital](https://ledgerbyte.io/finance/services/cash-flow-working-capital)
-- [Fractional CFO & Finance Advisory](https://ledgerbyte.io/finance/services/fractional-cfo-advisory)
 - [Tax, VAT & Compliance](https://ledgerbyte.io/finance/services/tax-vat-compliance)
 - [UAE Corporate Tax Return Filing](https://ledgerbyte.io/finance/services/corporate-tax-filing)
 - [UAE VAT Registration](https://ledgerbyte.io/finance/services/vat-registration)
@@ -29,7 +32,7 @@
 
 ## One-off projects
 
-- [UAE bank reconciliation for AED 500](https://ledgerbyte.io/uae-bank-cleanup)
+- [UAE bank reconciliation for AED 500 before tax](https://ledgerbyte.io/uae-bank-cleanup)
 - [Bookkeeping support for US CPA firms](https://ledgerbyte.io/us-cpa-support)
 
 ## Markets

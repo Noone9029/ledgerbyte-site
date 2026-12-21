@@ -5,7 +5,7 @@ export const campaigns = {
     market: "United Arab Emirates",
     marketPath: "/regions/uae",
     eyebrow: "One-off bank cleanup",
-    heading: "UAE bank reconciliation for AED 500",
+    heading: "UAE bank reconciliation for AED 500 before tax",
     price: 500,
     intro: "We’ll reconcile one AED bank account for one completed month, with up to 50 statement lines. You’ll see why the bank balance differs from your books and what still needs attention.",
     action: "Check if my account qualifies",

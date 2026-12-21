@@ -26,7 +26,7 @@ const people = [
 ];
 
 const { monthly: startingPrice, subtotals: startingSubtotals } = startingEstimate;
-const monthlyPrice = `AED ${startingPrice} / month`;
+const monthlyPrice = `AED ${startingPrice} / month before tax`;
 const serviceId = absoluteUrl(path) + "#service";
 const schema = buildSchemaGraph(
   { ...buildWebPageSchema({ path, name: page.title, description, dateModified: page.lastModified }), mainEntity: { "@id": serviceId } },
@@ -137,7 +137,7 @@ function ComparisonDetails() {
       <p id="capacity" className="capacity" /><button type="button" className="plain" id="reset-assumptions">Restore benchmark assumptions</button>
     </details>
     <details className="sources" id="method"><summary>How we compare hourly rates</summary>
-      <p>Each comparison uses one published provider example for that role. The controller example is an offshore service for US firms, converted at AED 3.6725 per US dollar. The CFO example has a 24-hour minimum. Actual quotes depend on location, scope and commitment.</p>
+      <p>Each comparison uses one published provider example for that role. Actual quotes depend on location, scope and commitment.</p>
       <p>For an in-house hire, we divide annual pay, gratuity accrual and employer expenses by available working hours. Team averages weight each role by the hours you select. Savings are the difference divided by the comparison rate.</p>
       <p>We compare those rates with your payable monthly estimate divided by your allocated hours, including any adjustment for the package minimum.</p>
       <ul id="sources">{roles.map(role => <li key={role.name}>
@@ -173,7 +173,8 @@ function Estimate() {
     <p id="comm" className="comm-summary">Preferred contact · Email · monthly check-in</p>
     <BuilderControls />
     <a className="finance-link" id="discuss" href={createEnquiryHref(startingEstimate)}><span className="icon" data-icon="chat" aria-hidden="true" /><span id="discuss-label">Open email draft</span></a>
-    <a className={`cta button button-outline ${styles.bookingButton}`} href={introCallHref} target="_blank" rel="noreferrer">
+    <p className="helper">Need a part-time CFO? Support starts from AED 5,250 a month before tax. Controller support is quoted separately.</p>
+    <a data-analytics-offer="part-time-cfo" className={`cta button button-outline ${styles.bookingButton}`} href={introCallHref} target="_blank" rel="noreferrer">
       {introCallLabel} <span aria-hidden="true">↗</span>
     </a>
     <a className="finance-link" href={accountingContact.social.trustpilot}>Read our Trustpilot reviews <span aria-hidden="true">↗</span></a>
@@ -192,15 +193,11 @@ export default function FinanceDepartmentPage() {
           <SectionTitle icon="work">Work to cover</SectionTitle>
           <p className="helper">Your hours cover bookkeeping and VAT filing. Any extra time needed for that work is quoted separately.</p>
           <div className="chips" id="work" />
-          <p id="advisory-preview" className={styles.notice} hidden />
-          <button type="button" id="complete-advisory" className="plain" aria-describedby="advisory-preview" hidden />
         </section>
         <section id="role-hours" tabIndex={-1} className="form-section">
           <SectionTitle icon="team">Roles, rates &amp; hours</SectionTitle>
           <p className="helper">Your team starts with 3 junior admin hours, 8 junior accountant hours and 4 senior accountant hours. Enter whole hours. We round fractions to the nearest hour and carry your adjustments over when your workload changes.</p>
-          <p className="helper" id="minimum-rule">The AED 750 minimum applies to the combined cost of all selected hours. Adding one CFO hour to the starting team brings the cost to AED 745, so the estimate stays at AED 750.</p>
           <div id="roles" />
-          <p id="cfo-note" className={styles.notice} role="status" hidden><strong>Your extra CFO time is already included in your estimate and enquiry.</strong> CFO advisory is a separate, optional service.</p>
           <p id="role-gap" className={styles.notice} hidden />
           <button className="plain" id="restore" type="button">Restore recommended hours</button>
         </section>

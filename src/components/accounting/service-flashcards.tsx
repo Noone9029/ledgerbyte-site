@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, type CSSProperties, type KeyboardEvent } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
+import { projectOfferFor } from "@/content/project-offers";
 import { contentPath, type AccountingService } from "@/content/accounting";
 import { hasHoverPointer } from "@/lib/pointer";
 import { catalogueWhatsAppHref } from "@/lib/enquiry-options";
@@ -70,6 +71,7 @@ export function ServiceFlashcards({ services, label, catalogue = false, locale =
           open={index === 0}
           data-service-card={catalogue ? "" : undefined}
           data-service-slug={service.slug}
+          data-analytics-offer={projectOfferFor(service.title)?.id}
           onPointerEnter={(event) => {
             if (
               locale !== "ar" && event.pointerType === "mouse" && !keyboard.current &&

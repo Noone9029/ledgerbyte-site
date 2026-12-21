@@ -1,3 +1,5 @@
+import { cfo, projectOffers } from "@/content/project-offers";
+import { ProjectActions } from "./project-actions";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -159,6 +161,7 @@ function ExampleIllustrationLink({ pageKey, href, label }: { pageKey: string; hr
 
 export function ContentPage({ pageKey }: { pageKey: string }) {
   const page = accountingPages[pageKey];
+  const project = projectOffers.find(offer => offer.href === page.path);
   const articles = relatedInsights.filter((article) => article.pages.includes(pageKey));
   const sample = serviceSamples[pageKey];
   const example = guideExamples[pageKey];
@@ -194,17 +197,17 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
     </Link>
   ) : null;
   const dimensions = enquiryDimensions(context ?? "", market ?? "");
-  const serviceName = service?.title ?? filingOffer?.name;
+  const serviceName = project?.name ?? service?.title ?? filingOffer?.name;
   const mainEntity = serviceName ? absoluteUrl(page.path) + "#service"
     : example ? absoluteUrl(page.path) + "#article"
     : pageKey === "about" ? ORGANIZATION_ID : undefined;
-  const closingHeading = page.cardStrapline || page.cta;
+  const closingHeading = project?.label ?? page.cardStrapline ?? page.cta;
   const breadcrumbs = [{ name: "LedgerByte", path: "/" }];
-  if (service) breadcrumbs.push({ name: "Services", path: "/finance/services" });
+  if (service || project) breadcrumbs.push({ name: "Services", path: "/finance/services" });
   else if (group === "Insights") breadcrumbs.push({ name: group, path: "/insights" });
   else if (group === "Markets") breadcrumbs.push({ name: group, path: "/regions" });
   breadcrumbs.push({
-    name: service?.title ?? marketNames[pageKey] ?? page.eyebrow ?? page.title.replace(/\s*\|\s*LedgerByte$/i, ""),
+    name: project?.label ?? service?.title ?? marketNames[pageKey] ?? page.eyebrow ?? page.title.replace(/\s*\|\s*LedgerByte$/i, ""),
     path: page.path,
   });
   return (
@@ -228,8 +231,8 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
                   path: page.path,
                   name: serviceName,
                   description: page.intro,
-                  offer: filingOffer,
-                  jurisdiction,
+                  offer: project ?? filingOffer ?? (pageKey === "services/accounting-bookkeeping" ? monthlyOffer : undefined),
+                  jurisdiction: project ? marketNames["regions/uae"] : jurisdiction,
                 }),
               ]
             : []),
@@ -251,7 +254,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
         )}
       />
       <main id="main-content" className="accounting-page" data-guide={example ? "" : undefined}
-        data-analytics-service={dimensions.service} data-analytics-market={dimensions.market}>
+        data-analytics-offer={project?.id} data-analytics-service={dimensions.service} data-analytics-market={dimensions.market}>
         <nav
           className="accounting-breadcrumb accounting-wrap"
           aria-label="Breadcrumb"
@@ -273,7 +276,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
             {pageKey === "services/accounting-bookkeeping" && monthlyOffer && (
               <p>
                 <Link className="text-link" href={monthlyOffer.href}>
-                  UAE accounting from AED {bookkeepingMonthlyMinimum} a month <ArrowUpRight aria-hidden="true" />
+                  UAE accounting from AED {bookkeepingMonthlyMinimum} a month before tax <ArrowUpRight aria-hidden="true" />
                 </Link>
               </p>
             )}
@@ -281,14 +284,17 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
               {service.output} <a className="text-link" href="#section-2">Monthly payroll processing support ↓</a>
             </p>}
             {example && <p className="guide-publisher">By <Link href="/about">{SITE_NAME}</Link></p>}
-            {secondaryAction ? (
+            {project ? <>
+              {project === cfo && <p className="project-price"><strong>{project.terms}</strong></p>}
+              <ProjectActions offer={project} />
+            </> : secondaryAction ? (
               <div className="hero-actions">
                 {enquiry}
                 {secondaryAction}
               </div>
             ) : enquiry}
             {(pageKey === "regions/uae" || pageKey === "services/accounting-bookkeeping") && (
-              <p><Link className="text-link" href="/uae-bank-cleanup">One-off bank reconciliation for AED 500 <ArrowUpRight aria-hidden="true" /></Link></p>
+              <p><Link className="text-link" href="/uae-bank-cleanup">One-off bank reconciliation for AED 500 before tax <ArrowUpRight aria-hidden="true" /></Link></p>
             )}
             {(pageKey === "regions/united-states" || pageKey === "services/accounting-bookkeeping") && (
               <p><Link className="text-link" href="/us-cpa-support">Bookkeeping support for US CPA firms <ArrowUpRight aria-hidden="true" /></Link></p>
@@ -300,10 +306,15 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
               </details>
             )}
           </div>
-          {filingOffer ? (
+          {project ? (
+            <aside className="accounting-output">
+              <h2>{project === cfo ? "What you get each month" : project.heading}</h2>
+              <p>{project === cfo ? project.summary.split(". ")[0] + "." : project.terms}</p>
+            </aside>
+          ) : filingOffer ? (
             <aside className="accounting-output">
               <p className="eyebrow">{filingOffer.name}</p>
-              <h2 className={exampleStyles.offerPrice}><small>From</small> AED {filingOffer.price.toLocaleString("en-AE")} {filingOffer.unit && <small>{filingOffer.unit}</small>}</h2>
+              <h2 className={exampleStyles.offerPrice}><small>From</small> AED {filingOffer.price.toLocaleString("en-AE")} {filingOffer.unit && <small>{filingOffer.unit}</small>} <small>before tax</small></h2>
               <p>{filingOffer.description}</p>
               {pageKey === "services/corporate-tax-filing" && <p>The company approves its return and retains responsibility for payment.</p>}
               <hr />
@@ -342,7 +353,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
           ) : pageKey === "regions/uae" ? (
             <aside className="accounting-output">
               <p className="eyebrow">SME Accounting + VAT Filing</p>
-              <h2>From AED {bookkeepingMonthlyMinimum} per month</h2>
+              <h2>From AED {bookkeepingMonthlyMinimum} per month before tax</h2>
               {monthlyOffer?.enquiryHref && (
                 <Link className="text-link" href={monthlyOffer.enquiryHref}>
                   Discuss monthly support <ArrowUpRight aria-hidden="true" />
@@ -494,7 +505,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
         <section className="accounting-closing accounting-wrap">
           <p className="eyebrow">Get in touch</p>
           <h2>{closingHeading}</h2>
-          <EnquiryLink label={closingHeading === page.cta ? "Open enquiry form" : page.cta} service={context} market={enquiryLocation} form={closingHeading === page.cta} />
+          {project ? <ProjectActions offer={project} /> : <EnquiryLink label={closingHeading === page.cta ? "Open enquiry form" : page.cta} service={context} market={enquiryLocation} form={closingHeading === page.cta} />}
         </section>
       </main>
     </>

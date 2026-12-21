@@ -95,15 +95,16 @@ test("UAE starting offers retain the unit, jurisdiction and distinction from the
   await page.goto("/");
   const documents = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(script => JSON.parse(script));
   const offers = documents.flatMap(d => d["@graph"]).filter(node => node["@type"] === "Offer");
-  expect(offers.map(offer => [offer.name, offer.priceSpecification.minPrice, offer.priceSpecification.unitText])).toEqual([
-    ["SME Accounting + VAT Filing", 750, "month"],
-    ["UAE VAT Return Filing", 750, "return"],
-    ["UAE Corporate Tax Return Filing", 1000, "return"],
+  expect(offers.map(offer => [offer.name, offer.priceSpecification.minPrice ?? offer.priceSpecification.price, offer.priceSpecification.unitText])).toEqual([
+    ["Part-time CFO", 5250, "month"],
+    ["Year-End Close & 2027 Budget", 2500, "one-off"],
+    ["UAE E-Invoicing Readiness Check", 1500, "one-off"],
   ]);
   for (const offer of offers) {
     expect(offer.eligibleRegion.name).toBe("United Arab Emirates");
     expect(offer.priceSpecification.priceCurrency).toBe("AED");
-    await expect(page.locator("#offers")).toContainText(offer.name);
+    expect(offer.priceSpecification.valueAddedTaxIncluded).toBe(false);
+    await expect(page.locator("#offers")).toContainText(offer.priceSpecification.price?.toLocaleString("en-US") ?? offer.priceSpecification.minPrice.toLocaleString("en-US"));
   }
   await page.goto("/build-your-finance-department");
   const builder = (await page.locator('script[type="application/ld+json"]').allTextContents())
@@ -126,6 +127,7 @@ test("sitemap, permanent redirects and footer cover the current service routes",
   }, xml);
   const urls = entries.map((entry) => entry.url);
   const updates = {
+    "2026-12-21": ["/", "/finance/services/fractional-cfo-advisory", "/year-end-close-2027-budget", "/uae-e-invoicing-readiness"],
     "2026-12-19": [
       "/", "/build-your-finance-department", "/contact", "/finance/services",
       "/finance/services/accounting-bookkeeping", "/finance/services/cash-flow-working-capital",
@@ -165,8 +167,8 @@ test("sitemap, permanent redirects and footer cover the current service routes",
   expect(urls.join(" ")).not.toContain("/review-notes");
   await page.goto("/finance/services");
   await expect(page.locator("footer").getByRole("link", { name: "Finance overview" })).toHaveAttribute("href", "/finance");
-  await expect(page.locator("footer").getByRole("link", { name: "All 22 services" })).toHaveAttribute("href", "/finance/services");
-  await expect(page.locator("main [data-service-card]")).toHaveCount(22);
+  await expect(page.locator("footer").getByRole("link", { name: "All 24 services" })).toHaveAttribute("href", "/finance/services");
+  await expect(page.locator("main [data-service-card]")).toHaveCount(24);
   for (const service of content.services) {
     const destination = "/finance/services/" + service.slug;
     await expect(
@@ -205,4 +207,26 @@ test("all supplied related links resolve to their intended mapped destination", 
       ).toHaveAttribute("href", expected);
     }
   }
+});
+
+test("project services keep their price basis, dates and Ministry source in the initial HTML", async ({ page }) => {
+  for (const [path, price, fixed] of [
+    ["/finance/services/fractional-cfo-advisory", 5250, false],
+    ["/year-end-close-2027-budget", 2500, false],
+    ["/uae-e-invoicing-readiness", 1500, true],
+  ] as const) {
+    await page.goto(path);
+    const service = (await page.locator('script[type="application/ld+json"]').allTextContents())
+      .flatMap(script => JSON.parse(script)["@graph"]).find(node => node["@type"] === "Service");
+    expect(service.offers.priceSpecification).toMatchObject({
+      [fixed ? "price" : "minPrice"]: price, priceCurrency: "AED", valueAddedTaxIncluded: false,
+    });
+    await expect(page.locator(".accounting-detail-hero")).toContainText("before tax");
+    await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
+  }
+  const dates = page.locator("#section-1");
+  await expect(dates.locator("li")).toContainText(["1 January 2027", "31 March 2027", "was 30 October 2026"]);
+  await expect(dates).toContainText("1 July 2027");
+  await expect(dates.getByRole("link", { name: "Ministerial Decision No. 66 of 2026" }))
+    .toHaveAttribute("href", /^https:\/\/mof\.gov\.ae\/.+\.pdf$/);
 });

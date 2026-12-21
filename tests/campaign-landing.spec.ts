@@ -15,9 +15,8 @@ for (const [path, campaign] of Object.entries(campaigns)) {
     expect(draft).toContain(campaign.market);
     for (const prompt of campaign.prompts) expect(draft).toContain(prompt);
     const contact = serviceContactHref(campaign.service, campaign.market);
-    const shortcuts = page.locator('header a[href^="/contact"], footer a[href^="/contact"]');
-    await expect(shortcuts).toHaveCount(3);
-    for (const shortcut of await shortcuts.all()) await expect(shortcut).toHaveAttribute("href", contact);
+    await expect(page.locator("header .accounting-header-cta")).toHaveText(/Book a 15-minute call/);
+    await expect(page.locator("footer .accounting-footer-lead a.button")).toHaveAttribute("href", contact);
     await expect(page.locator("a.floating-whatsapp")).toHaveAttribute("href", chat!);
     await expect(page.locator('footer a[href^="https://wa.me/"]')).toHaveAttribute("href", chat!);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
@@ -45,7 +44,7 @@ for (const [path, campaign] of Object.entries(campaigns)) {
   test(`@nojs ${path} header and footer preserve service, market and draft prompts`, async ({ page }) => {
     await page.goto(path);
     const contact = serviceContactHref(campaign.service, campaign.market);
-    await expect(page.locator("header .accounting-header-cta")).toHaveAttribute("href", contact);
+    await expect(page.locator("header .accounting-header-cta")).toHaveAttribute("href", "https://calendar.app.google/iiXfgRSfJQorNTiD8");
     const footer = page.locator("footer .accounting-footer-lead a.button");
     await expect(footer).toHaveAttribute("href", contact);
     await footer.click();
@@ -58,10 +57,10 @@ for (const [path, campaign] of Object.entries(campaigns)) {
 
 test("@nojs service and regional shortcuts keep the original WhatsApp draft", async ({ page }) => {
   test.setTimeout(120000);
-  for (const path of ["/uae-vat", "/regions/united-states", "/regions/uae",
+  for (const path of ["/uae-vat", "/year-end-close-2027-budget", "/uae-e-invoicing-readiness", "/regions/united-states", "/regions/uae",
     ...accountingServices.map(service => "/finance/services/" + service.slug)]) {
     await page.goto(path, { waitUntil: "domcontentloaded" });
-    const primary = page.locator('.accounting-detail-hero a.button-amber[href^="https://wa.me/"]').first();
+    const primary = page.locator('.accounting-detail-hero a[href^="https://wa.me/"]').first();
     const href = (await primary.getAttribute("href"))!;
     expect(new URL(href).searchParams.get("text"), path).toBeTruthy();
     await expect(page.locator("a.floating-whatsapp"), path).toHaveAttribute("href", href);
