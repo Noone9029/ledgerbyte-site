@@ -123,3 +123,24 @@ test("project calls and forms record only an approved offer and page after conse
   ]);
   assert.doesNotMatch(JSON.stringify(events), /private|123/);
 });
+
+test("events enquiries distinguish clicks, accepted submissions and delivery failures", () => {
+  const path = "/cfo-for-events-companies";
+  const { api, jar, events } = environment(path);
+  api.configureAnalytics(true, [path]);
+  const booking = "https://calendar.app.google/example";
+  api.trackEvent("contact_form_failed");
+  assert.equal(events.length, 0);
+  jar.set("ledgerbyte-analytics-consent", "granted");
+  api.trackLinkClick(new URL(booking), booking);
+  api.trackLinkClick(new URL("https://wa.me/123?text=private"), booking);
+  api.trackEvent("contact_form_start");
+  api.trackEvent("contact_form_failed", { message: "private" });
+  api.trackEvent("generate_lead", { method: "email" });
+  assert.deepEqual(events.map(([, name]) => name), ["booking_click", "contact_whatsapp", "contact_form_start", "contact_form_failed", "generate_lead"]);
+  for (const [, , fields] of events) {
+    assert.equal(fields.page_path, path);
+    assert.equal(fields.offer_id, "cfo-for-events-companies");
+  }
+  assert.doesNotMatch(JSON.stringify(events), /private|123/);
+});

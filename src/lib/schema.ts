@@ -1,7 +1,7 @@
 import type { ProjectOffer } from "@/content/project-offers";
 import { buildPersonId, buildPersonPath } from "@/lib/person-identity";
 export { buildPersonId, buildPersonPath } from "@/lib/person-identity";
-import { contactDetails, team } from "@/content";
+import { contactDetails, founder, team } from "@/content";
 import { marketNames } from "@/content/accounting";
 import { getPageSeo, type SeoPagePath } from "@/content/seo";
 import { homeUpdate } from "@/content/home-update";
@@ -50,6 +50,7 @@ export function buildGlobalSchema(): JsonLdNode {
       "@id": ORGANIZATION_ID,
       name: SITE_NAME,
       foundingDate: "2025",
+      founder: buildPersonSchema({ ...founder, jobTitle: founder.role }),
       numberOfEmployees: { "@type": "QuantitativeValue", minValue: 2, maxValue: 10 },
       url: SITE_URL,
       logo: {
@@ -148,6 +149,7 @@ export function buildPersonSchema({
   return {
     "@type": "Person",
     "@id": buildPersonId(name),
+    ...(name === founder.name ? { sameAs: ["https://www.linkedin.com/in/haideralich/"] } : {}),
     name,
     jobTitle,
     description,
@@ -211,7 +213,7 @@ export function buildProjectOffer(offer: ProjectOffer): JsonLdNode {
     "@type": "Offer",
     "@id": absoluteUrl(offer.href) + "#offer",
     name: offer.name,
-    description: offer.terms,
+    description: `${offer.summary} ${offer.terms}`,
     url: absoluteUrl(offer.href),
     seller: { "@id": ORGANIZATION_ID },
     eligibleRegion: { "@type": "Country", name: "United Arab Emirates" },

@@ -83,7 +83,8 @@ test.describe("crawlable finance answers", () => {
       await page.goto(path);
       await expect(page).toHaveTitle(seoPages[path].title);
       await expect(page.locator("meta[name=description]")).toHaveAttribute("content", seoPages[path].description);
-      await expect(page.locator("meta[name=description]")).toHaveAttribute("content", /Sharjah/);
+      const wording = slug === "fractional-cfo-advisory" ? /AED 5,250.*weekly calls/ : /Sharjah/;
+      await expect(page.locator("meta[name=description]")).toHaveAttribute("content", wording);
       await expect(page.locator("main .accounting-related a[href='/regions/uae']")).toHaveCount(1);
     }
   });

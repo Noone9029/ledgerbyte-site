@@ -107,6 +107,7 @@ export default function RootLayout({
             <Link href="/review-notes">Open review notes ↗</Link>
           </div>
         )}
+        <div id="analytics-inline" className="accounting-wrap" />
         {children}
         <AccountingFooter />
         <SiteAnalytics allowedPaths={publicEnglishPaths} />

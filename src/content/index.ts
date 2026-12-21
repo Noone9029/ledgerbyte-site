@@ -110,7 +110,7 @@ export const companyValues = [
 
 export const founder: TeamMember = {
   name: "Haider Ali",
-  role: "Managing Partner",
+  role: "Founder and Managing Partner",
   credentials: "CGMA, ACMA",
   image: "/team/haider-ali-approved.jpg",
   description: userProvidedCopy.haiderAliDescription.value,

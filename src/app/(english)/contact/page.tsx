@@ -2,7 +2,7 @@ import { BookingLink } from "@/components/accounting/project-actions";
 import { AccountingContactForm } from "@/components/accounting/contact-form";
 import { StructuredData } from "@/components/structured-data";
 import { buildSchemaGraph, buildWebPageSchema, ORGANIZATION_ID } from "@/lib/schema";
-import { EnquiryChannels, EnquiryEmail, EnquiryWhatsApp } from "@/components/accounting/enquiry-channels";
+import { EnquiryChannels, EnquiryHeading, EnquiryEmail, EnquiryWhatsApp } from "@/components/accounting/enquiry-channels";
 import { enquiryMarket, enquiryService } from "@/lib/enquiry-options";
 import {
   accountingContact,
@@ -33,13 +33,17 @@ export default async function ContactPage({ searchParams }: ContactProps) {
             <p className="eyebrow">Get in touch</p>
             <h1>{accountingCopy.C08.heading}</h1>
             <p className="accounting-lead">{accountingCopy.C08.intro}</p>
-            <EnquiryWhatsApp />
+            <div className="hero-actions contact-options">
+              <BookingLink />
+              <EnquiryWhatsApp />
+            </div>
             <p className="accounting-whatsapp-note">
               WhatsApp opens only when you choose it. Review the message and send
-              it in WhatsApp.
+              it in WhatsApp. Please don’t send financial records by WhatsApp or in the enquiry form.
             </p>
             <div className="accounting-contact-details">
               <EnquiryEmail />
+              <a href={accountingContact.social.trustpilot} target="_blank" rel="noreferrer">Read our Trustpilot reviews ↗</a>
               <a
                 href={"tel:" + accountingContact.contact.phone.replace(/\s/g, "")}
               >
@@ -53,8 +57,7 @@ export default async function ContactPage({ searchParams }: ContactProps) {
             aria-labelledby="enquiry-heading"
           >
             <p className="eyebrow">Email enquiry</p>
-            <h2 id="enquiry-heading">{accountingCopy.C08.form_heading}</h2>
-            <BookingLink />
+            <EnquiryHeading />
             <AccountingContactForm initialService={service} initialMarket={market} />
           </section>
         </section>

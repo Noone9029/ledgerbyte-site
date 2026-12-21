@@ -1,4 +1,5 @@
 "use client";
+import { introCallHref, introCallLabel } from "@/content";
 import { useEnquirySubmission } from "./use-enquiry-submission";
 import arabicDrafts from "@/content/seo-drafts/contact-ar-ui.json";
 import { enquiryDimensions, enquiryMarket, financeEnquiryChoices, selectedCampaign, selectedOffer, serviceEmailHref, serviceWhatsAppHref } from "@/lib/enquiry-options";
@@ -136,6 +137,7 @@ export function AccountingContactForm({
             role={status === "error" ? "alert" : "status"}
           >
             <p>{feedback}</p>
+            {status === "success" && !ar && <a className="button button-amber" href={introCallHref} target="_blank" rel="noreferrer">{introCallLabel} ↗</a>}
             {status === "error" && <div className="hero-actions">
               <a className="text-link" href={serviceEmailHref(fallbackService, selection?.market)}>info@ledgerbyte.io</a>
               <a className="text-link" href={serviceWhatsAppHref(fallbackService, selection?.market)} target="_blank" rel="noreferrer">WhatsApp ↗</a>

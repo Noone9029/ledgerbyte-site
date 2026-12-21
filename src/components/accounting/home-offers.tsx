@@ -20,7 +20,7 @@ export function HomeOffers({ home = false }: { home?: boolean }) {
               <div className={styles.offerActions}>
                 {offer.id === cfo.id ? <>
                   <BookingLink label={offer.cta} />
-                  <Link className="text-link" href={offer.href}>See what&apos;s included <ArrowUpRight aria-hidden="true" /></Link>
+                  <Link className="text-link" href={`${offer.href}#sample-report`}>See a sample monthly report <ArrowUpRight aria-hidden="true" /></Link>
                 </> : <Link className="button button-amber" href={offer.href}>{offer.cta} <ArrowUpRight aria-hidden="true" /></Link>}
               </div>
             </section>

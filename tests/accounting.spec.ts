@@ -537,8 +537,9 @@ test("the supplied founder portrait and team credentials follow visitors from th
   await page.goto("/");
   await expect(page.locator('[data-home-section="founder"] img')).toHaveAttribute("src", portrait);
   await page.goto("/about/team/haider-ali");
-  await expect(page.locator("main")).toContainText("He spent eight years as CFO");
-  await expect(page.locator("main").getByRole("link", { name: "Book a 15-minute call" })).toBeVisible();
+  await expect(page.locator("main")).toContainText("He spent seven years in finance leadership roles");
+  await expect(page.locator("main")).toContainText("over 12 years");
+  await expect(page.locator("main").getByRole("link", { name: "Book a 15-minute call" })).toHaveCount(2);
   await expect(page.locator(".expert-profile-image img")).toHaveAttribute("src", portrait);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", portrait);
 

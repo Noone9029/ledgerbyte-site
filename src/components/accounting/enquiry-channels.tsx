@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { serviceEmailHref, serviceWhatsAppHref } from "@/lib/enquiry-options";
-import { accountingContact } from "@/content/accounting";
+import { projectOfferFor } from "@/content/project-offers";
+import { accountingContact, accountingCopy } from "@/content/accounting";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
 const ServiceContext = createContext<{
@@ -22,6 +23,17 @@ export function EnquiryChannels({ initialService, initialMarket, children }: {
 
 export function useEnquiryService() {
   return useContext(ServiceContext);
+}
+
+export function EnquiryHeading() {
+  const selection = useEnquiryService();
+  const offer = projectOfferFor(selection?.service ?? "");
+  const headings = {
+    "part-time-cfo": "Ask about a part-time CFO",
+    "year-end-close-2027-budget": "Get your year-end sorted",
+    "uae-e-invoicing-readiness": "Request your readiness check",
+  };
+  return <h2 id="enquiry-heading">{offer ? headings[offer.id] : accountingCopy.C08.form_heading}</h2>;
 }
 
 export function EnquiryWhatsApp({ floating = false }: { floating?: boolean }) {

@@ -131,7 +131,7 @@ test("returning twice keeps a category card open under a stationary pointer", as
   const result = card.getByRole("link", { name: /^Explore/ });
   await result.click();
   for (let visit = 0; visit < 2; visit++) {
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("part-time CFO");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Part-time CFO services in Dubai and the UAE");
     await page.goBack();
     await expect(category).toHaveValue("Reporting & Advisory");
     await expect(card).toHaveAttribute("open", "");

@@ -67,7 +67,6 @@ test("each worked example loads its own illustration at the example section", as
     ["/finance/services/financial-reporting-mis", "section-5", "margin-erosion"],
     ["/finance/services/budgeting-forecasting", "section-5", "forecast-sensitivity"],
     ["/finance/services/payroll-wps-management", "section-6", "payroll-variance"],
-    ["/finance/services/fractional-cfo-advisory", "section-4", "hiring-break-even"],
     ["/finance/services/tax-vat-compliance", "section-5", "tax-adjustment"],
   ];
   for (const [path, anchor, artwork] of examples) {
@@ -81,7 +80,7 @@ test("each worked example loads its own illustration at the example section", as
 
 test("project offers lead the homepage and pass safe IDs to the form", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText("A part-time CFO for growing UAE businesses");
+  await expect(page.locator("h1")).toHaveText("A part-time CFO for UAE project businesses");
   await expect(page.locator("main")).not.toContainText(/AED 750|15 team hours/);
   await expect(page.locator('a[href*="trustpilot.com"]')).toHaveCount(1);
   await expect(page.locator("#offers h3")).toHaveCount(3);
@@ -663,4 +662,34 @@ test("online callback and WhatsApp requests require the correct number and disca
   await expect(form.getByRole("status")).toBeVisible();
   expect(messages[2]).not.toContain("202 555");
   expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("202 555");
+});
+
+test("CFO terms, sample and events actions agree across the booking journey", async ({ page }) => {
+  const cfo = "/finance/services/fractional-cfo-advisory";
+  const events = "/cfo-for-events-companies";
+  await page.goto(cfo);
+  const main = page.locator("main");
+  await expect(main.locator("h1")).toHaveText("Part-time CFO services in Dubai and the UAE");
+  for (const term of [
+    "A 30-minute call every week",
+    "WhatsApp support for quick questions between calls",
+    "A cash forecast updated once a month",
+    "Weekly cash forecast updates",
+  ]) await expect(main).toContainText(term);
+  const sample = main.getByRole("link", { name: "See a sample monthly report" }).first();
+  await expect(sample).toBeVisible();
+  await sample.click();
+  await expect(page.locator("#sample-report")).toBeInViewport();
+  const report = page.locator("section").filter({ has: page.locator("#sample-report") }).last();
+  await expect(report).toContainText("Fictional company and figures");
+  await expect(report).toContainText("Week 4 would still close at AED 90,000.");
+  await expect(report.locator("table")).toHaveCount(3);
+  await main.locator(`a[href="${events}"]`).first().click();
+  await expect(page).toHaveURL(/\/cfo-for-events-companies$/);
+  await expect(main.locator("h1")).toHaveText("A part-time CFO for UAE events and exhibition companies");
+  const actions = main.locator('[data-analytics-offer="cfo-for-events-companies"]').first();
+  await expect(actions.locator('a[href*="wa.me"]').first()).toHaveAttribute("href", /events%20and%20exhibitions/);
+  await expect(actions.locator('a[href*="calendar.app.google"]').first()).toBeVisible();
+  await page.goto("/contact?service=part-time-cfo#enquiry-heading");
+  await expect(page.locator("#enquiry-heading")).toHaveText("Ask about a part-time CFO");
 });

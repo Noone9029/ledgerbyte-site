@@ -263,7 +263,8 @@
     "insights": "/insights",
     "build-your-finance-department": "/build-your-finance-department",
     "year-end-close-2027-budget": "/year-end-close-2027-budget",
-    "uae-e-invoicing-readiness": "/uae-e-invoicing-readiness"
+    "uae-e-invoicing-readiness": "/uae-e-invoicing-readiness",
+    "cfo-for-events-companies": "/cfo-for-events-companies"
   },
   "pages": {
     "services/accounting-bookkeeping": {
@@ -1149,65 +1150,100 @@
       ]
     },
     "services/fractional-cfo": {
-      "title": "Part-Time CFO Services in the UAE | LedgerByte",
-      "description": "Fractional CFO support for Dubai and other UAE businesses, delivered from Sharjah. Review cash flow, budgets and funding decisions with an agreed action plan.",
+      "title": "Part-Time CFO Services in Dubai and the UAE | LedgerByte",
+      "description": "A part-time CFO for UAE project businesses, from AED 5,250 a month before tax. Monthly results, project margins, a cash forecast and weekly calls.",
       "path": "/finance/services/fractional-cfo-advisory",
-      "heading": "A part-time CFO for growing UAE businesses",
+      "heading": "Part-time CFO services in Dubai and the UAE",
       "intro": "Get a clear view of your cash, project margins and next decisions every month. We work alongside your current accountant.",
       "cta": "Book a 15-minute call",
       "cardStrapline": "Part-time CFO",
       "sections": [
         {
-          "heading": "When this service fits",
+          "heading": "What is a part-time CFO?",
           "paragraphs": [
-            "The bookkeeping is being done, but nobody is connecting the numbers to the next business decision. You may be considering a hire, revising prices, opening another location or deciding where to focus limited cash. This service can complement an internal accountant or existing finance team rather than replacing every finance role."
+            "A part-time CFO is a senior finance lead who works with your business for part of each month. They track cash and margins, build forecasts and help you make decisions. Some people call this a fractional CFO or a virtual CFO."
           ],
           "bullets": []
         },
         {
-          "heading": "What a recurring engagement can cover",
+          "heading": "Who this is for",
+          "paragraphs": [
+            "This is for UAE companies that run on projects, such as [events, exhibitions](/cfo-for-events-companies), fit-out and contracting. You may be paying suppliers before clients pay you, or finding out too late that a project lost money. We work alongside your current accountant. We're based in Sharjah and work with companies in Dubai and across the UAE."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "What you get each month",
           "paragraphs": [],
           "bullets": [
-            "Review performance, cash, budget movements and the quality of the reporting pack.",
-            "Analyze the financial implications of management's proposed business choices.",
-            "Coordinate the budget and forecast rhythm with the people supplying inputs.",
-            "Identify finance-process priorities, reporting gaps and ownership of follow-up.",
-            "Maintain a decision log and action list for the next management review."
+            "Monthly results",
+            "A cash forecast",
+            "Margins for each project",
+            "A weekly call with a senior finance lead, plus WhatsApp for quick questions",
+            "A short action list showing who does what"
           ]
         },
         {
-          "heading": "What you receive",
+          "heading": "What's included from AED 5,250 a month",
           "paragraphs": [
-            "An agreed finance review agenda, decision-support analysis and an action list with owners. For a specific decision, the analysis should show the assumptions, expected financial effect, relevant risks and information still needed. Meeting frequency, preparation work and access to management are defined in the engagement."
+            "Each week, we discuss upcoming payments, outstanding collections, project changes and decisions that need your attention."
           ],
+          "bullets": [
+            "One company",
+            "Up to five active projects",
+            "A 30-minute call every week",
+            "WhatsApp support for quick questions between calls",
+            "A cash forecast updated once a month",
+            "Your existing accountant keeps doing the bookkeeping"
+          ]
+        },
+        {
+          "heading": "What increases the fee",
+          "paragraphs": [],
+          "bullets": [],
+          "blocks": [
+            [
+              "More companies or active projects",
+              "Weekly cash forecast updates",
+              "Bookkeeping, or catching up on earlier months",
+              "Support for bank or investor discussions",
+              "Additional financial analysis, scenarios or reports outside the agreed monthly scope."
+            ],
+            "We agree the final scope and fee before work starts."
+          ]
+        },
+        {
+          "heading": "A sample monthly report",
+          "paragraphs": [],
           "bullets": []
         },
         {
-          "heading": "An example: evaluating a new hire",
-          "paragraphs": [
-            "Illustrative example: management is considering a role costing AED 15,000 a month in total. If the additional work produces a 50% contribution margin, AED 30,000 of additional monthly revenue would cover that cost in a simplified contribution model. The decision still needs to consider recruitment and setup costs, the time needed to reach that revenue, collection delays and existing spare capacity. The calculation is a starting point for the discussion, not a promise of growth or a hiring recommendation.",
-            "[A driver-based example](/finance/services/budgeting-forecasting#worked-example)"
-          ],
-          "bullets": []
-        },
-        {
-          "heading": "How this differs from other finance support",
-          "paragraphs": [
-            "Bookkeeping maintains the records. Management reporting explains the results. A fractional controller oversees operational finance, close quality and controls. Full finance department outsourcing coordinates agreed recurring execution. A fractional CFO engagement uses those foundations to help leadership assess options, prepare for financing discussions and set finance priorities. If the records are not ready, the first priority may be improving the close rather than adding more strategic analysis to unreliable numbers."
-          ],
+          "heading": "Accountant, part-time CFO or full-time CFO?",
+          "paragraphs": [],
           "bullets": []
         },
         {
           "heading": "Fundraising financial preparation and investor readiness",
           "paragraphs": [
-            "Where separately agreed, the work can prepare the financial side of a funding discussion: review the historical management accounts, connect the forecast to cash requirements, explain unit economics and assemble a consistent board or investor reporting pack. The deliverable is a financial narrative supported by records, assumptions and reconciliations, with unanswered questions identified before external review.",
-            "Data-room and financial due-diligence support can organize requested financial schedules, trace figures back to the accounts and coordinate responses to an investor or buyer's financial questions. The engagement defines the documents in scope, access permissions, disclosure approvals and responsibility for each answer. Company information is shared only under the client's agreed authorization, and separate advisers handle legal, tax, valuation or assurance opinions as required.",
+            "Where separately agreed, we review your accounts, connect the forecast to cash requirements and prepare an investor reporting pack.",
             "This is financial preparation and management-side support, not broking, securities placement, investment advice, an independent due-diligence opinion or a promise of capital. No investor introductions, transaction outcome or valuation is guaranteed."
           ],
           "bullets": []
         }
       ],
       "faqs": [
+        {
+          "question": "How much does a part-time CFO cost in the UAE?",
+          "answer": "LedgerByte starts from AED 5,250 a month, before tax. We agree the final scope and fee before work starts."
+        },
+        {
+          "question": "Do I have to sign a long contract?",
+          "answer": "No. You can start with a one-off job and decide about monthly support afterwards."
+        },
+        {
+          "question": "I already have an accountant. Do I still need this?",
+          "answer": "Your accountant records what has happened. We help you plan what happens next, and we can work with the accountant you have."
+        },
         {
           "question": "Do we need an internal finance team first?",
           "answer": "Not necessarily, but someone must own the records, transaction processing and routine follow-up. We assess those responsibilities at the outset. The advisory scope should not quietly assume that missing bookkeeping or payroll work will happen elsewhere."
@@ -2428,10 +2464,10 @@
       ]
     },
     "home": {
-      "title": "Part-time CFO for growing UAE businesses | LedgerByte",
-      "description": "Know your cash, your margins and what's coming next. Part-time CFO support, year-end close and e-invoicing help for UAE companies.",
+      "title": "Part-time CFO for UAE project businesses | LedgerByte",
+      "description": "Know your cash, your project margins and what's coming next. Part-time CFO support, year-end close and e-invoicing help for UAE companies.",
       "path": "/",
-      "heading": "A part-time CFO for growing UAE businesses",
+      "heading": "A part-time CFO for UAE project businesses",
       "intro": "Know how much cash you have, which projects make money and what's coming next. You get senior finance support every month without hiring a full-time CFO.",
       "cta": "Book a 15-minute call",
       "sections": [],
@@ -2450,7 +2486,7 @@
         }
       ],
       "related": [],
-      "closing_heading": "Start 2027 knowing your numbers",
+      "closing_heading": "Know your numbers in 2027",
       "section_order": [
         "Hero",
         "Does this sound familiar?",
@@ -2545,11 +2581,11 @@
       ]
     },
     "about": {
-      "title": "About Our Accounting, Tax & Advisory Team | LedgerByte",
-      "description": "Founded in 2025 by Haider Ali, LedgerByte is a Sharjah-based team providing bookkeeping, reporting, tax and CFO support for growing businesses.",
+      "title": "The team behind your numbers | LedgerByte",
+      "description": "LedgerByte gives UAE project businesses a part-time CFO and the finance team behind it. We also handle bookkeeping, VAT and corporate tax.",
       "path": "/about",
-      "heading": "A team behind the records, reports and next decision.",
-      "intro": "LedgerByte brings accounting, reporting and finance advisory into a connected service for startups and SMEs. The work begins with the records and leads to the questions management needs to answer.",
+      "heading": "The team behind your numbers",
+      "intro": "LedgerByte gives UAE project businesses a part-time CFO and the finance team behind it. We also handle bookkeeping, VAT and corporate tax.",
       "cta": "Discuss your finance needs",
       "cardStrapline": "",
       "sections": [
@@ -2588,6 +2624,13 @@
           "paragraphs": [
             "External statutory audit is performed by an appropriately licensed independent local audit firm separately appointed by the client. LedgerByte prepares records and coordinates the audit process; the independent firm determines and issues its opinion. Internal audit is a separate review of agreed processes and controls, with conflicts and objectivity assessed before acceptance.",
             "The Saudi pages describe formation preparation, VAT and [ZATCA filing support](/finance/services/zatca-filing) without claiming a Saudi office, professional licence or authority accreditation. The engagement must confirm any local specialist, representation or regulated requirement before work begins."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Where our experience comes from",
+          "paragraphs": [
+            "Across LedgerByte's client work and Haider's earlier finance roles, our experience covers [events and exhibitions](/cfo-for-events-companies), professional services, research, restaurants, fashion, security services, insurance and trading."
           ],
           "bullets": []
         }
@@ -4577,8 +4620,8 @@
       ]
     },
     "year-end-close-2027-budget": {
-      "title": "Year-End Close and 2027 Budget | LedgerByte",
-      "description": "Close your December accounts and start 2027 with a 12-month budget and cash forecast. From AED 2,500 before tax.",
+      "title": "Year-End Close and 2027 Budget in the UAE | LedgerByte",
+      "description": "December accounts closed and a 12-month budget, 3 to 5 working days after we receive complete records. From AED 2,500 before tax.",
       "path": "/year-end-close-2027-budget",
       "heading": "Close 2026 and plan 2027",
       "intro": "We close your December accounts, list anything still open and build a 12-month budget with a cash forecast.",
@@ -4602,18 +4645,57 @@
             "catching up on earlier months, tax returns and audits are quoted separately."
           ],
           "bullets": []
+        },
+        {
+          "heading": "How long it takes",
+          "paragraphs": [
+            "3 to 5 working days after receiving complete records."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "What we need from you",
+          "paragraphs": [],
+          "bullets": [
+            "Access to your accounting system or your latest trial balance",
+            "Bank and card statements up to 31 December",
+            "Sales and purchase invoices",
+            "Payroll summaries and loan schedules, if you have them"
+          ]
+        },
+        {
+          "heading": "What can increase the price or the time",
+          "paragraphs": [],
+          "bullets": [
+            "More than one company or several bank accounts",
+            "Missing records or opening balances that don't match",
+            "Earlier months that still need to be completed"
+          ]
         }
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "question": "Can you work with my current accountant?",
+          "answer": "Yes. We can use the records they already keep."
+        },
+        {
+          "question": "When is the corporate tax return due for a December 2026 year-end?",
+          "answer": "The standard deadline under [Article 53 of the Corporate Tax Law](https://tax.gov.ae/Datafolder/Files/Legislation/Corporate%20Tax/CT%20law%20final/Federal%20Decree-Law%20No.%2047%20of%202022%20-%20For%20publishing.pdf#page=55) is nine months after the tax period ends. For a period ending 31 December 2026, that is 30 September 2027. Confirm your own period and deadline in your FTA account."
+        },
+        {
+          "question": "Does the price include the tax return?",
+          "answer": "No. Tax returns, audits and catching up on earlier months are quoted separately."
+        }
+      ],
       "related": []
     },
     "uae-e-invoicing-readiness": {
       "title": "UAE E-Invoicing Readiness Check | LedgerByte",
-      "description": "Find out what your business needs before the UAE e-invoicing deadlines. Fixed-price readiness check for AED 1,500 before tax.",
+      "description": "Find out if UAE e-invoicing applies to you, what's missing and what to do next. AED 1,500 fixed, before tax.",
       "path": "/uae-e-invoicing-readiness",
       "heading": "Get ready for UAE e-invoicing",
       "intro": "We check your company details, invoices and accounting software, then give you a clear action plan.",
-      "cta": "Check if I'm ready",
+      "cta": "Request my readiness check",
       "formService": "UAE E-Invoicing Readiness Check",
       "eyebrow": "E-invoicing readiness",
       "sections": [
@@ -4622,13 +4704,8 @@
           "paragraphs": [],
           "bullets": [],
           "blocks": [
-            [
-              "Revenue of AED 50 million or more: you must start using the system from 1 January 2027.",
-              "Revenue below AED 50 million: appoint an accredited provider by 31 March 2027 and start using the system from 1 July 2027.",
-              "For businesses with revenue of AED 50 million or more, the deadline to appoint an accredited provider was 30 October 2026."
-            ],
             "Some businesses and transactions are excluded. We'll check whether the rules apply to you.",
-            "[Source checked 21 December 2026](https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/) · [Ministerial Decision No. 66 of 2026](https://mof.gov.ae/wp-content/uploads/2026/05/Ministerial-Resolution-No.-66-of-2026-Amending-Certain-Provisions-of-Ministerial-Resolution-No.-244-of-2025-Regarding-the-Implementation-of-the-Electronic-Invoicing-System-En-20260514.pdf)"
+            "[Ministry timeline for revenue below AED 50 million](https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/) · [Ministerial Decision No. 66 of 2026](https://mof.gov.ae/wp-content/uploads/2026/05/Ministerial-Resolution-No.-66-of-2026-Amending-Certain-Provisions-of-Ministerial-Resolution-No.-244-of-2025-Regarding-the-Implementation-of-the-Electronic-Invoicing-System-En-20260514.pdf)"
           ]
         },
         {
@@ -4656,8 +4733,95 @@
           "bullets": []
         }
       ],
-      "faqs": [],
+      "faqs": [
+        {
+          "question": "Is a PDF invoice an e-invoice?",
+          "answer": "No. The UAE system uses structured data sent through an accredited provider. A PDF sent by email isn't enough."
+        },
+        {
+          "question": "Can LedgerByte be my accredited provider?",
+          "answer": "No. We prepare your business and help you see what's missing. An accredited provider runs the system."
+        },
+        {
+          "question": "What do I get for AED 1,500?",
+          "answer": "A written list of gaps and a step-by-step action plan. The price is before tax. Provider fees, software and system setup are separate."
+        }
+      ],
       "related": []
+    },
+    "cfo-for-events-companies": {
+      "path": "/cfo-for-events-companies",
+      "heading": "A part-time CFO for UAE events and exhibition companies",
+      "intro": "You pay venues, suppliers and crew before the client pays you. We show you the margin on each event and when cash will run short, while there's still time to act.",
+      "cta": "Book a 15-minute call",
+      "eyebrow": "Events and exhibitions",
+      "sections": [
+        {
+          "heading": "Led by someone who has done the job",
+          "paragraphs": [
+            "Haider Ali spent seven years in finance leadership roles at an events group across the UAE and Saudi Arabia, progressing from Finance Manager to Group CFO. Today, he also serves as CFO of CAB Sports."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Where events companies lose money",
+          "paragraphs": [],
+          "bullets": [
+            "Supplier deposits go out before client money comes in.",
+            "Late changes are agreed on site but never invoiced.",
+            "Crew, transport and overtime costs arrive after the final invoice.",
+            "One bank balance covers several events, so a busy month can hide a losing job."
+          ]
+        },
+        {
+          "heading": "What we do each month",
+          "paragraphs": [],
+          "bullets": [
+            "Show the price, cost and margin of each event",
+            "Compare planned costs with actual costs",
+            "A cash forecast showing expected payments and collections week by week, updated monthly.",
+            "List changes you haven't billed and invoices clients haven't paid",
+            "Go through it with you on a weekly call, with WhatsApp for quick questions"
+          ]
+        },
+        {
+          "heading": "An example",
+          "paragraphs": [
+            "Fictional figures",
+            "A corporate event is sold for AED 200,000 with planned costs of AED 150,000. Late changes add AED 18,000 that nobody bills. The margin falls from 25% to 16%. A weekly call brings it up in time to invoice the changes or price the next event properly.",
+            "[See a sample monthly report](/finance/services/fractional-cfo-advisory#sample-report)"
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "Five questions before you sign the next event",
+          "paragraphs": [],
+          "bullets": [
+            "Does the client's deposit cover the supplier payments due before the event?",
+            "Who prices and approves late changes?",
+            "Are crew, transport and overtime in the budget?",
+            "When is the final payment due, and what could delay it?",
+            "What margin is left if costs rise by 10%?"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is a client deposit profit?",
+          "answer": "No. It is money received for work you still have to do. Keep it separate from profit until the work is delivered."
+        },
+        {
+          "question": "Can you work with our accountant?",
+          "answer": "Yes. They keep recording the transactions. We use those records to show event margins and plan cash."
+        },
+        {
+          "question": "How much does it cost?",
+          "answer": "From AED 5,250 a month, before tax. We agree the final scope and fee before work starts."
+        }
+      ],
+      "related": [],
+      "title": "CFO for UAE Events and Exhibition Companies | LedgerByte",
+      "description": "See which events make money and when cash will run short. Part-time CFO support from a team led by an experienced events-group CFO."
     }
   },
   "replacements": {
@@ -4696,9 +4860,9 @@
       ]
     },
     "C08": {
-      "heading": "Let’s talk accounting, tax & finance.",
-      "intro": "Tell us about your accounting, tax, audit, company formation or finance leadership needs.",
-      "form_heading": "Discuss your requirements.",
+      "heading": "Tell us what's worrying you",
+      "intro": "Cash, project margins, late reports or year-end. Tell us what's going on and we'll tell you honestly whether we can help.",
+      "form_heading": "Tell us what you need",
       "required_fields": [
         "Name",
         "Email",

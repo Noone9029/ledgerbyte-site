@@ -58,9 +58,15 @@ test("mobile primary actions leave the WhatsApp hit target clear", async ({ page
     ]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
+      await page.locator(selector).first().evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
       const button = (await page.locator("a.floating-whatsapp").boundingBox())!;
       const action = (await page.locator(selector).first().boundingBox())!;
-      expect(action.x + action.width, path).toBeLessThan(button.x);
+      expect(action.x + action.width < button.x || action.y > button.y + button.height, path).toBe(true);
+      for (const control of [".mobile-booking", ".accounting-mobile-nav > summary"]) {
+        const rect = (await page.locator(control).boundingBox())!;
+        expect(rect.x + rect.width, path).toBeLessThan(button.x);
+        expect(rect.height).toBeGreaterThanOrEqual(44);
+      }
     }
   }
 });
@@ -112,7 +118,10 @@ test("Markets links, singular results and mobile form sizing are correct", async
       .locator('[name="fullName"]')
       .evaluate((e) => parseFloat(getComputedStyle(e).fontSize)),
   ).toBeGreaterThanOrEqual(16);
-  const target = await page.locator(".theme-toggle").boundingBox();
+  if (await page.locator(".mobile-booking").isVisible()) {
+    await page.getByLabel("Navigation menu").click();
+  }
+  const target = await page.locator(".theme-toggle:visible").boundingBox();
   expect(target?.width).toBeGreaterThanOrEqual(44);
   expect(target?.height).toBeGreaterThanOrEqual(44);
 });
@@ -246,6 +255,7 @@ test("accepted enquiries cannot be resent unchanged", async ({ page }) => {
   await expect(
     page.locator('.accounting-contact-form [role="status"]'),
   ).toContainText("accepted for email delivery");
+  await expect(page.locator(".accounting-contact-form [role=status] a")).toHaveAttribute("href", /^https:\/\/calendar\.app\.google\//);
   await expect(send).toBeDisabled();
   await page.getByLabel("Business location").focus();
   await expect(send).toBeDisabled();
@@ -299,7 +309,10 @@ test("keyboard theme changes skip view and icon transitions", async ({
     });
   });
   await page.goto("/");
-  const theme = page.locator(".theme-toggle");
+  if (await page.locator(".mobile-booking").isVisible()) {
+    await page.getByLabel("Navigation menu").click();
+  }
+  const theme = page.locator(".theme-toggle:visible");
   await theme.focus();
   await page.keyboard.press("Enter");
   await expect(theme).toHaveAttribute("data-activation", "keyboard");

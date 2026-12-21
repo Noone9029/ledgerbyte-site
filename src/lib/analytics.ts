@@ -3,7 +3,7 @@ import serviceIdentifiers from "@/content/service-identifiers.json";
 
 export const CONSENT_COOKIE = "ledgerbyte-analytics-consent";
 export type Consent = "granted" | "denied" | null;
-export type LedgerByteAnalyticsEvent = "ai_referral_session" | "booking_click" | "contact_email" | "contact_form_start" | "contact_phone" | "contact_whatsapp" | "generate_lead" | "service_cta_click";
+export type LedgerByteAnalyticsEvent = "ai_referral_session" | "booking_click" | "contact_email" | "contact_form_failed" | "contact_form_start" | "contact_phone" | "contact_whatsapp" | "generate_lead" | "service_cta_click";
 type Parameters = Record<string, string | number | boolean | undefined>;
 let runtime: { enabled: boolean; paths: readonly string[] } = { enabled: false, paths: [] };
 
@@ -51,7 +51,7 @@ export function classifyAiReferrer(referrer: string, search = "") {
   } catch { return null; }
 }
 function allowedOffer(value: unknown): value is string {
-  return typeof value === "string" && ["part-time-cfo", "year-end-close-2027-budget", "uae-e-invoicing-readiness", "uae-bank-cleanup", "us-cpa-support"].includes(value);
+  return typeof value === "string" && ["cfo-for-events-companies", "part-time-cfo", "year-end-close-2027-budget", "uae-e-invoicing-readiness", "uae-bank-cleanup", "us-cpa-support"].includes(value);
 }
 
 export function safePageDimensions(path: string) {

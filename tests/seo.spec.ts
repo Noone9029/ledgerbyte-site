@@ -127,7 +127,7 @@ test("sitemap, permanent redirects and footer cover the current service routes",
   }, xml);
   const urls = entries.map((entry) => entry.url);
   const updates = {
-    "2026-12-21": ["/", "/finance/services/fractional-cfo-advisory", "/year-end-close-2027-budget", "/uae-e-invoicing-readiness"],
+    "2026-12-22": ["/cfo-for-events-companies", "/contact", "/about", "/about/team/haider-ali", "/", "/finance/services/fractional-cfo-advisory", "/year-end-close-2027-budget", "/uae-e-invoicing-readiness"],
     "2026-12-19": [
       "/", "/build-your-finance-department", "/contact", "/finance/services",
       "/finance/services/accounting-bookkeeping", "/finance/services/cash-flow-working-capital",
@@ -224,9 +224,9 @@ test("project services keep their price basis, dates and Ministry source in the 
     await expect(page.locator(".accounting-detail-hero")).toContainText("before tax");
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
   }
-  const dates = page.locator("#section-1");
-  await expect(dates.locator("li")).toContainText(["1 January 2027", "31 March 2027", "was 30 October 2026"]);
-  await expect(dates).toContainText("1 July 2027");
-  await expect(dates.getByRole("link", { name: "Ministerial Decision No. 66 of 2026" }))
+  const dates = page.getByRole("table", { name: /UAE e-invoicing dates/ });
+  await expect(dates.getByRole("row").nth(1)).toContainText(/30 October 2026 \(passed\).*1 January 2027/);
+  await expect(dates.getByRole("row").nth(2)).toContainText(/31 March 2027.*1 July 2027/);
+  await expect(page.getByRole("link", { name: "Ministerial Decision No. 66 of 2026" }))
     .toHaveAttribute("href", /^https:\/\/mof\.gov\.ae\/.+\.pdf$/);
 });
