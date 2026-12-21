@@ -91,8 +91,8 @@ test("catalogue searches distinguish monthly bookkeeping from one-off VAT filing
   await expect(results.locator("h3 a")).toHaveAttribute("href", "/finance/services/corporate-tax-filing");
 });
 
-test("plain-language searches survive a return from a selected service", async ({ page }) => {
-  for (const path of ["/", "/finance/services"]) {
+for (const path of ["/", "/finance/services"]) {
+  test(`plain-language searches via ${path} survive a return from a selected service`, async ({ page }) => {
     await page.goto(path);
     if (path === "/") await page.locator("#offers a[href='/finance/services']").click();
     const search = page.getByRole("searchbox");
@@ -119,8 +119,8 @@ test("plain-language searches survive a return from a selected service", async (
     await expect(result).toBeFocused();
     await expect.poll(async () => Math.abs((await result.boundingBox())!.y - top)).toBeLessThan(3);
     expect(new URL(page.url()).search).toBe("");
-  }
-});
+  });
+}
 
 test("returning twice keeps a category card open under a stationary pointer", async ({ page }) => {
   await page.goto("/finance/services");

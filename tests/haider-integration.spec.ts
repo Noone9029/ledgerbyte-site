@@ -58,7 +58,6 @@ test("sample workpapers download the records displayed on each service", async (
 
 test("each worked example loads its own illustration at the example section", async ({ page }) => {
   const examples = [
-    ["/", "worked-example", "receipt-matching"],
     ["/insights/profit-and-cash", "section-6", "delayed-collection"],
     ["/insights/month-end-close", "section-6", "insurance-prepayment"],
     ["/insights/vat-records", "section-4", "vat-reconciliation"],
@@ -86,6 +85,12 @@ test("project offers lead the homepage and pass safe IDs to the form", async ({ 
   await expect(page.locator("main")).not.toContainText(/AED 750|15 team hours/);
   await expect(page.locator('a[href*="trustpilot.com"]')).toHaveCount(1);
   await expect(page.locator("#offers h3")).toHaveCount(3);
+  for (const section of ["hero", "founder"]) {
+    const image = page.locator(`[data-home-section="${section}"] img`);
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
   for (const [slug, name] of [
     ["year-end-close-2027-budget", "Year-End Close & 2027 Budget"],
     ["uae-e-invoicing-readiness", "UAE E-Invoicing Readiness Check"],
