@@ -125,7 +125,7 @@ export default async function TeamProfilePage({
             <div className="expert-profile-copy">
               <p className="eyebrow hero-reveal">{member.credentials}</p>
               <h1 className="hero-reveal">{member.name}</h1>
-              <span className="hero-reveal">{slug === "haider-ali" && "Founder & "}{member.role}</span>
+              <span className="hero-reveal">{member.role}</span>
               <p className="hero-reveal">
                 {member.description}
                 {slug === "haider-ali" && (
@@ -134,6 +134,8 @@ export default async function TeamProfilePage({
                     <a className="text-link" href="https://www.linkedin.com/in/haideralich/" target="_blank" rel="noreferrer">
                       Haider on LinkedIn <ArrowUpRight aria-hidden="true" />
                     </a>
+                    <br />
+                    <Link className="text-link" href="/cfo-for-events-companies">CFO for events companies <ArrowUpRight aria-hidden="true" /></Link>
                   </>
                 )}
               </p>
@@ -163,12 +165,18 @@ export default async function TeamProfilePage({
             </section>
           ) : null}
 
-          <ConsultationCta
+          {slug === "haider-ali" ? (
+            <section className="accounting-closing accounting-wrap">
+              <h2>Part-time CFO</h2>
+              <p>From AED 5,250 a month before tax</p>
+              <BookingLink offerId="part-time-cfo" />
+            </section>
+          ) : <ConsultationCta
             title={scope?.title ?? accountingPages["how-we-work"].heading}
             description={scope?.output ?? homeUpdate.process[0].text}
             buttonLabel={scope ? "Discuss this service" : "See how we work"}
             href={scope ? catalogueWhatsAppHref(scope.slug) : "/how-we-work"}
-          />
+          />}
         </PageMotion>
       </main>
     </>

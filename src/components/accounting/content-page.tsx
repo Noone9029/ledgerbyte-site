@@ -1,4 +1,5 @@
-import { cfo, projectOffers } from "@/content/project-offers";
+import { cfo, eventsPage, projectOffers } from "@/content/project-offers";
+import { FinanceComparison, InvoicingDates, MonthlyReport } from "./decision-tables";
 import { ProjectActions } from "./project-actions";
 import { Fragment } from "react";
 import Image from "next/image";
@@ -7,6 +8,7 @@ import { bookkeepingMonthlyMinimum } from "@/content/finance-pricing";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { StructuredData } from "@/components/structured-data";
 import {
+  accountingContact,
   accountingPages,
   contentPath,
   marketNames,
@@ -111,7 +113,7 @@ export function Faqs({ items, heading = "Questions, answered." }: { items: Accou
   );
 }
 export function TeamGrid({ locale = "en", compact = false }: { locale?: "en" | "ar"; compact?: boolean }) {
-  const roles: Record<string, string> = { "Managing Partner": "الشريك الإداري", "CTO": "المدير التقني", "Financial Controller": "المراقب المالي", "Fractional Controller": "المراقب المالي الجزئي", "Customer Success Manager": "مديرة نجاح العملاء" };
+  const roles: Record<string, string> = { "Founder and Managing Partner": "الشريك الإداري", "CTO": "المدير التقني", "Financial Controller": "المراقب المالي", "Fractional Controller": "المراقب المالي الجزئي", "Customer Success Manager": "مديرة نجاح العملاء" };
   return (
     <div className={compact ? "accounting-team-grid accounting-team-roster" : "accounting-team-grid"}>
       {(compact ? homeTeam : team).map((person) => (
@@ -161,7 +163,8 @@ function ExampleIllustrationLink({ pageKey, href, label }: { pageKey: string; hr
 
 export function ContentPage({ pageKey }: { pageKey: string }) {
   const page = accountingPages[pageKey];
-  const project = projectOffers.find(offer => offer.href === page.path);
+  const events = page.path === eventsPage.href;
+  const project = events ? cfo : projectOffers.find(offer => offer.href === page.path);
   const articles = relatedInsights.filter((article) => article.pages.includes(pageKey));
   const sample = serviceSamples[pageKey];
   const example = guideExamples[pageKey];
@@ -187,7 +190,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
         ? "Insights"
         : "Accounting. Tax. Advisory.");
   const enquiry = <EnquiryLink label={page.cta} service={context} market={enquiryLocation} form={Boolean(page.formService)} />;
-  const secondaryAction = service && introCallServices.has(service.slug) ? (
+  const secondaryAction = (service && introCallServices.has(service.slug)) || ["uae-vat", "services/corporate-tax-filing", "about", "how-we-work"].includes(pageKey) ? (
     <a className="text-link" href={introCallHref} target="_blank" rel="noreferrer">
       {introCallLabel} <ArrowUpRight aria-hidden="true" />
     </a>
@@ -197,17 +200,17 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
     </Link>
   ) : null;
   const dimensions = enquiryDimensions(context ?? "", market ?? "");
-  const serviceName = project?.name ?? service?.title ?? filingOffer?.name;
+  const serviceName = events ? page.heading : project?.name ?? service?.title ?? filingOffer?.name;
   const mainEntity = serviceName ? absoluteUrl(page.path) + "#service"
     : example ? absoluteUrl(page.path) + "#article"
     : pageKey === "about" ? ORGANIZATION_ID : undefined;
-  const closingHeading = project?.label ?? page.cardStrapline ?? page.cta;
+  const closingHeading = events ? page.heading : project?.label ?? page.cardStrapline ?? page.cta;
   const breadcrumbs = [{ name: "LedgerByte", path: "/" }];
   if (service || project) breadcrumbs.push({ name: "Services", path: "/finance/services" });
   else if (group === "Insights") breadcrumbs.push({ name: group, path: "/insights" });
   else if (group === "Markets") breadcrumbs.push({ name: group, path: "/regions" });
   breadcrumbs.push({
-    name: project?.label ?? service?.title ?? marketNames[pageKey] ?? page.eyebrow ?? page.title.replace(/\s*\|\s*LedgerByte$/i, ""),
+    name: events ? "Events and exhibitions" : project?.label ?? service?.title ?? marketNames[pageKey] ?? page.eyebrow ?? page.title.replace(/\s*\|\s*LedgerByte$/i, ""),
     path: page.path,
   });
   return (
@@ -250,11 +253,11 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
             dateModified,
             citation: example.url,
           }] : []),
-          ...(page.faqs.length ? [buildFaqSchema(page.faqs)] : []),
+          ...(page.faqs.length && !events && (!project || project === cfo) ? [buildFaqSchema(page.faqs)] : []),
         )}
       />
       <main id="main-content" className="accounting-page" data-guide={example ? "" : undefined}
-        data-analytics-offer={project?.id} data-analytics-service={dimensions.service} data-analytics-market={dimensions.market}>
+        data-analytics-offer={events ? eventsPage.id : project?.id} data-analytics-service={dimensions.service} data-analytics-market={dimensions.market}>
         <nav
           className="accounting-breadcrumb accounting-wrap"
           aria-label="Breadcrumb"
@@ -272,6 +275,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
           <div data-aeo-answer>
             <p className="eyebrow">{page.eyebrow ?? group}</p>
             <h1>{page.heading}</h1>
+            {project === cfo && !events && <p className="project-subheading">Know which projects make money, every month</p>}
             <p className="accounting-lead">{page.intro}</p>
             {pageKey === "services/accounting-bookkeeping" && monthlyOffer && (
               <p>
@@ -286,7 +290,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
             {example && <p className="guide-publisher">By <Link href="/about">{SITE_NAME}</Link></p>}
             {project ? <>
               {project === cfo && <p className="project-price"><strong>{project.terms}</strong></p>}
-              <ProjectActions offer={project} />
+              <ProjectActions offer={project} events={events} sample={project === cfo} />
             </> : secondaryAction ? (
               <div className="hero-actions">
                 {enquiry}
@@ -308,7 +312,7 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
           </div>
           {project ? (
             <aside className="accounting-output">
-              <h2>{project === cfo ? "What you get each month" : project.heading}</h2>
+              <h2>{project === cfo ? "Part-time CFO" : project.heading}</h2>
               <p>{project === cfo ? project.summary.split(". ")[0] + "." : project.terms}</p>
             </aside>
           ) : filingOffer ? (
@@ -428,7 +432,10 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
                 {!hasNumberedSteps && <span className="accounting-section-number">
                   {String(i + 1).padStart(2, "0")}
                 </span>}
-                <h2 id={headingId}>{section.heading}</h2>
+                <h2 id={section.heading === "A sample monthly report" ? "sample-report" : headingId}>{section.heading}</h2>
+                {section.heading === "A sample monthly report" && <MonthlyReport />}
+                {section.heading === "Accountant, part-time CFO or full-time CFO?" && <FinanceComparison />}
+                {pageKey === "uae-e-invoicing-readiness" && i === 0 && <InvoicingDates />}
                 {sample && i === deliverableSection && (
                   filingOffer ? <ServiceSample sample={sample} /> : service && (
                     <div className="accounting-output">
@@ -455,6 +462,8 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
                 )}
                 {(section.blocks ?? [...section.paragraphs, section.bullets]).map((block) =>
                   typeof block === "string" ? <p key={block}><CopyText text={block} /></p>
+                  : events && section.heading === "Five questions before you sign the next event"
+                    ? <ol key={section.heading}>{block.map(question => <li key={question}>{question}</li>)}</ol>
                   : isCashBridge ? <CashBridgeWorksheet key={section.heading} />
                   : pageKey === "services/payroll-wps" && section.heading === "Run the monthly payroll workflow"
                     ? <PayrollHandover key={section.heading} steps={block} />
@@ -505,7 +514,8 @@ export function ContentPage({ pageKey }: { pageKey: string }) {
         <section className="accounting-closing accounting-wrap">
           <p className="eyebrow">Get in touch</p>
           <h2>{closingHeading}</h2>
-          {project ? <ProjectActions offer={project} /> : <EnquiryLink label={closingHeading === page.cta ? "Open enquiry form" : page.cta} service={context} market={enquiryLocation} form={closingHeading === page.cta} />}
+          {project ? <ProjectActions offer={project} events={events} sample={project === cfo} /> : <EnquiryLink label={closingHeading === page.cta ? "Open enquiry form" : page.cta} service={context} market={enquiryLocation} form={closingHeading === page.cta} />}
+          {project === cfo && <p><a className="text-link" href={accountingContact.social.trustpilot} target="_blank" rel="noreferrer">Read our Trustpilot reviews ↗</a></p>}
         </section>
       </main>
     </>

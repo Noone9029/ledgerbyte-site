@@ -1,11 +1,11 @@
 {
   "pages": {
     "/": {
-      "title": "Part-time CFO for growing UAE businesses | LedgerByte",
-      "description": "Know your cash, your margins and what's coming next. Part-time CFO support, year-end close and e-invoicing help for UAE companies.",
+      "title": "Part-time CFO for UAE project businesses | LedgerByte",
+      "description": "Know your cash, your project margins and what's coming next. Part-time CFO support, year-end close and e-invoicing help for UAE companies.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-12-21",
-      "source": "Haider’s CFO-first website brief, 21 December 2026."
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
     },
     "/build-your-finance-department": {
       "title": "Finance Team Cost Estimate | LedgerByte",
@@ -18,29 +18,29 @@
       "title": "Outsourced Accounting & Finance Support for SMEs | LedgerByte",
       "description": "Compare bookkeeping, controller oversight and outsourced finance support. Find the right level of help for your records, reporting and business decisions.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-12-21",
+      "lastModified": "2026-12-22",
       "source": "Haider’s CFO-first website brief, 21 December 2026."
     },
     "/finance/services": {
       "title": "Accounting, Tax & Advisory Service Directory | LedgerByte",
       "description": "Browse accounting, tax and advisory services across finance operations, reporting, UAE tax and formation, audit coordination and Saudi business support.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-12-21",
+      "lastModified": "2026-12-22",
       "source": "Haider’s CFO-first website brief, 21 December 2026."
     },
     "/about": {
-      "title": "About Our Accounting, Tax & Advisory Team | LedgerByte",
-      "description": "Founded in 2025 by Haider Ali, LedgerByte is a Sharjah-based team providing bookkeeping, reporting, tax and CFO support for growing businesses.",
+      "title": "The team behind your numbers | LedgerByte",
+      "description": "LedgerByte gives UAE project businesses a part-time CFO and the finance team behind it. We also handle bookkeeping, VAT and corporate tax.",
       "image": "/team/haider-ali-approved.jpg",
-      "lastModified": "2026-12-17",
-      "source": "Haider November 10 replacement content and portrait supplied in his November 20 website handoff."
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
     },
     "/contact": {
-      "title": "Contact LedgerByte for Accounting & Tax Support",
-      "description": "Contact the Sharjah team about bookkeeping, tax support, financial reporting or a fractional CFO. Discuss your accounting needs by email or WhatsApp.",
+      "title": "Tell us what's worrying you | LedgerByte",
+      "description": "Cash, project margins, late reports or year-end. Tell us what's going on and we'll tell you honestly whether we can help.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-12-21",
-      "source": "Haider’s CFO-first website brief, 21 December 2026."
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
     },
     "/privacy-policy": {
       "title": "Privacy Policy",
@@ -106,17 +106,17 @@
       "source": "Approved finance service page title and description"
     },
     "/finance/services/fractional-cfo-advisory": {
-      "title": "Part-Time CFO Services in the UAE | LedgerByte",
-      "description": "Fractional CFO support for Dubai and other UAE businesses, delivered from Sharjah. Review cash flow, budgets and funding decisions with an agreed action plan.",
+      "title": "Part-Time CFO Services in Dubai and the UAE | LedgerByte",
+      "description": "A part-time CFO for UAE project businesses, from AED 5,250 a month before tax. Monthly results, project margins, a cash forecast and weekly calls.",
       "image": "/art/finance-advisory-editorial-v3.webp",
-      "lastModified": "2026-12-21",
-      "source": "Haider’s CFO-first website brief, 21 December 2026."
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
     },
     "/uae-vat": {
       "title": "UAE VAT Return Filing",
       "description": "LedgerByte prepares your UAE VAT return and files it after you approve the figures and authorize us to submit.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-12-21",
+      "lastModified": "2026-12-22",
       "source": "Haider’s CFO-first website brief, 21 December 2026."
     },
     "/regions/uae": {
@@ -179,14 +179,14 @@
       "title": "How Our Accounting & Advisory Engagements Work | LedgerByte",
       "description": "See how a LedgerByte engagement moves from records assessment and a defined scope to preparation, review, handover and the next finance cycle.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-11-20",
+      "lastModified": "2026-12-22",
       "source": "Haider November 10 replacement content"
     },
     "/finance/services/corporate-tax-filing": {
       "title": "UAE Corporate Tax Return Filing",
       "description": "LedgerByte prepares your UAE corporate tax return and files it after you approve the return and authorize us to submit it.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-12-21",
+      "lastModified": "2026-12-22",
       "source": "Haider’s CFO-first website brief, 21 December 2026."
     },
     "/finance/services/vat-registration": {
@@ -302,11 +302,11 @@
       "source": "Haider November 10 replacement content"
     },
     "/about/team/haider-ali": {
-      "title": "Haider Ali, Managing Partner",
-      "description": "Meet Haider Ali, founder of LedgerByte and CFO of CAB Sports, with over 13 years of financial management experience across Pakistan and the GCC.",
+      "title": "Haider Ali, Founder and Managing Partner",
+      "description": "Meet Haider Ali, founder of LedgerByte and CFO of CAB Sports, with over 12 years of financial management experience across Pakistan and the GCC.",
       "image": "/team/haider-ali-approved.jpg",
-      "lastModified": "2026-12-21",
-      "source": "Archived LedgerByte team biography, approved role in src/content/index.ts and portrait supplied in Haider's November 20 website handoff. Founder title and LinkedIn link from Design V2 (PR #2)."
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
     },
     "/about/team/muhammad-ahmad": {
       "title": "Muhammad Ahmad, CTO",
@@ -351,18 +351,25 @@
       "source": "Haider's 17 December 2026 website audit follow-up and sales brief."
     },
     "/year-end-close-2027-budget": {
-      "title": "Year-End Close and 2027 Budget | LedgerByte",
-      "description": "Close your December accounts and start 2027 with a 12-month budget and cash forecast. From AED 2,500 before tax.",
+      "title": "Year-End Close and 2027 Budget in the UAE | LedgerByte",
+      "description": "December accounts closed and a 12-month budget, 3 to 5 working days after we receive complete records. From AED 2,500 before tax.",
       "image": "/art/finance-advisory-editorial-v3.webp",
-      "lastModified": "2026-12-21",
-      "source": "Haider’s CFO-first website brief, 21 December 2026."
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
     },
     "/uae-e-invoicing-readiness": {
       "title": "UAE E-Invoicing Readiness Check | LedgerByte",
-      "description": "Find out what your business needs before the UAE e-invoicing deadlines. Fixed-price readiness check for AED 1,500 before tax.",
+      "description": "Find out if UAE e-invoicing applies to you, what's missing and what to do next. AED 1,500 fixed, before tax.",
       "image": "/art/finance-advisory-editorial-v3.webp",
-      "lastModified": "2026-12-21",
-      "source": "Haider’s CFO-first website brief, 21 December 2026."
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
+    },
+    "/cfo-for-events-companies": {
+      "title": "CFO for UAE Events and Exhibition Companies | LedgerByte",
+      "description": "See which events make money and when cash will run short. Part-time CFO support from a team led by an experienced events-group CFO.",
+      "image": "/art/finance-advisory-editorial-v3.webp",
+      "lastModified": "2026-12-22",
+      "source": "Haider’s CFO, events and booking brief, 22 December 2026."
     }
   },
   "financeServices": {
@@ -371,7 +378,7 @@
     "budgeting-forecasting": "Budgeting & Forecasting Services | LedgerByte",
     "cash-flow-working-capital": "Cash Flow & Working Capital Support | LedgerByte",
     "financial-reporting-mis": "Management Reporting Services & MIS Packs | LedgerByte",
-    "fractional-cfo-advisory": "Part-Time CFO Services in the UAE | LedgerByte",
+    "fractional-cfo-advisory": "Part-Time CFO Services in Dubai and the UAE | LedgerByte",
     "payroll-wps-management": "Payroll Management Services & WPS Support | LedgerByte",
     "tax-vat-compliance": "UAE VAT & Corporate Tax Support | LedgerByte",
     "corporate-tax-filing": "UAE Corporate Tax Return Filing | LedgerByte",

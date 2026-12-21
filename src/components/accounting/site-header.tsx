@@ -3,7 +3,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { accountingGroups, serviceDirectory } from "@/content/accounting";
-import { projectOffers } from "@/content/project-offers";
+import { eventsPage, projectOffers } from "@/content/project-offers";
 import { BookingLink } from "./project-actions";
 import { NavigationBehaviour } from "./navigation-behaviour";
 
@@ -18,6 +18,7 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
           {projectOffers.map(offer => (
             <Link key={offer.id} href={offer.href}>{offer.label}<ArrowUpRight aria-hidden="true" /></Link>
           ))}
+          <Link href={eventsPage.href}>{eventsPage.label}<ArrowUpRight aria-hidden="true" /></Link>
           <Link className="accounting-menu-all" href="/finance/services">
             All {serviceDirectory.length} services
             <ArrowUpRight aria-hidden="true" />
@@ -72,6 +73,7 @@ export function AccountingHeader() {
         </nav>
         <div className="accounting-header-actions">
           <BookingLink className="button button-amber accounting-header-cta" />
+          <BookingLink className="button button-amber mobile-booking" label="Book a call" />
           <ThemeToggle />
           <details className="accounting-mobile-nav">
             <summary aria-label="Navigation menu">
@@ -80,6 +82,7 @@ export function AccountingHeader() {
             </summary>
             <nav aria-label="Mobile navigation">
               <Navigation mobile />
+              <div className="menu-theme"><ThemeToggle /></div>
               <BookingLink className="button button-amber" />
             </nav>
           </details>

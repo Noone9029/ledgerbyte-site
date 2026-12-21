@@ -208,7 +208,7 @@
 .split strong { color: var(--ivory-100); }
 .split div p { margin-block: 1.2em; }
 .split img { width: min(100%, 360px); height: auto; border-radius: 16px; }
-.rate { display: block; color: var(--amber-400); font: 600 1.125rem/1.5 var(--font-body, sans-serif); margin-top: .5rem; letter-spacing: normal; }
+.rate { display: block; color: var(--amber-400); font: 600 1.125rem/1.5 var(--font-cabinet-grotesk), Arial, sans-serif; margin-top: .5rem; letter-spacing: normal; }
 .offerActions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-top: auto; padding-top: 1.5rem; }
 .offerActions :global(.button) { background: #f1b24c; color: #171716; white-space: normal; }
 .offerActions :global(.text-link) { color: inherit; }
@@ -218,6 +218,9 @@
   .split { grid-template-columns: 1fr; }
   .split img { max-width: 68vw; }
 }
+.intro .credentials { margin: 1.25rem 0 0; font-size: 1rem; line-height: 1.5; max-width: 48ch; color: var(--stone-250); }
+.split p a { color: var(--amber-400); text-underline-offset: .15em; text-decoration: underline; }
+.offerActions :global(.text-link) { max-width: 100%; }
 .rate small { font: inherit; font-size: .85em; }
 .offerActions :global(.button:focus-visible) { outline-color: #925b24; }
 @media (max-width: 520px) {

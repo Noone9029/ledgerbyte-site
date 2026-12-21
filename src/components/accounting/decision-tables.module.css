@@ -1,0 +1,21 @@
+.report { margin-block-start: 1.25rem; }
+.lead { padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: 1rem; background: #211e19; color: #fffaf0; }
+.lead strong { display: block; color: #ffcb7e; font-size: .95rem; }
+.report h3 { margin: 1rem 0; font-size: clamp(1.35rem, 2.8vw, 2rem); line-height: 1.22; }
+.lead h3 { color: inherit; font-family: Georgia, serif; font-weight: 400; margin-bottom: 0; }
+.table { width: 100%; margin-block: 1.75rem; border-collapse: collapse; color: var(--ivory-100); font-size: 1rem; line-height: 1.4; }
+.table caption { text-align: start; padding-bottom: .75rem; font-weight: 650; font-size: 1.18rem; }
+.table :is(th,td) { text-align: start; vertical-align: top; padding: .8rem .65rem; border-bottom: 1px solid color-mix(in srgb,currentColor 24%,transparent); }
+.table th { font-weight: 650; }
+.table thead { background: color-mix(in srgb, var(--amber-400) 12%, transparent); }
+.table[data-numeric=true] tr > :not(:first-child) { font-variant-numeric: tabular-nums; text-align: end; }
+.table td span { display: none; }
+.table td[data-negative=true] { background: #ffe3da; color: #812a15; font-weight: 700; }
+@media (max-width: 760px) {
+  .table, .table tbody, .table tr, .table caption, .table tbody th { display: block; }
+  .table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .table tbody th { background: color-mix(in srgb, var(--amber-400) 12%, transparent); }
+  .table td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: .6rem; text-align: end; }
+  .table td span { display: block; text-align: start; font-weight: 600; }
+  .table tr { margin-bottom: .85rem; }
+}

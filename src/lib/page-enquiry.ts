@@ -1,5 +1,5 @@
-import { projectOffers, cfo } from "@/content/project-offers";
-import { accountingPages, accountingServices, marketNames, serviceContactHref, serviceEnquiryMarket, serviceJurisdiction } from "@/content/accounting";
+import { projectOffers, cfo, eventsPage } from "@/content/project-offers";
+import { accountingPages, accountingServices, accountingContact, marketNames, serviceContactHref, serviceEnquiryMarket, serviceJurisdiction } from "@/content/accounting";
 import { campaigns } from "@/content/campaigns";
 import { filingOfferForPath } from "@/content/home-update";
 import { guideExamples } from "@/content/insight-guides";
@@ -43,3 +43,5 @@ for (const [path, { service, market }] of Object.entries(campaigns)) {
 }
 
 addPageLinks("/", cfo.name);
+addPageLinks(eventsPage.href, cfo.name);
+pageWhatsAppLinks[eventsPage.href] = `${accountingContact.social.whatsapp}?text=${encodeURIComponent(eventsPage.message)}`;

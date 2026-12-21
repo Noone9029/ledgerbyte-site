@@ -79,6 +79,7 @@ export function useEnquirySubmission(say: (text: string) => string, context = ""
         typeof result.enquiryId !== "string" ||
         !result.enquiryId
       ) {
+        trackEvent("contact_form_failed");
         setStatus("error");
         setFeedback(
           result.message && safeFailures.has(result.message)
@@ -92,6 +93,7 @@ export function useEnquirySubmission(say: (text: string) => string, context = ""
       setFeedback(say(acceptedFeedback));
       trackEvent("generate_lead", { method: "email" });
     } catch {
+      trackEvent("contact_form_failed");
       setStatus("error");
       setFeedback(say(deliveryFailure));
     } finally {

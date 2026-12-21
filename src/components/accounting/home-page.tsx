@@ -2,7 +2,7 @@ import Image from "next/image";
 import { founder } from "@/content";
 import { accountingPages } from "@/content/accounting";
 import { cfo, projectBusiness, projectOffers } from "@/content/project-offers";
-import { Faqs } from "./content-page";
+import { CopyText, Faqs } from "./content-page";
 import { StructuredData } from "@/components/structured-data";
 import { ScrollReveals } from "@/components/motion/scroll-reveals";
 import { HomeOffers } from "./home-offers";
@@ -28,16 +28,6 @@ export function AccountingHome() {
           <ul>{projectBusiness.problems.map(problem => <li key={problem}>{problem}</li>)}</ul>
         </section>
         <HomeOffers home />
-        <section className={`accounting-wrap ${styles.split}`} data-home-section="audience" data-scroll-reveal>
-          <h2>Who we work with</h2>
-          <p>{projectBusiness.audience}</p>
-        </section>
-        <section className={`accounting-wrap ${styles.split}`} data-home-section="process" data-scroll-reveal>
-          <h2>How it works</h2>
-          <ol>{projectBusiness.steps.map(step => (
-            <li key={step}><strong>{step.slice(0, step.indexOf(".") + 1)}</strong>{step.slice(step.indexOf(".") + 1)}</li>
-          ))}</ol>
-        </section>
         <section className={`accounting-wrap ${styles.split}`} data-home-section="founder" data-scroll-reveal>
           <Image src={founder.image} alt="Haider Ali, founder of LedgerByte" width={400} height={400} sizes="(max-width: 800px) 68vw, 360px" />
           <div>
@@ -45,6 +35,16 @@ export function AccountingHome() {
             <p>{projectBusiness.founder}</p>
             <BookingLink offerId={cfo.id} />
           </div>
+        </section>
+        <section className={`accounting-wrap ${styles.split}`} data-home-section="audience" data-scroll-reveal>
+          <h2>Who we work with</h2>
+          <p><CopyText text={projectBusiness.audience} /></p>
+        </section>
+        <section className={`accounting-wrap ${styles.split}`} data-home-section="process" data-scroll-reveal>
+          <h2>How it works</h2>
+          <ol>{projectBusiness.steps.map(step => (
+            <li key={step}><strong>{step.slice(0, step.indexOf(".") + 1)}</strong>{step.slice(step.indexOf(".") + 1)}</li>
+          ))}</ol>
         </section>
         <Faqs items={home.faqs} heading="Common questions" />
         <section id="contact" className="accounting-closing accounting-wrap" data-home-section="contact" data-scroll-reveal>
