@@ -56,7 +56,7 @@ export const serviceDirectory: AccountingService[] = [
     group: offer.id === "uae-e-invoicing-readiness" ? "UAE Tax & Formation" : "Reporting & Advisory",
     summary: offer.summary,
     output: offer.terms,
-    boundary: accountingPages[offer === cfo ? "services/fractional-cfo" : offer.id].sections.at(-1)?.paragraphs[0] ?? "",
+    boundary: offer === cfo ? getAccountingService("fractional-cfo-advisory")!.boundary : accountingPages[offer.id].sections.at(-1)?.paragraphs[0] ?? "",
     audience: "United Arab Emirates",
   })),
   ...accountingServices.filter(service => service.slug !== "fractional-cfo-advisory"),

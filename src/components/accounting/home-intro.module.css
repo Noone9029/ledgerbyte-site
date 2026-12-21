@@ -220,3 +220,7 @@
 }
 .rate small { font: inherit; font-size: .85em; }
 .offerActions :global(.button:focus-visible) { outline-color: #925b24; }
+@media (max-width: 520px) {
+  .offerActions :global(.button) { max-width: 100%; min-height: 48px; padding: .7rem 1rem; gap: .4rem; font-size: .9rem; }
+  .note a { max-width: 100%; overflow-wrap: anywhere; }
+}

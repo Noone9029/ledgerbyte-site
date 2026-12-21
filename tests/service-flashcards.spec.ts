@@ -127,7 +127,7 @@ test("returning twice keeps a category card open under a stationary pointer", as
   const category = page.getByLabel("Service category");
   await category.selectOption("Reporting & Advisory");
   const card = page.locator('[data-service-slug="fractional-cfo-advisory"]');
-  await card.locator("summary").click();
+  if ((await card.getAttribute("open")) === null) await card.locator("summary").click();
   const result = card.getByRole("link", { name: /^Explore/ });
   await result.click();
   for (let visit = 0; visit < 2; visit++) {
@@ -167,7 +167,8 @@ test("@reduced cards still switch with no animated expansion", async ({ page }) 
 test("@nojs native flashcards remain expandable and retain all service routes", async ({ page }) => {
   await page.goto("/finance/services");
   const deck = page.locator("[data-service-flashcards]").first();
-  await deck.locator("summary").nth(0).click();
+  await deck.locator("summary").nth(1).click();
+  await deck.locator("summary").first().click();
   await expect(deck.locator("details[open]")).toHaveAttribute("data-service-slug", "accounting-bookkeeping");
   await deck.locator("details[open]").getByRole("link", { name: /^Explore/ }).click();
   await expect(page).toHaveURL(/\/finance\/services\/accounting-bookkeeping$/);

@@ -1427,7 +1427,7 @@
     },
     "regions/uae": {
       "title": "Outsourced Accounting & Bookkeeping in the UAE | LedgerByte",
-      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 750 per month covers, who reviews your books and how VAT filing fits into your finance team.",
+      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 750 per month before tax covers, who reviews your books and how VAT filing fits into your finance team.",
       "path": "/regions/uae",
       "heading": "Outsourced accounting and bookkeeping for UAE businesses",
       "intro": "Our Sharjah team keeps the books, reconciles bank balances and flags missing records for UAE SMEs. Choose monthly accounting support or build a team around the work you need.",
@@ -1479,7 +1479,7 @@
       ],
       "faqs": [
         {
-          "question": "What does the AED 750 monthly package cover?",
+          "question": "What does the AED 750 monthly package cover before tax?",
           "answer": "SME Accounting + VAT Filing starts at AED 750 per month before tax. The default 15 hours cover three hours of junior admin support, eight hours of junior accounting and four hours of senior accounting. We agree the records and filing deadlines with you."
         },
         {

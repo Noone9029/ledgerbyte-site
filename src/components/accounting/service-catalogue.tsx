@@ -8,6 +8,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { accountingCopy, accountingGroups, serviceDirectory, accountingShowcaseServices } from "@/content/accounting";
 import { serviceWhatsAppHref } from "@/lib/enquiry-options";
 import { findServices } from "@/content/service-search";
+import { projectOfferFor } from "@/content/project-offers";
 import { homeUpdate } from "@/content/home-update";
 
 const monthlyOfferHref = homeUpdate.offers.find(offer => offer.enquiryHref)?.enquiryHref;
@@ -141,7 +142,7 @@ export function ServiceCatalogue({ children }: { children?: ReactNode }) {
       {showRows && (
         <ul className="accounting-service-results">
           {results.map(({ service, title, scope, href, enquiry, market }) => (
-            <li key={href} data-service-card data-service-slug={service.slug}>
+            <li key={href} data-service-card data-service-slug={service.slug} data-analytics-offer={projectOfferFor(enquiry)?.id}>
               <div>
                 <h3><Link href={href}>{title}</Link></h3>
                 <p>{scope}</p>

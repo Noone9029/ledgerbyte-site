@@ -208,3 +208,25 @@ test("all supplied related links resolve to their intended mapped destination", 
     }
   }
 });
+
+test("project services keep their price basis, dates and Ministry source in the initial HTML", async ({ page }) => {
+  for (const [path, price, fixed] of [
+    ["/finance/services/fractional-cfo-advisory", 5250, false],
+    ["/year-end-close-2027-budget", 2500, false],
+    ["/uae-e-invoicing-readiness", 1500, true],
+  ] as const) {
+    await page.goto(path);
+    const service = (await page.locator('script[type="application/ld+json"]').allTextContents())
+      .flatMap(script => JSON.parse(script)["@graph"]).find(node => node["@type"] === "Service");
+    expect(service.offers.priceSpecification).toMatchObject({
+      [fixed ? "price" : "minPrice"]: price, priceCurrency: "AED", valueAddedTaxIncluded: false,
+    });
+    await expect(page.locator(".accounting-detail-hero")).toContainText("before tax");
+    await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
+  }
+  const dates = page.locator("#section-1");
+  await expect(dates.locator("li")).toContainText(["1 January 2027", "31 March 2027", "was 30 October 2026"]);
+  await expect(dates).toContainText("1 July 2027");
+  await expect(dates.getByRole("link", { name: "Ministerial Decision No. 66 of 2026" }))
+    .toHaveAttribute("href", /^https:\/\/mof\.gov\.ae\/.+\.pdf$/);
+});

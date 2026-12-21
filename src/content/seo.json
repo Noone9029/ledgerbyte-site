@@ -121,7 +121,7 @@
     },
     "/regions/uae": {
       "title": "Outsourced Accounting & Bookkeeping in the UAE | LedgerByte",
-      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 750 per month covers, who reviews your books and how VAT filing fits into your finance team.",
+      "description": "Sharjah-based bookkeeping for UAE SMEs. See what AED 750 per month before tax covers, who reviews your books and how VAT filing fits into your finance team.",
       "image": "/art/finance-editorial-v3.webp",
       "lastModified": "2026-12-21",
       "source": "Haider’s CFO-first website brief, 21 December 2026."
@@ -337,10 +337,10 @@
       "source": "Archived LedgerByte team biography and approved role in src/content/index.ts."
     },
     "/uae-bank-cleanup": {
-      "title": "UAE Bank Reconciliation for AED 500 | LedgerByte",
-      "description": "Reconcile one completed month for one AED bank account with up to 50 statement lines. Check eligibility for the one-off AED 500 cleanup.",
+      "title": "UAE Bank Reconciliation for AED 500 before tax | LedgerByte",
+      "description": "Reconcile one completed month for one AED bank account with up to 50 statement lines. Check eligibility for the one-off AED 500 cleanup before tax.",
       "image": "/art/finance-editorial-v3.webp",
-      "lastModified": "2026-12-19",
+      "lastModified": "2026-12-21",
       "source": "Haider's 17 December 2026 website audit follow-up and sales brief."
     },
     "/us-cpa-support": {

@@ -103,7 +103,7 @@ const index = serviceDirectory.map(service => {
     offer,
     offerNames: offer ? normalize([offerTerms[service.slug], offer.name, uaeLocations, "price AED", offer.price, offer.unit].join(" ")) : "",
     names,
-    terms: normalize([names, scope, service.summary, service.group].join(" ")),
+    terms: normalize([names, scope, service.summary, service.group, project ? "price" : ""].join(" ")),
   };
 });
 

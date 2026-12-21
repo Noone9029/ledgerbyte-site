@@ -221,17 +221,15 @@ test("filing prices survive the handoff and worked examples reconcile", async ({
 });
 
 test("guide cards lead to illustrated articles and the profit guide shows its ledger once", async ({ page }) => {
-  {
-    await page.goto("/insights");
-    const cards = page.locator('section[aria-label="Practical guides"] li');
-    await expect(cards).toHaveCount(3);
-    for (const [slug, art] of [
-      ["month-end-close", "insurance-prepayment"],
-      ["profit-and-cash", "profit-to-cash"],
-      ["vat-records", "vat-reconciliation"],
-    ]) {
-      await expect(cards.locator(`a[href="/insights/${slug}"] img[src*="${art}.webp"]`)).toBeVisible();
-    }
+  await page.goto("/insights");
+  const cards = page.locator('section[aria-label="Practical guides"] li');
+  await expect(cards).toHaveCount(3);
+  for (const [slug, art] of [
+    ["month-end-close", "insurance-prepayment"],
+    ["profit-and-cash", "profit-to-cash"],
+    ["vat-records", "vat-reconciliation"],
+  ]) {
+    await expect(cards.locator(`a[href="/insights/${slug}"] img[src*="${art}.webp"]`)).toBeVisible();
   }
   await page.goto("/insights/profit-and-cash");
   await expect(page.locator('main img[src*="profit-to-cash.webp"]')).toHaveCount(1);
