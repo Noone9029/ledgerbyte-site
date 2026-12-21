@@ -24,7 +24,7 @@ test.describe("crawlable finance answers", () => {
     await page.goto("/uae-vat");
     const offer = page.locator(".accounting-detail-hero aside");
     await expect(offer).toContainText("28 days after the tax period ends");
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^From AED 750 per return\./);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^From AED 750 per return before tax\./);
     await offer.getByRole("link", { name: /See a VAT reconciliation/ }).click();
     const working = page.locator("#sample-deliverable");
     await expect(working.getByRole("row", { name: /Simplified net VAT payable/ })).toContainText("2,500");
@@ -35,16 +35,9 @@ test.describe("crawlable finance answers", () => {
     expect(await download.text()).toContain('"Simplified net VAT payable","—","2500"');
   });
 
-  test("home tax links distinguish VAT return filing from the four UAE tax workstreams", async ({ page }) => {
-    await page.goto("/");
-    const vatOffer = page.locator("#offers section").filter({ has: page.getByRole("heading", { name: "VAT return", exact: true }) });
-    await expect(vatOffer.locator("summary")).toHaveAccessibleName(/^What[’']s included.*VAT return/i);
-    await vatOffer.locator("summary").click();
-    await expect(vatOffer.locator("details").getByRole("link", { name: /VAT return filing/i })).toHaveAttribute("href", "/uae-vat");
-
-    const chooser = page.getByRole("link", { name: "UAE Tax & VAT", exact: true });
-    await expect(chooser).toHaveAttribute("href", "/finance/services/tax-vat-compliance");
-    await chooser.click();
+  test("the tax page distinguishes the four UAE workstreams and links to readiness", async ({ page }) => {
+    await page.goto("/finance/services/tax-vat-compliance");
+    await expect(page.locator("main a[href='/uae-e-invoicing-readiness']")).toBeVisible();
     const section = page.locator(".accounting-prose section").filter({ has: page.getByRole("heading", { name: "Choose the workstream you need", exact: true }) });
     const destinations = {
       "VAT return filing": "/uae-vat",
@@ -127,7 +120,7 @@ test("AI discovery lists accounting services and finance contact details", async
   expect(response.status()).toBe(200);
   const text = await response.text();
   for (const service of content.services) {
-    expect(text).toContain(service.title);
+    expect(text).toContain(service.slug === "fractional-cfo-advisory" ? "Part-time CFO" : service.title);
     expect(text).toContain(
       "https://ledgerbyte.io/finance/services/" + service.slug,
     );
@@ -156,7 +149,7 @@ test("service answers and FAQ schema match the supplied visible copy", async ({
     ).map((t) => JSON.parse(t));
     const graph = nodes(documents);
     expect(
-      graph.some((n) => n["@type"] === "Service" && n.name === service.title),
+      graph.some((n) => n["@type"] === "Service" && n.name === (service.slug === "fractional-cfo-advisory" ? "Part-time CFO" : service.title)),
       service.title,
     ).toBe(true);
     const faq = graph.find((n) => n["@type"] === "FAQPage");

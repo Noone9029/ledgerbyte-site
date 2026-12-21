@@ -103,3 +103,23 @@ test("withdrawing consent stops subsequent events and removes analytics cookies"
   api.revokeAnalytics("G-QVGSMZ73D1");
   assert.equal(api.trackEvent("generate_lead"), false); assert.equal(events.length, 0); assert.equal(jar.has("_ga"), false); assert.equal(jar.has("_ga_QVGSMZ73D1"), false); assert.equal(window["ga-disable-G-QVGSMZ73D1"], true);
 });
+
+test("project calls and forms record only an approved offer and page after consent", () => {
+  const { api, jar, events } = environment("/finance");
+  api.configureAnalytics(true, ["/finance"]);
+  const booking = "https://calendar.app.google/example";
+  api.trackLinkClick(new URL(booking), booking, "part-time-cfo");
+  assert.equal(events.length, 0);
+  jar.set("ledgerbyte-analytics-consent", "granted");
+  api.trackLinkClick(new URL(booking), booking, "part-time-cfo");
+  api.trackLinkClick(new URL("https://wa.me/123?text=private"), booking, "uae-e-invoicing-readiness");
+  api.trackLinkClick(new URL("https://ledgerbyte.io/contact?service=private"), booking, "year-end-close-2027-budget");
+  api.trackLinkClick(new URL(booking), booking, "private@example.com");
+  assert.deepEqual(events.map(([, name, fields]) => [name, fields.page_path, fields.offer_id]), [
+    ["booking_click", "/finance", "part-time-cfo"],
+    ["contact_whatsapp", "/finance", "uae-e-invoicing-readiness"],
+    ["service_cta_click", "/finance", "year-end-close-2027-budget"],
+    ["booking_click", "/finance", undefined],
+  ]);
+  assert.doesNotMatch(JSON.stringify(events), /private|123/);
+});

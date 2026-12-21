@@ -1,3 +1,4 @@
+import { projectOffers, projectOfferFor, cfo } from "./project-offers";
 import data from "./accounting.json";
 
 export interface PageTarget {
@@ -46,6 +47,20 @@ export interface AccountingService {
 }
 export const accountingPages = data.pages as Record<string, AccountingPage>;
 export const accountingServices = data.services as AccountingService[];
+// The two stand-alone pages are searchable without creating duplicate /finance/services routes.
+export const serviceDirectory: AccountingService[] = [
+  ...projectOffers.map(offer => ({
+    key: offer === cfo ? "services/fractional-cfo" : offer.id,
+    slug: offer === cfo ? "fractional-cfo-advisory" : offer.id,
+    title: offer.name,
+    group: offer.id === "uae-e-invoicing-readiness" ? "UAE Tax & Formation" : "Reporting & Advisory",
+    summary: offer.summary,
+    output: offer.terms,
+    boundary: accountingPages[offer === cfo ? "services/fractional-cfo" : offer.id].sections.at(-1)?.paragraphs[0] ?? "",
+    audience: "United Arab Emirates",
+  })),
+  ...accountingServices.filter(service => service.slug !== "fractional-cfo-advisory"),
+];
 // The eight services in the original expanding-card showcase, with approved copy.
 export const accountingShowcaseServices = [
   "accounting-automation-systems",
@@ -98,7 +113,7 @@ export function contentPath(key: string) {
 }
 export function serviceContactHref(service?: string, market?: string) {
   const params = [];
-  if (service) params.push(`service=${encodeURIComponent(service)}`);
+  if (service) params.push(`service=${encodeURIComponent(projectOfferFor(service)?.id ?? service)}`);
   if (market) params.push(`market=${encodeURIComponent(market)}`);
   return `/contact${params.length ? "?" + params.join("&") : ""}#enquiry-heading`;
 }

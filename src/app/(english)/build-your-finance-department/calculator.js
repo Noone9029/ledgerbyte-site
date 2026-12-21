@@ -5,8 +5,6 @@ const etqaan = 'https://etqaan.ae/uae-salary-guide-2026/';
 const charterhouse = 'https://www.charterhouseme.ae/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMGdPTXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ%3D%3D--7a91f08d6f61672fb8578801b0dab6d5aa0441a8/All%20Sectors%20Salary%20Survey%202026.pdf';
 
 export const roles = [
-  {name:'Fractional CFO', rate:150, market:500, grossAnnual:810000, color:'var(--amber-400)', marketNote:'On-demand CFO, Dubai, AED 500–750/hr with a 24-hour minimum', source:'My Taxman',url:'https://mytaxman.ae/cfo-services-dubai/',salarySource:'Etqaan',salaryUrl:etqaan},
-  {name:'Fractional controller', rate:100, market:40*3.6725, grossAnnual:420000, color:'var(--amber-500)',marketNote:'Offshore controller serving US firms, USD 40–75/hr',source:'Madras Accountancy',url:'https://madrasaccountancy.com/blog-posts/outsourced-controller-services-pricing-2026',salarySource:'Charterhouse',salaryUrl:charterhouse},
   {name:'Senior accountant', rate:60, market:150, grossAnnual:138000, color:'var(--stone-250)',marketNote:'Dubai accounting services, AED 150–400/hr',source:'EBS',url:'https://www.ebs.ae/how-much-do-accounting-services-cost-in-dubai-2026-pricing-models/',salarySource:'Etqaan',salaryUrl:etqaan},
   {name:'Junior accountant',rate:35,market:40,grossAnnual:66000,color:'var(--stone-400)',marketNote:'UAE bookkeeping, from AED 40/hr',source:'Prosper Craft',url:'https://prospercraftaccounting.com/ae/',salarySource:'Etqaan',salaryUrl:etqaan},
   {name:'Junior admin support',rate:25,market:40,grossAnnual:120000,color:'var(--ivory-100)',marketNote:'General administrative virtual assistant in Dubai, AED 40–70/hr',source:'TaxAdvisors',url:'https://taxadvisors.ae/guides/cost-of-freelance-virtual-assistant-dubai-2026/',salarySource:'Charterhouse (administration support)',salaryUrl:charterhouse}
@@ -21,7 +19,7 @@ export const industries = [
   ['Event management',professionalServicesMultiplier]
 ];
 
-export const minimumHours=[0,0,4,8,3];
+export const minimumHours=[4,8,3];
 export const includedWork = 'Bookkeeping with VAT filing';
 function priceHours(hours) {
   const totalHours = hours.reduce((sum, count) => sum + count, 0);
@@ -41,7 +39,7 @@ export const startingHours = startingEstimate.totalHours;
 const number = value => value.toLocaleString('en-US');
 const money = value => value.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 
-const sessionKey = 'ledgerbyte-finance-builder-v1';
+const sessionKey = 'ledgerbyte-finance-builder-v2';
 const pendingWorkLabel = 'Requested work needing a quote';
 
 function readSession() {
@@ -132,16 +130,13 @@ export function initializeBuilder(root, onEstimate) {
     return pct+'% '+(rate<reference?'lower':'higher');
   }
   // Each service specifies a monthly role mix at 150 transactions.
-  const cfoAdvisory = {name:'CFO advisory',hours:[4,1,0,0,0]};
   const services = [
     {name:includedWork,hours:minimumHours},
-    {name:'Month-end reporting',hours:[0,2,4,1,0]},
-    {name:'Bills & collections',hours:[0,0,1,3,3]},
-    {name:'Payroll support',hours:[0,1,2,2,1]},
-    {name:'Cash flow & planning',hours:[2,2,1,0,0]},
-    cfoAdvisory
+    {name:'Month-end reporting',hours:[4,1,0]},
+    {name:'Bills & collections',hours:[1,3,3]},
+    {name:'Payroll support',hours:[2,2,1]},
+    {name:'Cash flow & planning',hours:[1,0,0]},
   ];
-  const advisoryIndex = services.indexOf(cfoAdvisory);
   const selected = new Set([0]);
   if (Array.isArray(saved.work)) {
     for (const value of saved.work) {
@@ -185,10 +180,6 @@ export function initializeBuilder(root, onEstimate) {
     const button = document.createElement('button');
     button.className='chip'; button.type='button'; button.textContent=service.name;
     button.setAttribute('aria-pressed',selected.has(index));
-    if (index === advisoryIndex) {
-      button.id = 'advisory';
-      button.setAttribute('aria-describedby', 'advisory-preview');
-    }
     if(index===0){
       button.disabled=true;
       button.textContent='Included in your hours · '+includedWork;
@@ -203,11 +194,10 @@ export function initializeBuilder(root, onEstimate) {
   roles.forEach((role,index) => {
     const row=document.createElement('div');
     row.className='quote-row';
-    row.innerHTML='<div class="role-top"><strong>'+role.name+'</strong><span class="rate">AED '+role.rate+'/hr</span><label><span>Hours/mo</span><input type="number" min="0" max="1000" step="1" id="role-'+index+'" aria-label="'+role.name+' monthly hours"></label></div><div class="role-savings"><span>'+role.source+(index===1?' (US offshore)':'')+' · AED '+money(role.market)+'/hr</span><span id="hiring-'+index+'"></span></div>';
+    row.innerHTML='<div class="role-top"><strong>'+role.name+'</strong><span class="rate">AED '+role.rate+'/hr</span><label><span>Hours/mo</span><input type="number" min="0" max="1000" step="1" id="role-'+index+'" aria-label="'+role.name+' monthly hours"></label></div><div class="role-savings"><span>'+role.source+' · AED '+money(role.market)+'/hr</span><span id="hiring-'+index+'"></span></div>';
     byId('roles').append(row);
     const input=byId('role-'+index);
     input.min=minimumHours[index];
-    if (index < 2) input.setAttribute('aria-describedby', 'minimum-rule');
     if(minimumHours[index]) input.parentElement.firstElementChild.textContent='Min '+minimumHours[index]+' h/mo';
     input.addEventListener('input',() => {
       const entered = input.valueAsNumber;
@@ -259,7 +249,7 @@ export function initializeBuilder(root, onEstimate) {
     const industryPercent = Math.round(industries[Number(byId('industry').value)][1] * 100);
     // Keep both percentages integral until the final division. A tiny excess
     // above an exact hour would otherwise add a full hour to the estimate.
-    const fixedPercent = [80, 55, 32, 8, 15];
+    const fixedPercent = [32, 8, 15];
     const baseline = startingEstimate.volume;
     return roles.map((_, i) => {
       let base = 0;
@@ -275,48 +265,6 @@ export function initializeBuilder(root, onEstimate) {
   function missingHours(service, allocated, required) {
     return service.hours.map((h, i) => h > 0 ? Math.max(0, required[i] - allocated[i]) : 0);
   }
-  function showAdvisoryPreview() {
-    const preview = byId('advisory-preview');
-    const complete = byId('complete-advisory');
-    const active = selected.has(advisoryIndex);
-    const extraCfo = hours[0] > suggested[0] && !active;
-    byId('cfo-note').hidden = !extraCfo;
-    const required = active ? suggested : workloadHours([...selected, advisoryIndex]);
-    const next = adjustedHours(required);
-    const missing = missingHours(cfoAdvisory, next, required);
-    const gap = missing.some(Boolean);
-    preview.hidden = !extraCfo && !gap;
-    complete.hidden = !gap;
-    const roleNames = ['CFO', 'controller'];
-    const describe = amounts => roleNames.flatMap((role, i) => {
-      const count = amounts[i];
-      return count ? [count+' '+role+(count === 1 ? ' hour' : ' hours')] : [];
-    }).join(' and ');
-    if (gap) {
-      const restored = next.map((h, i) => h + missing[i]);
-      const lead = active ? 'Your estimate is' : 'Selecting CFO advisory would bring the estimate to';
-      preview.textContent = lead+' AED '+number(priceHours(next).monthly)+' a month before tax. Your adjustments leave the team short by '+describe(missing)+'. CFO advisory needs a separate quote.';
-      complete.textContent = (active ? 'Restore missing advisory hours' : 'Include advisory with the missing hours')+' for AED '+number(priceHours(restored).monthly)+'/month before tax';
-      return;
-    }
-    if (!extraCfo) {
-      preview.textContent = '';
-      return;
-    }
-    const added = describe(next.map((h, i) => h - hours[i]));
-    const change = added ? 'add '+added : 'leave your hours unchanged';
-    preview.textContent = 'CFO advisory would '+change+'. Your estimate would be AED '+number(priceHours(next).monthly)+' a month before tax.';
-  }
-  byId('complete-advisory').addEventListener('click', () => {
-    // Restore only missing advisory hours. Preserve extra time and unrelated edits.
-    cfoAdvisory.hours.forEach((h, i) => {
-      if (h > 0 && adjustments[i] < 0) adjustments[i] = 0;
-    });
-    selected.add(advisoryIndex);
-    byId('advisory').setAttribute('aria-pressed', 'true');
-    recommend();
-    byId('advisory').focus();
-  });
   function recommend(){
     const volume=Number(byId('volume').value);
     suggested=workloadHours(selected);
@@ -347,7 +295,7 @@ export function initializeBuilder(root, onEstimate) {
     byId('allocated-cost').textContent=number(allocatedCost);
     byId('minimum-adjustment').textContent=number(minimumAdjustment);
     byId('minimum-adjustment-row').hidden=minimumAdjustment===0;
-    byId('workload-price').textContent='AED '+number(monthly)+' / month';
+    byId('workload-price').textContent='AED '+number(monthly)+' / month before tax';
     const comparisons=[['Market benchmark',blend(roles.map(role=>role.market))],['In-house hire',blend(houseRates)]];
     byId('capacity').textContent=number(capacity())+' available working hours per hire per year, from '+number(scheduledHours)+' scheduled hours.';
     const savings=byId('savings');
@@ -355,20 +303,19 @@ export function initializeBuilder(root, onEstimate) {
     const basis=byId('basis-link');
     if(basis) basis.onclick=()=>{byId('method').open=true;};
     const custom=hours.some((h,i)=>h!==suggested[i]);
-    const name=totalHours===0?'Choose your coverage':custom?'Custom finance team':hours[0]>0?'Finance leadership':hours[1]>0?'Managed finance':'Finance essentials';
+    const name=totalHours===0?'Choose your coverage':custom?'Custom finance team':selected.size>1?'Managed finance':'Finance essentials';
     byId('plan').textContent=name;
     byId('covered-work').textContent=work.filter(item=>item!==includedWork).join(' · ');
     const scopeNote = byId('scope-note');
     scopeNote.hidden = pending.length === 0;
     byId('workload-scope').hidden = pending.length === 0;
     scopeNote.textContent = pending.length ? pendingWorkLabel+': '+pending.join(', ')+'. The estimate covers the hours shown. Restore recommended hours to cover this workload.' : '';
-    showAdvisoryPreview();
     const roleGap = byId('role-gap');
     roleGap.hidden = pending.length === 0;
     roleGap.textContent = pending.length ? 'Hours below the recommended mix: '+roles.flatMap((role,i)=>hours[i]<suggested[i]?[role.name+' ('+hours[i]+' of '+suggested[i]+' h)']:[]).join(', ')+'.' : '';
     byId('total').textContent=totalHours?money(hourly):'—';
     byId('hours').textContent=number(totalHours)+' hrs / mo';
-    byId('mobile-price').textContent=totalHours?'AED '+number(monthly)+' / month':'Choose your roles';
+    byId('mobile-price').textContent=totalHours?'AED '+number(monthly)+' / month before tax':'Choose your roles';
     byId('mix').replaceChildren();byId('segments').replaceChildren();
     roles.forEach((role,i)=>{
       byId('hiring-'+i).textContent='In-house · AED '+money(houseRates[i])+'/hr';
@@ -406,7 +353,7 @@ export function initializeBuilder(root, onEstimate) {
     updateDraft();
     callback.oninput = updateDraft;
     byId('discuss').setAttribute('aria-disabled',String(!totalHours));
-    byId('status').textContent=name+'. '+totalHours+' hours. Your payable estimate is AED '+number(monthly)+' per month. Your blended rate is AED '+money(hourly)+' per hour.'+(pending.length?' '+pendingWorkLabel+': '+pending.join(', ')+'.':'');
+    byId('status').textContent=name+'. '+totalHours+' hours. Your payable estimate is AED '+number(monthly)+' per month before tax. Your blended rate is AED '+money(hourly)+' per hour before tax.'+(pending.length?' '+pendingWorkLabel+': '+pending.join(', ')+'.':'');
     saveSession();
   }
   byId('industry').addEventListener('change',recommend);

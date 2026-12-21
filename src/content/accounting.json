@@ -261,7 +261,9 @@
     "services": "/finance/services",
     "regions": "/regions",
     "insights": "/insights",
-    "build-your-finance-department": "/build-your-finance-department"
+    "build-your-finance-department": "/build-your-finance-department",
+    "year-end-close-2027-budget": "/year-end-close-2027-budget",
+    "uae-e-invoicing-readiness": "/uae-e-invoicing-readiness"
   },
   "pages": {
     "services/accounting-bookkeeping": {
@@ -350,7 +352,7 @@
         },
         {
           "question": "What determines the scope and fee?",
-          "answer": "For UAE businesses, SME Accounting + VAT Filing starts at AED 750 per month. We confirm your fee based on the entities and accounts involved, the quality of opening balances, any cleanup work and the reporting you need."
+          "answer": "For UAE businesses, SME Accounting + VAT Filing starts at AED 750 per month before tax. We confirm your fee based on the entities and accounts involved, the quality of opening balances, any cleanup work and the reporting you need."
         }
       ],
       "related": [
@@ -981,6 +983,15 @@
       ],
       "related": [
         {
+          "route": "uae-e-invoicing-readiness",
+          "label": "E-invoicing readiness",
+          "target": {
+            "page_key": "uae-e-invoicing-readiness",
+            "path": "/uae-e-invoicing-readiness",
+            "path_status": "existing"
+          }
+        },
+        {
           "route": "services/accounting-bookkeeping",
           "label": "Accounting & Bookkeeping",
           "target": {
@@ -1138,13 +1149,13 @@
       ]
     },
     "services/fractional-cfo": {
-      "title": "Fractional CFO Services for UAE Businesses | LedgerByte",
+      "title": "Part-Time CFO Services in the UAE | LedgerByte",
       "description": "Fractional CFO support for Dubai and other UAE businesses, delivered from Sharjah. Review cash flow, budgets and funding decisions with an agreed action plan.",
       "path": "/finance/services/fractional-cfo-advisory",
-      "heading": "Finance leadership for the decisions on your desk.",
-      "intro": "A fractional CFO helps owners review cash forecasts, budgets and funding decisions alongside their existing accountant. LedgerByte’s Sharjah team can scope this work for businesses in Dubai and across the UAE.",
-      "cta": "Discuss your finance priorities",
-      "cardStrapline": "A clearer decision. A financial case. A next action.",
+      "heading": "A part-time CFO for growing UAE businesses",
+      "intro": "Get a clear view of your cash, project margins and next decisions every month. We work alongside your current accountant.",
+      "cta": "Book a 15-minute call",
+      "cardStrapline": "Part-time CFO",
       "sections": [
         {
           "heading": "When this service fits",
@@ -1328,7 +1339,7 @@
       "faqs": [
         {
           "question": "What does standalone UAE VAT return filing cost?",
-          "answer": "Standalone UAE VAT Return Filing starts at AED 750 per return. The LedgerByte tax team reviews the return, and we file it after you approve it and authorize us to submit."
+          "answer": "Standalone UAE VAT Return Filing starts at AED 750 per return before tax. The LedgerByte tax team reviews the return, and we file it after you approve it and authorize us to submit."
         },
         {
           "question": "Who submits the return?",
@@ -1348,6 +1359,15 @@
         }
       ],
       "related": [
+        {
+          "route": "uae-e-invoicing-readiness",
+          "label": "E-invoicing readiness",
+          "target": {
+            "page_key": "uae-e-invoicing-readiness",
+            "path": "/uae-e-invoicing-readiness",
+            "path_status": "existing"
+          }
+        },
         {
           "route": "services/accounting-bookkeeping",
           "label": "Accounting & Bookkeeping",
@@ -1480,6 +1500,15 @@
         }
       ],
       "related": [
+        {
+          "route": "uae-e-invoicing-readiness",
+          "label": "E-invoicing readiness",
+          "target": {
+            "page_key": "uae-e-invoicing-readiness",
+            "path": "/uae-e-invoicing-readiness",
+            "path_status": "existing"
+          }
+        },
         {
           "route": "services/accounting-bookkeeping",
           "label": "Monthly accounting and bookkeeping"
@@ -2057,6 +2086,15 @@
       ],
       "related": [
         {
+          "route": "year-end-close-2027-budget",
+          "label": "Year-end close and 2027 budget",
+          "target": {
+            "page_key": "year-end-close-2027-budget",
+            "path": "/year-end-close-2027-budget",
+            "path_status": "existing"
+          }
+        },
+        {
           "route": "services/accounting-bookkeeping",
           "label": "Accounting & Bookkeeping",
           "target": {
@@ -2390,69 +2428,38 @@
       ]
     },
     "home": {
-      "title": "Accounting, Tax & Fractional CFO Services | LedgerByte",
-      "description": "Explore Sharjah-based accounting, tax and fractional CFO services for SMEs. Compare UAE bookkeeping, Saudi tax support and the monthly cost of a finance team.",
+      "title": "Part-time CFO for growing UAE businesses | LedgerByte",
+      "description": "Know your cash, your margins and what's coming next. Part-time CFO support, year-end close and e-invoicing help for UAE companies.",
       "path": "/",
-      "heading": "Bookkeeping and VAT, handled by one team.",
-      "intro": "We reconcile your books each month. A senior accountant reviews the balances. When your VAT return is due, we file it with your approval.",
-      "cta": "Discuss your requirements",
-      "sections": [
-        {
-          "heading": "Finance workstreams",
-          "paragraphs": [
-            "Choose the work you need help with, from reconciling this month’s books to deciding whether you can fund your next hire."
-          ],
-          "bullets": []
-        },
-        {
-          "heading": "Service catalogue",
-          "paragraphs": [
-            "Search for the work you need, such as “supplier payments” or “payroll”, or browse the services by category."
-          ],
-          "bullets": []
-        }
-      ],
+      "heading": "A part-time CFO for growing UAE businesses",
+      "intro": "Know how much cash you have, which projects make money and what's coming next. You get senior finance support every month without hiring a full-time CFO.",
+      "cta": "Book a 15-minute call",
+      "sections": [],
       "faqs": [
         {
-          "question": "What do monthly accounting and standalone UAE tax filing cost?",
-          "answer": "SME Accounting + VAT Filing starts at AED 750 per month for bookkeeping, senior review and VAT filing. Standalone UAE VAT Return Filing starts at AED 750 per return. UAE Corporate Tax Return Filing starts at AED 1,000 per return."
+          "question": "I already have an accountant. Do I still need this?",
+          "answer": "Your accountant records what has happened. We help you plan what happens next, and we can work with the accountant you have."
         },
         {
-          "question": "What affects the final price?",
-          "answer": "We look at the period to cover, the number of transactions and any gaps in the records. For example, tell us if earlier months still need reconciling so we can agree on that work before we quote."
+          "question": "Do I have to sign a long contract?",
+          "answer": "No. You can start with a one-off job and decide about monthly support afterwards."
         },
         {
-          "question": "Does the AED 750 monthly package include controller or CFO services?",
-          "answer": "The starting package covers bookkeeping, senior review and VAT filing. The estimator counts any controller or CFO hours you add toward the AED 750 minimum. For example, one CFO hour brings the starting team’s work to AED 745, so the estimate stays at AED 750. We confirm the scope and fee for ongoing controller or CFO advisory separately."
-        },
-        {
-          "question": "Can I start with just one service?",
-          "answer": "Yes. You can start with one task, such as a VAT return or a month-end close. If you’re unsure where to start, tell us what’s due next."
+          "question": "Do you still do bookkeeping and VAT?",
+          "answer": "Yes. You'll find both on our services page."
         }
       ],
       "related": [],
-      "eyebrow": "Accounting for UAE businesses",
-      "hero_note": "Based in Sharjah, UAE. Explore UAE, Saudi Arabia, US and Pakistan service scope.",
-      "secondary_cta": {
-        "label": "Find your service",
-        "target": {
-          "page_key": "services",
-          "path": "/finance/services",
-          "path_status": "existing"
-        }
-      },
-      "closing_heading": "Let’s talk about your finance team.",
+      "closing_heading": "Start 2027 knowing your numbers",
       "section_order": [
         "Hero",
-        "Three UAE starting offers",
-        "Worked example",
-        "Four finance workstreams and combined outsourcing",
-        "Service catalogue",
-        "Working process",
-        "Founder and team",
-        "Practical guides",
-        "Pricing FAQs",
-        "Contact"
+        "Does this sound familiar?",
+        "How we can help",
+        "Who we work with",
+        "How it works",
+        "Meet Haider",
+        "Common questions",
+        "Start 2027 knowing your numbers"
       ],
       "pathways": [
         {
@@ -2535,25 +2542,6 @@
             "path_status": "proposed, confirm in the existing router"
           }
         }
-      ],
-      "featured_services": [
-        "accounting-bookkeeping",
-        "finance-department-outsourcing",
-        "corporate-tax-filing"
-      ],
-      "output_blocks": [
-        {
-          "heading": "The accounting foundation",
-          "text": "Reconciled ledgers, supporting schedules and an open-items list."
-        },
-        {
-          "heading": "The management view",
-          "text": "Reporting that explains performance, assumptions and material movements."
-        },
-        {
-          "heading": "The next-step conversation",
-          "text": "An agreed action list for cash, planning and finance decisions."
-        }
       ]
     },
     "about": {
@@ -2635,7 +2623,7 @@
         },
         {
           "route": "services",
-          "label": "All 22 services",
+          "label": "All services",
           "target": {
             "page_key": "services",
             "path": "/finance/services",
@@ -2846,7 +2834,7 @@
       "faqs": [
         {
           "question": "What does UAE corporate tax return filing cost?",
-          "answer": "UAE Corporate Tax Return Filing starts at AED 1,000 per return. We confirm the scope and fee after reviewing your records and filing period."
+          "answer": "UAE Corporate Tax Return Filing starts at AED 1,000 per return before tax. We confirm the scope and fee after reviewing your records and filing period."
         },
         {
           "question": "Who files our corporate tax return?",
@@ -2870,6 +2858,15 @@
         }
       ],
       "related": [
+        {
+          "route": "uae-e-invoicing-readiness",
+          "label": "E-invoicing readiness",
+          "target": {
+            "page_key": "uae-e-invoicing-readiness",
+            "path": "/uae-e-invoicing-readiness",
+            "path_status": "existing"
+          }
+        },
         {
           "route": "services/accounting-bookkeeping",
           "label": "Accounting & Bookkeeping",
@@ -2994,6 +2991,15 @@
       ],
       "related": [
         {
+          "route": "uae-e-invoicing-readiness",
+          "label": "E-invoicing readiness",
+          "target": {
+            "page_key": "uae-e-invoicing-readiness",
+            "path": "/uae-e-invoicing-readiness",
+            "path_status": "existing"
+          }
+        },
+        {
           "route": "services/accounting-bookkeeping",
           "label": "Accounting & Bookkeeping",
           "target": {
@@ -3110,6 +3116,15 @@
         }
       ],
       "related": [
+        {
+          "route": "uae-e-invoicing-readiness",
+          "label": "E-invoicing readiness",
+          "target": {
+            "page_key": "uae-e-invoicing-readiness",
+            "path": "/uae-e-invoicing-readiness",
+            "path_status": "existing"
+          }
+        },
         {
           "route": "services/accounting-bookkeeping",
           "label": "Accounting & Bookkeeping",
@@ -4102,7 +4117,7 @@
       "description": "Connect Saudi establishment planning, bookkeeping, VAT preparation and ZATCA filing coordination with clear records and finance responsibilities.",
       "path": "/regions/saudi-arabia",
       "heading": "Build a connected finance process for your Saudi business.",
-      "intro": "Our outsourced bookkeeping services help growing businesses keep clean records, close on time, and make decisions from numbers they can actually trust.",
+      "intro": "We help Saudi businesses connect their bookkeeping, monthly reports and tax preparation.",
       "cta": "Discuss your Saudi finance needs",
       "cardStrapline": "From establishment preparation to a working monthly finance routine.",
       "sections": [
@@ -4278,6 +4293,15 @@
         }
       ],
       "related": [
+        {
+          "route": "year-end-close-2027-budget",
+          "label": "Year-end close and 2027 budget",
+          "target": {
+            "page_key": "year-end-close-2027-budget",
+            "path": "/year-end-close-2027-budget",
+            "path_status": "existing"
+          }
+        },
         {
           "route": "services/accounting-bookkeeping",
           "label": "Accounting & Bookkeeping",
@@ -4551,6 +4575,89 @@
           "label": "Ireland Cash Flow & Management Reporting"
         }
       ]
+    },
+    "year-end-close-2027-budget": {
+      "title": "Year-End Close and 2027 Budget | LedgerByte",
+      "description": "Close your December accounts and start 2027 with a 12-month budget and cash forecast. From AED 2,500 before tax.",
+      "path": "/year-end-close-2027-budget",
+      "heading": "Close 2026 and plan 2027",
+      "intro": "We close your December accounts, list anything still open and build a 12-month budget with a cash forecast.",
+      "cta": "Get my year-end sorted",
+      "formService": "Year-End Close & 2027 Budget",
+      "eyebrow": "Year-end close and 2027 budget",
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [],
+          "bullets": [
+            "closed December accounts",
+            "a list of open items",
+            "a 12-month budget",
+            "a cash forecast."
+          ]
+        },
+        {
+          "heading": "What's not included",
+          "paragraphs": [
+            "catching up on earlier months, tax returns and audits are quoted separately."
+          ],
+          "bullets": []
+        }
+      ],
+      "faqs": [],
+      "related": []
+    },
+    "uae-e-invoicing-readiness": {
+      "title": "UAE E-Invoicing Readiness Check | LedgerByte",
+      "description": "Find out what your business needs before the UAE e-invoicing deadlines. Fixed-price readiness check for AED 1,500 before tax.",
+      "path": "/uae-e-invoicing-readiness",
+      "heading": "Get ready for UAE e-invoicing",
+      "intro": "We check your company details, invoices and accounting software, then give you a clear action plan.",
+      "cta": "Check if I'm ready",
+      "formService": "UAE E-Invoicing Readiness Check",
+      "eyebrow": "E-invoicing readiness",
+      "sections": [
+        {
+          "heading": "Key dates",
+          "paragraphs": [],
+          "bullets": [],
+          "blocks": [
+            [
+              "Revenue of AED 50 million or more: you must start using the system from 1 January 2027.",
+              "Revenue below AED 50 million: appoint an accredited provider by 31 March 2027 and start using the system from 1 July 2027.",
+              "For businesses with revenue of AED 50 million or more, the deadline to appoint an accredited provider was 30 October 2026."
+            ],
+            "Some businesses and transactions are excluded. We'll check whether the rules apply to you.",
+            "[Source checked 21 December 2026](https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/) · [Ministerial Decision No. 66 of 2026](https://mof.gov.ae/wp-content/uploads/2026/05/Ministerial-Resolution-No.-66-of-2026-Amending-Certain-Provisions-of-Ministerial-Resolution-No.-244-of-2025-Regarding-the-Implementation-of-the-Electronic-Invoicing-System-En-20260514.pdf)"
+          ]
+        },
+        {
+          "heading": "What we check",
+          "paragraphs": [],
+          "bullets": [
+            "company and tax details",
+            "a sample of your invoices",
+            "your accounting software",
+            "what's missing."
+          ]
+        },
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "a written list of gaps and a step-by-step action plan."
+          ],
+          "bullets": []
+        },
+        {
+          "heading": "What's not included",
+          "paragraphs": [
+            "LedgerByte is not an accredited e-invoicing provider. Provider fees, software and system setup are separate."
+          ],
+          "bullets": []
+        }
+      ],
+      "faqs": [],
+      "related": []
     }
   },
   "replacements": {
@@ -4577,7 +4684,7 @@
       ],
       "service_count": 22,
       "catalog_heading": "Accounting, tax and advisory services",
-      "catalog_intro": "Browse 22 accounting, tax and advisory services across finance operations, reporting, UAE tax and formation, audit coordination and Saudi business support.",
+      "catalog_intro": "Browse accounting, tax and advisory services across finance operations, reporting, UAE tax and formation, audit coordination and Saudi business support.",
       "search_placeholder": "Try registration, audit or close",
       "filters": [
         "All services",
@@ -4602,7 +4709,7 @@
         "Company",
         "What would you like help with?"
       ],
-      "service_options": "All 22 services, plus UAE VAT support and Not sure yet",
+      "service_options": "All services, plus UAE VAT support and Not sure yet",
       "short_message_hint": "Briefly describe your needs and the period or task involved.",
       "privacy_hint": "Please do not include account credentials, financial documents, payroll details or sensitive personal information. Secure document intake will be agreed separately.",
       "quick_whatsapp_label": "WhatsApp",

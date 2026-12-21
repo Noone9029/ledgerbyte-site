@@ -1,3 +1,4 @@
+import { projectOffers } from "@/content/project-offers";
 import Link from "next/link";
 import { EnquiryLink } from "./enquiry-link";
 import { Brand } from "@/components/layout/brand";
@@ -8,7 +9,7 @@ import { insightsEnglishUrl } from "@/lib/review-links";
 import {
   accountingContact,
   accountingCopy,
-  accountingServices,
+  serviceDirectory,
 } from "@/content/accounting";
 
 export function AccountingFooter() {
@@ -27,9 +28,10 @@ export function AccountingFooter() {
         <div className="accounting-footer-grid">
           <div>
             <h2>Services</h2>
+            {projectOffers.map(offer => <Link key={offer.id} href={offer.href}>{offer.label}</Link>)}
             <Link href="/finance">Finance overview</Link>
             <Link href="/build-your-finance-department">UAE cost estimate</Link>
-            <Link href="/finance/services">All {accountingServices.length} services</Link>
+            <Link href="/finance/services">All {serviceDirectory.length} services</Link>
             <Link href="/uae-vat">UAE VAT return filing</Link>
           </div>
           <div>
@@ -48,7 +50,7 @@ export function AccountingFooter() {
             </a>
           </div>
           <div>
-            <h2>Contact</h2>
+            <h2><Link href="/contact">Contact</Link></h2>
             <a href={`mailto:${accountingContact.contact.email}`}>
               {accountingContact.contact.email}
             </a>

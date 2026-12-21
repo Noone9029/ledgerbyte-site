@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 for (const path of ["/", "/finance/services"]) {
   test(`regional searches, prices and campaign offers reach the right destination at ${path}`, async ({ page }) => {
     await page.goto(path);
+    if (path === "/") await page.locator("#offers a[href='/finance/services']").click();
     const search = page.getByRole("searchbox");
     const results = page.locator(".accounting-service-results");
     const first = results.locator("h3 a").first();

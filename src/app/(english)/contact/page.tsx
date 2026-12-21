@@ -1,3 +1,4 @@
+import { BookingLink } from "@/components/accounting/project-actions";
 import { AccountingContactForm } from "@/components/accounting/contact-form";
 import { StructuredData } from "@/components/structured-data";
 import { buildSchemaGraph, buildWebPageSchema, ORGANIZATION_ID } from "@/lib/schema";
@@ -53,6 +54,7 @@ export default async function ContactPage({ searchParams }: ContactProps) {
           >
             <p className="eyebrow">Email enquiry</p>
             <h2 id="enquiry-heading">{accountingCopy.C08.form_heading}</h2>
+            <BookingLink />
             <AccountingContactForm initialService={service} initialMarket={market} />
           </section>
         </section>

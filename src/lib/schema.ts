@@ -1,3 +1,4 @@
+import type { ProjectOffer } from "@/content/project-offers";
 import { buildPersonId, buildPersonPath } from "@/lib/person-identity";
 export { buildPersonId, buildPersonPath } from "@/lib/person-identity";
 import { contactDetails, team } from "@/content";
@@ -205,6 +206,25 @@ export function buildCollectionSchema(path: SeoPagePath, items: Array<{ name: st
   );
 }
 
+export function buildProjectOffer(offer: ProjectOffer): JsonLdNode {
+  return {
+    "@type": "Offer",
+    "@id": absoluteUrl(offer.href) + "#offer",
+    name: offer.name,
+    description: offer.terms,
+    url: absoluteUrl(offer.href),
+    seller: { "@id": ORGANIZATION_ID },
+    eligibleRegion: { "@type": "Country", name: "United Arab Emirates" },
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      ...(offer.fixed ? { price: offer.price } : { minPrice: offer.price }),
+      priceCurrency: "AED",
+      unitText: offer.unit,
+      valueAddedTaxIncluded: false,
+    },
+  };
+}
+
 type UaeOffer = (typeof homeUpdate.offers)[number];
 
 export function buildUaeOffer(offer: UaeOffer): JsonLdNode {
@@ -219,6 +239,7 @@ export function buildUaeOffer(offer: UaeOffer): JsonLdNode {
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       minPrice: offer.price,
+      valueAddedTaxIncluded: false,
       priceCurrency: "AED",
       ...(offer.unit ? { unitText: offer.unit.replace(/^\/\s*/, "") } : {}),
     },
@@ -238,7 +259,7 @@ export function buildServiceSchema({
   description: string;
   serviceType?: string | string[];
   jurisdiction?: string;
-  offer?: UaeOffer;
+  offer?: UaeOffer | ProjectOffer;
 }): JsonLdNode {
   const url = absoluteUrl(path);
 
@@ -251,7 +272,7 @@ export function buildServiceSchema({
     serviceType: serviceType ?? name,
     provider: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: { "@id": url + "#webpage" },
-    ...(offer ? { offers: buildUaeOffer(offer) } : {}),
+    ...(offer ? { offers: "id" in offer ? buildProjectOffer(offer) : buildUaeOffer(offer) } : {}),
     areaServed: jurisdiction
       ? [{ "@type": "Country", name: jurisdiction }]
       : additionalMarket[path]

@@ -90,7 +90,7 @@ export function SiteAnalytics({ allowedPaths = [] }: { allowedPaths?: string[] }
     const handleClick = (event: MouseEvent) => {
       const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a") : null;
       if (!anchor) return;
-      trackLinkClick(new URL(anchor.href, location.href), introCallHref);
+      trackLinkClick(new URL(anchor.href, location.href), introCallHref, anchor.closest<HTMLElement>("[data-analytics-offer]")?.dataset.analyticsOffer);
     };
     document.addEventListener("click", handleClick, { capture: true });
     return () => document.removeEventListener("click", handleClick, { capture: true });

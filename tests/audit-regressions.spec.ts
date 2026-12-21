@@ -24,36 +24,16 @@ async function openServices(page: Page) {
   return nav;
 }
 
-test("the filing shortcut clears the header and the cash figure clears WhatsApp", async ({ page, isMobile }) => {
+test("the project link opens the offer and the cash figure clears WhatsApp", async ({ page, isMobile }) => {
   test.skip(!isMobile);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    const filingLink = page.getByRole("link", { name: "I only need a tax return" });
-    const linkBox = (await filingLink.boundingBox())!;
-    const bubble = (await page.locator(".floating-whatsapp").boundingBox())!;
-    expect(linkBox.x + linkBox.width).toBeLessThan(bubble.x);
-    await filingLink.click({ position: { x: linkBox.width - 3, y: linkBox.height / 2 } });
-    const filing = page.locator("#filing");
-    await expect(filing.getByRole("heading", { name: "VAT return", exact: true })).toBeInViewport();
-    await expect.poll(() => filing.evaluate(element => {
-      const header = document.querySelector("header")!;
-      const gap = element.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
-      return gap >= -1 && gap <= 32;
-    })).toBe(true);
-    const lastAmount = page.locator("#worked-example dd").last();
-    await lastAmount.scrollIntoViewIfNeeded();
-    await expect(lastAmount).toContainText("− AED 20,000");
-    const horizontalClearance = await lastAmount.evaluate(element => {
-      const text = document.createRange();
-      text.selectNodeContents(element.firstChild!);
-      const bubble = document.querySelector(".floating-whatsapp")!.getBoundingClientRect();
-      return bubble.left - text.getBoundingClientRect().right;
-    });
-    expect(horizontalClearance).toBeGreaterThan(0);
-    await page.getByRole("link", { name: "See the calculation" }).click();
+    await page.locator("#offers a.button").last().click();
+    await expect(page).toHaveURL(/uae-e-invoicing-readiness$/);
+    await page.goto("/insights/profit-and-cash#cash-bridge");
     const runningTotal = page.getByRole("row", { name: /Equipment purchases/ }).getByRole("cell").last();
     await expect(runningTotal).toContainText("-10,000");
     expect(await runningTotal.evaluate(element => {
@@ -70,8 +50,8 @@ test("mobile primary actions leave the WhatsApp hit target clear", async ({ page
     await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
     for (const [path, selector] of [
       ["/", ".accounting-home-hero .button"],
-      ["/", "#offers .accounting-home-offer:last-child .accounting-offer-price"],
-      ["/", "#contact a[href*='trustpilot.com']"],
+      ["/", "#offers .accounting-home-offer:last-child .button"],
+      ["/", "#offers a[href*='trustpilot.com']"],
       ["/finance", ".accounting-hub-link"],
       ["/finance/services/ksa-company-formation", ".accounting-detail-hero .button"],
       ["/uae-vat", ".accounting-detail-hero .button"],
@@ -365,7 +345,7 @@ test("@nojs enquiry details cannot enter a URL and filter controls are unavailab
   await page.goto("/finance/services");
   await expect(page.getByRole("searchbox")).toHaveCount(0);
   await expect(page.locator(".accounting-search")).toBeHidden();
-  await expect(page.locator("[data-service-card]")).toHaveCount(22);
+  await expect(page.locator("[data-service-card]")).toHaveCount(24);
 });
 
 test("@reduced decorative hover effects do not move controls or cards", async ({
@@ -375,7 +355,7 @@ test("@reduced decorative hover effects do not move controls or cards", async ({
   await page.goto("/");
   for (const selector of [
     ".hero-actions .button",
-    ".accounting-flashcard",
+    ".accounting-offer-overview",
     ".theme-toggle",
   ]) {
     const target = page.locator(selector).first();

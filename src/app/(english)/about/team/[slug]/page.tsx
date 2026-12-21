@@ -1,3 +1,4 @@
+import { BookingLink } from "@/components/accounting/project-actions";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -136,6 +137,7 @@ export default async function TeamProfilePage({
                   </>
                 )}
               </p>
+              {slug === "haider-ali" && <BookingLink offerId="part-time-cfo" />}
             </div>
           </section>
 
