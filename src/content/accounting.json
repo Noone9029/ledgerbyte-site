@@ -985,7 +985,7 @@
       "related": [
         {
           "route": "uae-e-invoicing-readiness",
-          "label": "E-invoicing readiness",
+          "label": "E-invoicing check and setup",
           "target": {
             "page_key": "uae-e-invoicing-readiness",
             "path": "/uae-e-invoicing-readiness",
@@ -1397,7 +1397,7 @@
       "related": [
         {
           "route": "uae-e-invoicing-readiness",
-          "label": "E-invoicing readiness",
+          "label": "E-invoicing check and setup",
           "target": {
             "page_key": "uae-e-invoicing-readiness",
             "path": "/uae-e-invoicing-readiness",
@@ -1538,7 +1538,7 @@
       "related": [
         {
           "route": "uae-e-invoicing-readiness",
-          "label": "E-invoicing readiness",
+          "label": "E-invoicing check and setup",
           "target": {
             "page_key": "uae-e-invoicing-readiness",
             "path": "/uae-e-invoicing-readiness",
@@ -2903,7 +2903,7 @@
       "related": [
         {
           "route": "uae-e-invoicing-readiness",
-          "label": "E-invoicing readiness",
+          "label": "E-invoicing check and setup",
           "target": {
             "page_key": "uae-e-invoicing-readiness",
             "path": "/uae-e-invoicing-readiness",
@@ -3035,7 +3035,7 @@
       "related": [
         {
           "route": "uae-e-invoicing-readiness",
-          "label": "E-invoicing readiness",
+          "label": "E-invoicing check and setup",
           "target": {
             "page_key": "uae-e-invoicing-readiness",
             "path": "/uae-e-invoicing-readiness",
@@ -3161,7 +3161,7 @@
       "related": [
         {
           "route": "uae-e-invoicing-readiness",
-          "label": "E-invoicing readiness",
+          "label": "E-invoicing check and setup",
           "target": {
             "page_key": "uae-e-invoicing-readiness",
             "path": "/uae-e-invoicing-readiness",
@@ -4690,14 +4690,14 @@
       "related": []
     },
     "uae-e-invoicing-readiness": {
-      "title": "UAE E-Invoicing Readiness Check | LedgerByte",
-      "description": "Find out if UAE e-invoicing applies to you, what's missing and what to do next. AED 1,500 fixed, before tax.",
+      "title": "UAE E-Invoicing Check and Setup | LedgerByte",
+      "description": "Get your UAE business ready for e-invoicing. We check, fix, set up and test for AED 1,500 before tax, with the first month of support free.",
       "path": "/uae-e-invoicing-readiness",
-      "heading": "Get ready for UAE e-invoicing",
-      "intro": "We check your company details, invoices and accounting software, then give you a clear action plan.",
-      "cta": "Request my readiness check",
-      "formService": "UAE E-Invoicing Readiness Check",
-      "eyebrow": "E-invoicing readiness",
+      "heading": "Get your UAE business ready for e-invoicing",
+      "intro": "We check your invoices, fix what's missing, help you appoint an accredited provider and run a test. Your first month of support is free.",
+      "cta": "Order my check and setup",
+      "formService": "UAE E-Invoicing Check and Setup",
+      "eyebrow": "E-invoicing check and setup",
       "sections": [
         {
           "heading": "Key dates",
@@ -4709,26 +4709,52 @@
           ]
         },
         {
-          "heading": "What we check",
+          "heading": "What's included for AED 1,500",
           "paragraphs": [],
           "bullets": [
-            "company and tax details",
-            "a sample of your invoices",
-            "your accounting software",
-            "what's missing."
+            "A check of your company details, tax details, sample invoices and accounting software",
+            "Fixes to the gaps we find",
+            "Help choosing and appointing your accredited provider",
+            "Invoice setup",
+            "A test run",
+            "Your first month of the invoice desk, free"
           ]
         },
         {
-          "heading": "What you get",
+          "heading": "What happens after you order",
           "paragraphs": [
-            "a written list of gaps and a step-by-step action plan."
+            "We send you an invoice for AED 1,500 before tax. Work starts once it's paid.",
+            "We confirm which rules apply to you, then list what's missing and fix it with you.",
+            "We help you choose an accredited provider and guide your EmaraTax account admin through the appointment.",
+            "We set up your invoices and run a test, so problems show up before your start date."
           ],
           "bullets": []
         },
         {
+          "heading": "What we need from you",
+          "paragraphs": [],
+          "bullets": [
+            "Your trade licence",
+            "Your tax registration details, if you have them",
+            "A few recent invoices",
+            "The name of your accounting software",
+            "Someone with admin access to EmaraTax for the appointment"
+          ]
+        },
+        {
+          "heading": "After the free month",
+          "paragraphs": [
+            "Monthly support is optional. You can stop after the first month or choose a plan."
+          ],
+          "bullets": [
+            "Invoice desk, from AED 500 a month",
+            "Invoice desk with accounting and tax included, AED 750 a month plus VAT"
+          ]
+        },
+        {
           "heading": "What's not included",
           "paragraphs": [
-            "LedgerByte is not an accredited e-invoicing provider. Provider fees, software and system setup are separate."
+            "LedgerByte is not an accredited e-invoicing provider. Your provider or software company may charge its own fees. Those are separate, and you pay them directly."
           ],
           "bullets": []
         }
@@ -4740,11 +4766,15 @@
         },
         {
           "question": "Can LedgerByte be my accredited provider?",
-          "answer": "No. We prepare your business and help you see what's missing. An accredited provider runs the system."
+          "answer": "No. We get your business ready and help you appoint one. The accredited provider sends and receives your e-invoices."
         },
         {
           "question": "What do I get for AED 1,500?",
-          "answer": "A written list of gaps and a step-by-step action plan. The price is before tax. Provider fees, software and system setup are separate."
+          "answer": "The check, the fixes, help appointing a provider, invoice setup, a test run and your first month of support. The price is before tax. Provider and software fees are separate."
+        },
+        {
+          "question": "Do I have to take a monthly plan?",
+          "answer": "No. The AED 1,500 is a one-off payment and doesn't sign you up to a monthly plan."
         }
       ],
       "related": []

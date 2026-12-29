@@ -92,7 +92,7 @@ test("project offers lead the homepage and pass safe IDs to the form", async ({ 
   }
   for (const [slug, name] of [
     ["year-end-close-2027-budget", "Year-End Close & 2027 Budget"],
-    ["uae-e-invoicing-readiness", "UAE E-Invoicing Readiness Check"],
+    ["uae-e-invoicing-readiness", "UAE E-Invoicing Check and Setup"],
   ]) {
     await page.goto("/");
     await page.locator(`#offers .button[href="/${slug}"]`).click();

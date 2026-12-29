@@ -31,16 +31,16 @@ export const projectOffers = [
   {
     id: "uae-e-invoicing-readiness",
     href: "/uae-e-invoicing-readiness",
-    name: "UAE E-Invoicing Readiness Check",
-    label: "E-invoicing readiness",
-    heading: "E-invoicing readiness check",
+    name: "UAE E-Invoicing Check and Setup",
+    label: "E-invoicing check and setup",
+    heading: "E-invoicing check and setup",
     rate: "AED 1,500",
     price: 1500,
     unit: "one-off",
     fixed: true,
-    summary: "If your business is in scope and its revenue is below AED 50 million, you need to appoint an accredited provider by 31 March 2027. We check your company details, invoices and software, then give you a clear action plan.",
-    cta: "Request my readiness check",
-    terms: "AED 1,500 fixed, before tax. Paid in full before work starts."
+    summary: "If your business is in scope and its revenue is below AED 50 million, you need to appoint an accredited provider by 31 March 2027. We check what's missing, fix it, help you appoint a provider and run a test. Your first month of support is free.",
+    cta: "Order my check and setup",
+    terms: "AED 1,500 one-off, before tax. Paid in full before work starts. Provider and software fees are separate."
   }
 ] as const;
 
