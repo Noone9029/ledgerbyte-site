@@ -31,7 +31,7 @@ export function EnquiryHeading() {
   const headings = {
     "part-time-cfo": "Ask about a part-time CFO",
     "year-end-close-2027-budget": "Get your year-end sorted",
-    "uae-e-invoicing-readiness": "Request your readiness check",
+    "uae-e-invoicing-readiness": "Order your check and setup",
   };
   return <h2 id="enquiry-heading">{offer ? headings[offer.id] : accountingCopy.C08.form_heading}</h2>;
 }

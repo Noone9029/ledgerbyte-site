@@ -338,7 +338,7 @@ test("contact retains service context and separates email acceptance from WhatsA
   await page.locator('footer a[href^="/contact?"]').first().click();
   await expect(page.getByLabel("Support you need")).toHaveValue("External Audit Coordination");
   const expectedChoices = new Set([
-    "", "Part-time CFO", "Year-End Close & 2027 Budget", "UAE E-Invoicing Readiness Check",
+    "", "Part-time CFO", "Year-End Close & 2027 Budget", "UAE E-Invoicing Check and Setup",
     ...content.services.filter(s => s.slug !== "fractional-cfo-advisory").map(s => s.title), ...homeUpdate.offers.map(offer => offer.name),
     ...Object.values(campaigns).map(campaign => campaign.service),
     "Finance Team Cost Estimate", "UAE VAT support", "Not sure yet",
@@ -427,7 +427,7 @@ test("contact API rejects bad data and validates every service without sending m
   };
   for (const service of [
     ...content.services.map((s) => s.title),
-    "Part-time CFO", "Year-End Close & 2027 Budget", "UAE E-Invoicing Readiness Check",
+    "Part-time CFO", "Year-End Close & 2027 Budget", "UAE E-Invoicing Check and Setup",
     ...homeUpdate.offers.map(offer => offer.name),
     "VAT Return Support",
     "UAE Corporate Tax Review & Filing",

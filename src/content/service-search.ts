@@ -6,7 +6,7 @@ import catalogue from "./home-service-scopes.json";
 
 const scopes = new Map(catalogue.flatMap(group => group.items.map(item => [item.slug, item.scope] as const)));
 const aliases: Record<string, string> = {
-  "uae-e-invoicing-readiness": "einvoicing electronic invoices readiness check",
+  "uae-e-invoicing-readiness": "einvoicing electronic invoices readiness check setup",
   "year-end-close-2027-budget": "December close 2026 budget 2027",
   "accounting-bookkeeping": "outsourced managed bookkeeping accountant accountants bookkeeper bookkeepers book keeping catch up books backlog cleanup bank reconciliation small businesses Dubai bookkeeping Sharjah Abu Dhabi QuickBooks Xero Zoho Books UAE Saudi Arabia Pakistan United States US",
   "accounts-receivable": "outsourced accounts receivable AR overdue invoices unpaid invoices late customer payments customers paying late outstanding invoices customers owe us receipt allocation aging ageing",

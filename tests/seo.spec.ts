@@ -98,7 +98,7 @@ test("UAE starting offers retain the unit, jurisdiction and distinction from the
   expect(offers.map(offer => [offer.name, offer.priceSpecification.minPrice ?? offer.priceSpecification.price, offer.priceSpecification.unitText])).toEqual([
     ["Part-time CFO", 5250, "month"],
     ["Year-End Close & 2027 Budget", 2500, "one-off"],
-    ["UAE E-Invoicing Readiness Check", 1500, "one-off"],
+    ["UAE E-Invoicing Check and Setup", 1500, "one-off"],
   ]);
   for (const offer of offers) {
     expect(offer.eligibleRegion.name).toBe("United Arab Emirates");
@@ -127,7 +127,8 @@ test("sitemap, permanent redirects and footer cover the current service routes",
   }, xml);
   const urls = entries.map((entry) => entry.url);
   const updates = {
-    "2026-12-22": ["/cfo-for-events-companies", "/contact", "/about", "/about/team/haider-ali", "/", "/finance/services/fractional-cfo-advisory", "/year-end-close-2027-budget", "/uae-e-invoicing-readiness"],
+    "2026-12-22": ["/cfo-for-events-companies", "/contact", "/about", "/about/team/haider-ali", "/", "/finance/services/fractional-cfo-advisory", "/year-end-close-2027-budget"],
+    "2026-12-29": ["/", "/uae-e-invoicing-readiness"],
     "2026-12-19": [
       "/", "/build-your-finance-department", "/contact", "/finance/services",
       "/finance/services/accounting-bookkeeping", "/finance/services/cash-flow-working-capital",
